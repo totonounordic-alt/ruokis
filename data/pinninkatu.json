@@ -1,6 +1,6 @@
 {
   "site": "pinninkatu",
-  "updated": "02.12.2026 klo 07.02",
+  "updated": "02.12.2026 klo 09.05",
   "week": "2026-W49",
   "restaurants": [
     {
@@ -1644,14 +1644,16 @@
           {
             "title": "Lounassalaatti",
             "diets": [
-              "L"
+              "G",
+              "M"
             ],
             "price": null,
             "parts": [
               {
-                "title": "Caesar-salaattia ja vuustoa",
+                "title": "Savulohi Take Away salaatti",
                 "diets": [
-                  "L"
+                  "G",
+                  "M"
                 ]
               }
             ]
@@ -1659,7 +1661,6 @@
           {
             "title": "Lounaspatonki",
             "diets": [
-              "G",
               "M"
             ],
             "price": null,
@@ -1667,7 +1668,6 @@
               {
                 "title": "Lounaspatonki Curry-broiler",
                 "diets": [
-                  "G",
                   "M"
                 ]
               }
