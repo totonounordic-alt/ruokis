@@ -1,6 +1,6 @@
 {
   "site": "pinninkatu",
-  "updated": "02.12.2026 klo 09.05",
+  "updated": "03.12.2026 klo 05.53",
   "week": "2026-W49",
   "restaurants": [
     {
@@ -697,9 +697,108 @@
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null
+            "title": "Meksikolounas",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "13,70 €",
+            "desc": "Chili con Carne Burrito Tortillan sisällä maissiriisiä, Pico de Galloa, nachomurua ja lämmintä juustokastiketta. Päällä Fresh Mexican -kastiketta ja Salsa Rojaa."
+          },
+          {
+            "title": "Savujuusto-pekoniburger",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "10,00 €",
+            "desc": "Ranskalaiset +2 €, dippi +2 €."
+          },
+          {
+            "title": "Lounasburgerit",
+            "diets": [
+              "PG"
+            ],
+            "price": "12,90 €",
+            "desc": "Kana / kasvis (tupla 15,40 €)"
+          },
+          {
+            "title": "Lounasburgerit",
+            "diets": [
+              "PG"
+            ],
+            "price": "13,70 €",
+            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
+          },
+          {
+            "title": "Parilalounas",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,90 €",
+            "desc": "Broilerin rintafilee / porsaan lehtipihvi Kermainen pippurikastike ja grillikasvikset."
+          },
+          {
+            "title": "Panchon poke",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,50 €",
+            "desc": "Ylikypsä porsaankylki / paneroitu kana / chevre / lohi (+2,50 €) Salaattisekoitusta, yrttiöljyä, Pico de Galloa, maissiriisiä, kurkkua, marinoitua punasipulia, Chef’s Bbq, nachoja ja ruohosipulia. Perjantai 4.12."
+          },
+          {
+            "title": "Meksikolounas",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "13,70 €",
+            "desc": "Bocadillo paneroidulla kanalla Rapean leivän päällä salaattia, Salsa Rojaa, lämmintä juustokastiketta, Pico de Galloa ja ruohosipulia."
+          },
+          {
+            "title": "Savujuusto-pekoniburger",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "10,00 €",
+            "desc": "Ranskalaiset +2 €, dippi +2 €."
+          },
+          {
+            "title": "Lounasburgerit",
+            "diets": [
+              "PG"
+            ],
+            "price": "12,90 €",
+            "desc": "Kana / kasvis (tupla 15,40 €)"
+          },
+          {
+            "title": "Lounasburgerit",
+            "diets": [
+              "PG"
+            ],
+            "price": "13,70 €",
+            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
+          },
+          {
+            "title": "Parilalounas",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,90 €",
+            "desc": "Broilerin rintafilee / porsaan lehtipihvi Kermainen pippurikastike ja grillikasvikset."
+          },
+          {
+            "title": "Panchon poke",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,50 €",
+            "desc": "Ylikypsä porsaankylki / paneroitu kana / chevre / lohi (+2,50 €) Salaattisekoitusta, yrttiöljyä, Pico de Galloa, maissiriisiä, kurkkua, marinoitua punasipulia, Chef’s Bbq, nachoja ja ruohosipulia."
           }
         ],
         "4": [
@@ -1666,7 +1765,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Lounaspatonki Curry-broiler",
+                "title": "Lounaspatonki",
                 "diets": [
                   "M"
                 ]
@@ -1676,14 +1775,16 @@
           {
             "title": "Jälkiruoka",
             "diets": [
-              "G"
+              "G",
+              "L"
             ],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Puolukka-kinuskirahkaa",
+                "title": "Mustikkarahka",
                 "diets": [
-                  "G"
+                  "G",
+                  "L"
                 ]
               }
             ]
@@ -2332,21 +2433,13 @@
         ],
         "3": [
           {
-            "title": "Kanatasku",
+            "title": "Grillikanatasku gorgonzola-juustolla & päärynällä",
             "diets": [
               "PG",
               "L"
             ],
             "price": "13,90 €",
-            "desc": "."
-          },
-          {
-            "title": "Pasta bolognese",
-            "diets": [
-              "L"
-            ],
-            "price": "13,90 €",
-            "desc": "Perinteinen naudanliha bolognese kotimaisesta rotukarjasta. rucola-tomaattisalaattia ja parmesania"
+            "desc": "Pariloitu ohutrieska täytettynä salaatilla ja grillikanalla. lisäksi salsaa, gorgonzola-juustoa ja valkoviinissä haudutettua päärynää"
           },
           {
             "title": "Los pollos grillikanaa avotuligrillistä",
@@ -2354,7 +2447,24 @@
               "G",
               "L"
             ],
-            "price": "13,90 €"
+            "price": "13,90 €",
+            "desc": "Keitetyt persilja-perunat, salaattia & pikkeleitä, punajuurta ja tummaa rosmariinikastiketta"
+          },
+          {
+            "title": "Panino con mortadella ai pistacchi e mozzarella - mortadela panini",
+            "diets": [
+              "L"
+            ],
+            "price": "13,90 €",
+            "desc": "Italialainen leipä jossa pistaasimortadellaa, mozzarellaa, yrttimajoneesia, paahdettuja pinjansiemeniä, rucolaa ja tomaattia"
+          },
+          {
+            "title": "Pasta chicken alfredo",
+            "diets": [
+              "L"
+            ],
+            "price": "13,90 €",
+            "desc": "Pastaa ja grillattua kananrintaa paahdetulla valkosipulilla ja parmesanilla maustetussa kermakastikeessa"
           }
         ],
         "4": [
@@ -2364,15 +2474,17 @@
               "G",
               "L"
             ],
-            "price": "13,90 €"
+            "price": "13,90 €",
+            "desc": "Voikastikkeella täytettyä uuniperunaa, salaattimix, pikkelöityjä kasviksia ja paahdettu lintuliemi"
           },
           {
-            "title": "Kanatasku",
+            "title": "Dijon-kanatasku",
             "diets": [
               "PG",
               "L"
             ],
-            "price": "13,90 €"
+            "price": "13,90 €",
+            "desc": "Pariloidun ohutrieskan kera salaattia, kanaa ja salsaa sekä dijon-majoneesia ja suolakurkkua"
           },
           {
             "title": "Panino con mortadella ai pistacchi e mozzarella - mortadela panini",
@@ -2778,7 +2890,7 @@
                 ]
               },
               {
-                "title": "Paahdettua perunaa",
+                "title": "Lohkoperunoita",
                 "diets": [
                   "G",
                   "L",
@@ -3467,7 +3579,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Marokkolaisia kasvispihvejä",
+                "title": "Marokkolaisia kasvispihvejä 3 kpl / extra",
                 "diets": [
                   "G",
                   "L",
@@ -3501,7 +3613,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Kanaa Kiovan tapaan",
+                "title": "Kanaa Kiovan tapaan 1 kpl / extra",
                 "diets": [
                   "L"
                 ]
@@ -3558,7 +3670,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Sitruunaista rapeaa kalaa",
+                "title": "Sitruunaista rapeaa kalaa 3 kpl / extra",
                 "diets": [
                   "L",
                   "M"
