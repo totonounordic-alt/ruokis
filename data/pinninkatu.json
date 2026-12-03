@@ -1,6 +1,6 @@
 {
   "site": "pinninkatu",
-  "updated": "03.12.2026 klo 10.14",
+  "updated": "03.12.2026 klo 11.29",
   "week": "2026-W49",
   "restaurants": [
     {
@@ -3268,6 +3268,13 @@
             "title": "Sweetchili Kanawokki ja riisi",
             "diets": [
               "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kermainen Savulohipasta",
+            "diets": [
               "L"
             ],
             "price": null
