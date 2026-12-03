@@ -1,6 +1,6 @@
 {
   "site": "pinninkatu",
-  "updated": "03.12.2026 klo 05.53",
+  "updated": "03.12.2026 klo 10.14",
   "week": "2026-W49",
   "restaurants": [
     {
@@ -1858,7 +1858,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Lämminsavulohisalaatti",
+                "title": "Savulohi Take Away salaatti",
                 "diets": [
                   "G",
                   "M"
@@ -1868,27 +1868,27 @@
           },
           {
             "title": "Lounaspatonki",
-            "diets": [
-              "G"
-            ],
+            "diets": [],
             "price": null,
             "parts": [
               {
-                "title": "Lounaspatonki feta-tzatziki",
-                "diets": [
-                  "G"
-                ]
+                "title": "Lounaspatonki",
+                "diets": []
               }
             ]
           },
           {
             "title": "Jälkiruoka",
-            "diets": [],
+            "diets": [
+              "L"
+            ],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Valkosuklaa-limepannacottaa",
-                "diets": []
+                "title": "Mansikkarahka",
+                "diets": [
+                  "L"
+                ]
               }
             ]
           }
@@ -1980,15 +1980,13 @@
           {
             "title": "Lounaspatonki",
             "diets": [
-              "G",
               "M"
             ],
             "price": null,
             "parts": [
               {
-                "title": "Lounaspatonki kinkku-meetwursti",
+                "title": "Lounaspatonki",
                 "diets": [
-                  "G",
                   "M"
                 ]
               }
@@ -3759,7 +3757,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Uunimakkaraa TexMex",
+                "title": "Uunimakkaraa TexMex 1 kpl / extra",
                 "diets": [
                   "G",
                   "L"
