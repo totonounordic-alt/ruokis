@@ -1,6 +1,6 @@
 {
   "site": "pinninkatu",
-  "updated": "04.12.2026 klo 07.16",
+  "updated": "04.12.2026 klo 17.21",
   "week": "2026-W49",
   "restaurants": [
     {
@@ -1950,7 +1950,7 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Kikherne-Tikka Masalaa ja riisiä",
+                "title": "Kikherne-Tikka Masala",
                 "diets": [
                   "G",
                   "M"
@@ -1961,14 +1961,16 @@
           {
             "title": "Lounas",
             "diets": [
-              "G"
+              "G",
+              "L"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Lohipyöryköitä (5kpl/ann)\nTilli-kermaviilikastiketta\nKeitettyjä perunoita",
+                "title": "Lohipyöryköitä (7kpl/ann) Tilli-kermaviilikastiketta",
                 "diets": [
-                  "G"
+                  "G",
+                  "L"
                 ]
               }
             ]
@@ -1982,7 +1984,7 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Provencen broilerpataa ja riisiä",
+                "title": "Provencen broilerpataa",
                 "diets": [
                   "G",
                   "M"
@@ -2041,12 +2043,16 @@
           },
           {
             "title": "Jälkiruoka",
-            "diets": [],
+            "diets": [
+              "L"
+            ],
             "price": "1,30 €",
             "parts": [
               {
                 "title": "Mustikkapiirakaa ja vaniljavaahtoa",
-                "diets": []
+                "diets": [
+                  "L"
+                ]
               }
             ]
           }
@@ -3144,7 +3150,11 @@
                 ]
               },
               {
-                "title": "Punajuuri-sinihomejuustokiusausta",
+                "title": "Perunamuusia",
+                "diets": []
+              },
+              {
+                "title": "Punajuuri-aurajuustokiusausta",
                 "diets": [
                   "G",
                   "L"
@@ -3158,7 +3168,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Lettukestit",
+                "title": "Lettu- ja vohvelikestit Å11 tapaan",
                 "diets": []
               }
             ]
@@ -3850,7 +3860,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Rapeita kasvispuikkoja",
+                "title": "Rapeita kasvispuikkoja 3 kpl / extra",
                 "diets": [
                   "G",
                   "L",
@@ -3924,7 +3934,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Broilerinugetteja",
+                "title": "Broilerinugetteja 7 kpl / extra",
                 "diets": [
                   "L",
                   "M"
