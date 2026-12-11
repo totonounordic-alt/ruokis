@@ -1,6 +1,6 @@
 {
   "site": "pinninkatu",
-  "updated": "11.12.2026 klo 04.46",
+  "updated": "11.12.2026 klo 22.58",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -1945,13 +1945,15 @@
           {
             "title": "Vegaani lounas",
             "diets": [
+              "G",
               "M"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Chilipaahdettua myskikurpitsaa, papuja ja riisiä, hummusta ja paahdettuja maapähkinöitä",
+                "title": "Soija-kasvis kastiketta ja punajuuricremeä",
                 "diets": [
+                  "G",
                   "M"
                 ]
               }
@@ -1960,26 +1962,30 @@
           {
             "title": "Lounas",
             "diets": [
-              "G"
+              "L"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Turskaa sinappi-sitruunakastikkeella (1kpl/pc portion) ja Keitettyjä perunoita",
+                "title": "Lime-korianteriturskaa (3kpl/ann), tillikermaviiliä",
                 "diets": [
-                  "G"
+                  "L"
                 ]
               }
             ]
           },
           {
             "title": "Lounas",
-            "diets": [],
+            "diets": [
+              "L"
+            ],
             "price": "9,60 €",
             "parts": [
               {
                 "title": "Yrttipaahdettua broilerinpaistia ja Mac and cheese",
-                "diets": []
+                "diets": [
+                  "L"
+                ]
               }
             ]
           },
@@ -2001,60 +2007,13 @@
             ]
           },
           {
-            "title": "Napas",
-            "diets": [],
-            "price": null,
-            "parts": [
-              {
-                "title": "Napas",
-                "diets": []
-              }
-            ]
-          },
-          {
-            "title": "Lounassalaatti",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Lämminsavulohisalaatti",
-                "diets": [
-                  "G",
-                  "M"
-                ]
-              }
-            ]
-          },
-          {
             "title": "Jälkiruoka",
-            "diets": [
-              "M"
-            ],
+            "diets": [],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Tarte aux poires, Päärynäpiirakkaa",
-                "diets": [
-                  "M"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounaspatonki",
-            "diets": [
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Lounaspatonki kinkku-meetwursti",
-                "diets": [
-                  "L"
-                ]
+                "title": "Omena kaurapaistos",
+                "diets": []
               }
             ]
           }
@@ -4139,7 +4098,7 @@
                 ]
               },
               {
-                "title": "Vehnätortillat",
+                "title": "Vehnätortillat 2 kpl / extra",
                 "diets": [
                   "L",
                   "M",
@@ -4157,7 +4116,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Broilerinugetteja",
+                "title": "Broilerinugetteja 7 kpl / extra",
                 "diets": [
                   "L",
                   "M"
