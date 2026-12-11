@@ -1,6 +1,6 @@
 {
   "site": "pinninkatu",
-  "updated": "11.12.2026 klo 01.30",
+  "updated": "11.12.2026 klo 02.46",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -985,9 +985,54 @@
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null
+            "title": "Meksikolounas",
+            "diets": [
+              "PG"
+            ],
+            "price": "13,70 €",
+            "desc": "Bocadillo porsaankyljellä Rapean leivän päällä salaattia, Salsa Rojaa, Chef’s BBQ -kastiketta, Queso Frescoa ja ruohosipulia."
+          },
+          {
+            "title": "Savujuusto-pekoniburger",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "10,00 €",
+            "desc": "Ranskalaiset +2 €, dippi +2 €."
+          },
+          {
+            "title": "Lounasburgerit",
+            "diets": [
+              "PG"
+            ],
+            "price": "12,90 €",
+            "desc": "Kana / kasvis (tupla 15,40 €)"
+          },
+          {
+            "title": "Lounasburgerit",
+            "diets": [
+              "PG"
+            ],
+            "price": "13,70 €",
+            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
+          },
+          {
+            "title": "Parilalounas",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,90 €",
+            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
+          },
+          {
+            "title": "Lounassalaatti",
+            "diets": [
+              "PG"
+            ],
+            "price": "14,50 €",
+            "desc": "Kana / halloumi / lohi (+2,50 €) Salaattisekoitusta, yrttiöljyä, Pico de Galloa, kurkkua, marinoitua punasipulia, paahdettuja kurpitsansiemeniä, nachomurua ja Queso Frescoa."
           }
         ]
       }
