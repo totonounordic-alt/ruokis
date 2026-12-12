@@ -272,6 +272,8 @@ def parse_lounaat_info(url: str, today: date, package_title: str = None):
                 field_price = format_price(pm) if pm else None
                 price_el.decompose()
             dish = li.select_one(".dish") or li
+            info_el = li.select_one(".info") if dish is not li else None
+            item_desc = re.sub(r"\s+", " ", info_el.get_text(" ")).strip() if info_el else ""
             diets = normalize_diets(a.get_text(strip=True) for a in dish.select("a.diet"))
             for a in dish.select("a.diet"):
                 a.decompose()
@@ -324,7 +326,10 @@ def parse_lounaat_info(url: str, today: date, package_title: str = None):
             if section:
                 title = f"{section}: {title}"
 
-            day_items.append({"title": title, "diets": diets, "price": price})
+            item = {"title": title, "diets": diets, "price": price}
+            if item_desc:
+                item["desc"] = item_desc
+            day_items.append(item)
 
         if package_title and day_items:
             common = set.intersection(*(set(p["diets"]) for p in day_items))
@@ -341,6 +346,14 @@ def parse_lounaat_info(url: str, today: date, package_title: str = None):
 
 
 TRAILING_NUMBER_PRICE_RE = re.compile(r"\s(\d{1,2})[,.](\d{2})$")
+# Sanaan liimatut merkinnät: "Paistettua lohtagl" -> "Paistettua lohta" (G, L). Suomen sana ei pääty
+# vokaalin jälkeiseen g-kirjaimeen, joten vain g:n sisältävät yhdistelmät tulkitaan merkinnöiksi.
+GLUED_DIETS_RE = re.compile(
+    r"(?<=[a-zåäö]{3}[aeiouyäö])(g|gl|lg|gm|mg|glm|gml|lgm|lmg|mgl|mlg)$"  # "lohtagl", "kastikettag"
+    r"|(?<=[a-zåäö]{4})(gl|lg|glm|gml|lgm|lmg|mgl|mlg)$"  # "hangersteakgl"
+)
+# Merkinnät, joita ei näytetä: A = allergiaohjelma, ILM = ilmastoystävällinen, VS = valtion suositus
+IGNORED_TRAILING_RE = re.compile(r"[\s,]+(?:a|ilm|vs)(?:[\s,]+(?:a|ilm|vs))*$", re.IGNORECASE)
 PRICE_NOTE_RE = re.compile(r"\bhinta(an)?\b", re.IGNORECASE)
 
 
@@ -370,7 +383,13 @@ def tidy_lounaat_info(menus: dict, info: list):
             if m:
                 title = title[: m.start()].strip()
                 item["price"] = item.get("price") or format_price(m)
+            title = IGNORED_TRAILING_RE.sub("", title)
             title, more_diets, _ = parse_dish_line(title)
+            title = IGNORED_TRAILING_RE.sub("", title)
+            glued = GLUED_DIETS_RE.search(title)
+            if glued:
+                more_diets += list(glued.group(0).upper())
+                title = title[: glued.start()]
             title = re.sub(r"\s*,?\s+k$", "", title).strip(" ,")
             item["title"] = title
             item["diets"] = normalize_diets(item["diets"] + more_diets)

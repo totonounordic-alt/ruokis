@@ -2,11 +2,15 @@
 
 Yksi koodipohja usean toimipisteen lounassivuille:
 
-- **Pinninkadun lounas** (Tampere): https://pinninkatu.aihio.fyi
-- **Ratinan lounas** (Tampere): https://ratinanlounas.aihio.fyi
-- **Rantakadun lounas** (Kokkola): https://rantakadunlounas.aihio.fyi
+- **Pinninkadun lounas** (Tampere): https://pinninkatu.aihio.fyi – erillinen sivusto
+- **ruokis.aihio.fyi**: Rantakadun lounas (`/kokkola`), Ratinan lounas (`/ratina`) ja
+  Vaasanpuistikon lounas (`/vaasa`); juuressa valintasivu
 
-Sivun yläpalkin valitsimella voi siirtyä toimipisteestä toiseen.
+Toimipisteet kuuluvat verkostoihin (`sites.json`: `networks`). Yläpalkin valitsin näyttää vain
+saman verkoston toimipisteet, eikä verkostojen välillä linkitetä. Ennen kuin ruokis.aihio.fyi
+on otettu käyttöön, sen polut toimivat väliaikaisesti myös osoitteessa pinninkatu.aihio.fyi
+(`fallbackHosts`). Vanhat osoitteet rantakadunlounas.aihio.fyi ja ratinanlounas.aihio.fyi
+ohjataan uusiin (`legacyHosts`), kun ne on liitetty tähän Workeriin.
 
 ## Rakenne
 
@@ -23,12 +27,10 @@ Sivun yläpalkin valitsimella voi siirtyä toimipisteestä toiseen.
 
 ## Osoitteet
 
-Toimipiste valitaan osoitteen perusteella, ja molemmat tavat toimivat yhtä aikaa:
-
-- **aladomain**, esim. `pinninkatu.aihio.fyi` (`hosts` sites.jsonissa)
-- **polku**, esim. `<yhteinen-osoite>/pinninkatu`
-
-Muuten näytetään oletustoimipiste (`defaultSite`). Paikallisesti voi käyttää myös `?paikka=pinninkatu`.
+- **oma osoite**: `hosts`, esim. pinninkatu.aihio.fyi
+- **polku verkoston osoitteessa**: esim. ruokis.aihio.fyi/vaasa
+- tuntemattomassa osoitteessa (paikallinen testaus) näytetään `defaultSite`, ja polut toimivat.
+  Ilman Workeria voi käyttää myös `?paikka=vaasa`.
 
 ## Toimipisteen lisääminen
 

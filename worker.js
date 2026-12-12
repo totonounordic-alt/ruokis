@@ -1,26 +1,77 @@
-// Palvelee kaikkia toimipisteiden lounassivuja samasta koodista.
+// Palvelee kaikkia toimipisteiden lounassivuja samasta koodista (sites.json).
 //
-// Toimipiste valitaan osoitteen perusteella (sites.json):
-//   - aladomain, esim. pinninkatu.aihio.fyi  -> hosts-lista
-//   - polku, esim. ruokis.aihio.fyi/pinninkatu
-// Muuten näytetään oletustoimipiste (defaultSite).
+// Toimipisteet kuuluvat verkostoihin (sites.json: networks):
+//   - toimipiste omassa osoitteessaan: hosts, esim. pinninkatu.aihio.fyi/
+//   - verkoston toimipisteet polkuina: esim. ruokis.aihio.fyi/kokkola, juuressa valintasivu
+//   - vanhat osoitteet (legacyHosts) ohjataan uuteen osoitteeseen
+//   - fallbackHosts: väliaikaiset osoitteet, joissa verkoston polut toimivat ennen oman
+//     osoitteen käyttöönottoa
+// Toimipistettä ei näytetä toisen verkoston osoitteessa, joten verkostot pysyvät erillään.
 //
 // Somepalvelut (WhatsApp, Facebook, Slack ym.) lukevat linkin esikatselun HTML:stä ilman
 // JavaScriptiä, joten toimipisteen otsikko, kuvaus ja kuva kirjoitetaan sivuun jo täällä.
-// Samalla <html>-elementti saa data-site- ja data-theme-attribuutit, jolloin oikea teema
-// näkyy heti ilman välähdystä.
+// Samalla <html>-elementti saa data-site- ja data-theme-attribuutit ja vuodenajan mukaisen
+// kuvituksen, jolloin oikea teema näkyy heti ilman välähdystä.
 import conf from "./sites.json";
 
 const published = (id) => Boolean(conf.sites[id]) && conf.sites[id].published !== false;
+const networks = conf.networks || {};
 
-// Polku voittaa aladomainin, joten esim. pinninkatu.aihio.fyi/ratina näyttää Ratinan
-function siteFor(url) {
-  const m = url.pathname.match(/^\/([a-z0-9-]+)\/?$/);
-  if (m && published(m[1])) return m[1];
+// Verkostot, joiden toimipisteitä tässä osoitteessa saa näyttää (null = tuntematon osoite,
+// esim. paikallinen testaus tai workers.dev, jossa kaikki toimipisteet näytetään)
+function networksFor(host) {
+  const found = Object.entries(networks)
+    .filter(([, n]) => (n.hosts || []).includes(host) || (n.fallbackHosts || []).includes(host))
+    .map(([id]) => id);
+  return found.length ? found : null;
+}
+
+function legacyRedirect(url) {
   for (const [id, site] of Object.entries(conf.sites)) {
-    if (published(id) && (site.hosts || []).includes(url.hostname)) return id;
+    if (published(id) && (site.legacyHosts || []).includes(url.hostname)) {
+      const home = (networks[site.network] || {}).hosts || [];
+      if (home.length) return Response.redirect(`https://${home[0]}/${id}`, 301);
+    }
   }
   return null;
+}
+
+function siteFor(url) {
+  const allowed = networksFor(url.hostname);
+  const ok = (id) => published(id) && (!allowed || allowed.includes(conf.sites[id].network));
+  const m = url.pathname.match(/^\/([a-z0-9-]+)\/?$/);
+  if (m && m[1] !== "index.html") return ok(m[1]) ? m[1] : null;
+  for (const [id, site] of Object.entries(conf.sites)) {
+    if (ok(id) && (site.hosts || []).includes(url.hostname)) return id;
+  }
+  return allowed ? null : conf.defaultSite;
+}
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+// Verkoston juurisivu: lista toimipisteistä
+function networkHome(networkId) {
+  const n = networks[networkId];
+  const sites = Object.entries(conf.sites).filter(([id, s]) => published(id) && s.network === networkId);
+  const cards = sites
+    .map(
+      ([id, s]) => `<a class="card" href="/${id}"><img src="/${esc(s.icons.svg)}" alt="" width="48" height="48">
+      <span><b>${esc(s.brandMain)} lounas</b><small>${esc(s.kicker)}</small></span></a>`
+    )
+    .join("");
+  return new Response(
+    `<!DOCTYPE html><html lang="fi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(n.title || "Lounaslistat")}</title><meta name="description" content="${esc(n.description || "")}">
+<meta name="color-scheme" content="light dark"><style>
+:root{--bg:#f2f6fc;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--text:#e2e8f0;--muted:#8a99b0;--line:#2a3852}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:2.5rem 1rem}h1{font-size:1.7rem;margin:0 0 .3rem}p{color:var(--muted);margin:0 0 1.6rem}
+.card{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;margin-bottom:.8rem;color:inherit;text-decoration:none}
+.card:hover{border-color:#93c5fd}.card img{border-radius:12px}.card b{display:block;font-size:1.1rem}.card small{color:var(--muted)}
+</style></head><body><main><h1>${esc(n.title || "Lounaslistat")}</h1><p>${esc(n.description || "")}</p>${cards}</main></body></html>`,
+    { headers: { "content-type": "text/html; charset=utf-8" } }
+  );
 }
 
 const abs = (origin, p) => (/^https?:\/\//.test(p) ? p : origin + "/" + p.replace(/^\//, ""));
@@ -47,14 +98,20 @@ class SetText {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const redirect = legacyRedirect(url);
+    if (redirect) return redirect;
+
     const isPage = url.pathname === "/" || url.pathname === "/index.html" || /^\/[a-z0-9-]+\/?$/.test(url.pathname);
     if (!isPage) return env.ASSETS.fetch(request);
 
-    const id = siteFor(url);
-    // Tuntematon polku, joka ei ole toimipiste: tavallinen tiedosto tai 404
-    if (!id && url.pathname !== "/" && url.pathname !== "/index.html") return env.ASSETS.fetch(request);
+    const siteId = siteFor(url);
+    if (!siteId) {
+      const allowed = networksFor(url.hostname) || [];
+      const home = allowed.find((n) => (networks[n].hosts || []).includes(url.hostname));
+      if ((url.pathname === "/" || url.pathname === "/index.html") && home) return networkHome(home);
+      return env.ASSETS.fetch(request); // tavallinen tiedosto tai 404
+    }
 
-    const siteId = id || conf.defaultSite;
     const site = conf.sites[siteId];
     // Assets-palvelu ohjaa /index.html-osoitteen juureen, joten haetaan sivu juuresta
     const page = await env.ASSETS.fetch(new Request(new URL("/", url), request));

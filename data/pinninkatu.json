@@ -1,6 +1,6 @@
 {
   "site": "pinninkatu",
-  "updated": "12.12.2026 klo 22.06",
+  "updated": "12.12.2026 klo 22.27",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -4156,15 +4156,18 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/zarillo/tampere"
       },
-      "info": [
-        "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:"
-      ],
       "menus": {
         "0": [
           {
             "title": "Klassikkoburgerateriat",
             "diets": [],
             "price": "12,80 €"
+          },
+          {
+            "title": "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:",
+            "diets": [],
+            "price": null,
+            "desc": "Porsaan ulkofilee 12,80 € Kanan rintafilee 12,80 € Lohi 15,70 € Naudan ulkofilee 16,70 €"
           },
           {
             "title": "Salaatit: Päivän lounasannos Crispy chicken tacot, seuranaan loaded nachos",
@@ -4187,6 +4190,12 @@
             "price": "12,80 €"
           },
           {
+            "title": "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:",
+            "diets": [],
+            "price": null,
+            "desc": "Porsaan ulkofilee 12,80 € Kanan rintafilee 12,80 € Lohi 15,70 € Naudan ulkofilee 16,70 €"
+          },
+          {
             "title": "Salaatit: Päivän lounasannos Friteeratut kanapyörykät riisillä & sweet chili dipillä, sekä pikkelikasviksia ja chilikurkkua",
             "diets": [],
             "price": "12,80 €"
@@ -4199,6 +4208,12 @@
             "price": "12,80 €"
           },
           {
+            "title": "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:",
+            "diets": [],
+            "price": null,
+            "desc": "Porsaan ulkofilee 12,80 € Kanan rintafilee 12,80 € Lohi 15,70 € Naudan ulkofilee 16,70 €"
+          },
+          {
             "title": "Salaatit: Päivän lounasannos Possun sipulipihvi maustevoilla ja lämpimillä kasviksilla sekä uuniperuna",
             "diets": [],
             "price": "12,80 €"
@@ -4209,6 +4224,12 @@
             "title": "Klassikkoburgerateriat",
             "diets": [],
             "price": "12,80 €"
+          },
+          {
+            "title": "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:",
+            "diets": [],
+            "price": null,
+            "desc": "Porsaan ulkofilee 12,80 € Kanan rintafilee 12,80 € Lohi 15,70 € Naudan ulkofilee 16,70 €"
           },
           {
             "title": "Salaatit: Päivän lounasannos Quesadilla kanalla sekä ranskalaiset",
@@ -4678,7 +4699,8 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Char siu pork // shoyu broth // marinated egg // green onions // corn // shiitake // nori"
           },
           {
             "title": "Shio chicken ramen",
@@ -4686,7 +4708,8 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried karaage chicken // clear chicken broth // marinated egg // green onions // shiitake // corn // schezuan oil // nori"
           },
           {
             "title": "Vegan ramen",
@@ -4695,12 +4718,14 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Inari tofu // soy milk broth // bok choy // green onions // shiitake // schezuan pepper oil // nori"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or vegan"
           },
           {
             "title": "Salmon poke",
@@ -4708,7 +4733,8 @@
               "L",
               "M"
             ],
-            "price": "14,90 €"
+            "price": "14,90 €",
+            "desc": "Marinated raw salmon // furikake rice // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Eggplant poke",
@@ -4717,7 +4743,8 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Caramellized eggplant with tempeh // spiced rice // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Chicken katsu bowl",
@@ -4725,17 +4752,20 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or veggie"
           },
           {
             "title": "Salmon poke salad",
             "diets": [],
-            "price": "14,90 €"
+            "price": "14,90 €",
+            "desc": "Marinated raw salmon // mixed greens // passion vinaigrette // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Eggplant poke salad",
@@ -4745,7 +4775,8 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Caramellized eggplant with tempeh // mixed greens // passion vinaigrette // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Chicken katsu salad",
@@ -4753,12 +4784,14 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried chicken // katsu sauce // mixed greens // passion vinaigrette // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or vegan"
           }
         ],
         "1": [
@@ -4768,7 +4801,8 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Char siu pork // shoyu broth // marinated egg // green onions // corn // shiitake // nori"
           },
           {
             "title": "Shio chicken ramen",
@@ -4776,7 +4810,8 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried karaage chicken // clear chicken broth // marinated egg // green onions // shiitake // corn // schezuan oil // nori"
           },
           {
             "title": "Vegan ramen",
@@ -4785,12 +4820,14 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Inari tofu // soy milk broth // bok choy // green onions // shiitake // schezuan pepper oil // nori"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or vegan"
           },
           {
             "title": "Salmon poke",
@@ -4798,7 +4835,8 @@
               "L",
               "M"
             ],
-            "price": "14,90 €"
+            "price": "14,90 €",
+            "desc": "Marinated raw salmon // furikake rice // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Eggplant poke",
@@ -4807,7 +4845,8 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Caramellized eggplant with tempeh // spiced rice // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Chicken katsu bowl",
@@ -4815,17 +4854,20 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or veggie"
           },
           {
             "title": "Salmon poke salad",
             "diets": [],
-            "price": "14,90 €"
+            "price": "14,90 €",
+            "desc": "Marinated raw salmon // mixed greens // passion vinaigrette // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Eggplant poke salad",
@@ -4835,7 +4877,8 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Caramellized eggplant with tempeh // mixed greens // passion vinaigrette // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Chicken katsu salad",
@@ -4843,12 +4886,14 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried chicken // katsu sauce // mixed greens // passion vinaigrette // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or vegan"
           }
         ],
         "2": [
@@ -4858,7 +4903,8 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Char siu pork // shoyu broth // marinated egg // green onions // corn // shiitake // nori"
           },
           {
             "title": "Shio chicken ramen",
@@ -4866,7 +4912,8 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried karaage chicken // clear chicken broth // marinated egg // green onions // shiitake // corn // schezuan oil // nori"
           },
           {
             "title": "Vegan ramen",
@@ -4875,12 +4922,14 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Inari tofu // soy milk broth // bok choy // green onions // shiitake // schezuan pepper oil // nori"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or vegan"
           },
           {
             "title": "Salmon poke",
@@ -4888,7 +4937,8 @@
               "L",
               "M"
             ],
-            "price": "14,90 €"
+            "price": "14,90 €",
+            "desc": "Marinated raw salmon // furikake rice // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Eggplant poke",
@@ -4897,7 +4947,8 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Caramellized eggplant with tempeh // spiced rice // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Chicken katsu bowl",
@@ -4905,17 +4956,20 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or veggie"
           },
           {
             "title": "Salmon poke salad",
             "diets": [],
-            "price": "14,90 €"
+            "price": "14,90 €",
+            "desc": "Marinated raw salmon // mixed greens // passion vinaigrette // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Eggplant poke salad",
@@ -4925,7 +4979,8 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Caramellized eggplant with tempeh // mixed greens // passion vinaigrette // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Chicken katsu salad",
@@ -4933,12 +4988,14 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried chicken // katsu sauce // mixed greens // passion vinaigrette // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or vegan"
           }
         ],
         "3": [
@@ -4948,7 +5005,8 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Char siu pork // shoyu broth // marinated egg // green onions // corn // shiitake // nori"
           },
           {
             "title": "Shio chicken ramen",
@@ -4956,7 +5014,8 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried karaage chicken // clear chicken broth // marinated egg // green onions // shiitake // corn // schezuan oil // nori"
           },
           {
             "title": "Vegan ramen",
@@ -4965,12 +5024,14 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Inari tofu // soy milk broth // bok choy // green onions // shiitake // schezuan pepper oil // nori"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or vegan"
           },
           {
             "title": "Salmon poke",
@@ -4978,7 +5039,8 @@
               "L",
               "M"
             ],
-            "price": "14,90 €"
+            "price": "14,90 €",
+            "desc": "Marinated raw salmon // furikake rice // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Eggplant poke",
@@ -4987,7 +5049,8 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Caramellized eggplant with tempeh // spiced rice // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Chicken katsu bowl",
@@ -4995,17 +5058,20 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or veggie"
           },
           {
             "title": "Salmon poke salad",
             "diets": [],
-            "price": "14,90 €"
+            "price": "14,90 €",
+            "desc": "Marinated raw salmon // mixed greens // passion vinaigrette // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Eggplant poke salad",
@@ -5015,7 +5081,8 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Caramellized eggplant with tempeh // mixed greens // passion vinaigrette // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Chicken katsu salad",
@@ -5023,12 +5090,14 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried chicken // katsu sauce // mixed greens // passion vinaigrette // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or vegan"
           }
         ],
         "4": [
@@ -5038,7 +5107,8 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Char siu pork // shoyu broth // marinated egg // green onions // corn // shiitake // nori"
           },
           {
             "title": "Shio chicken ramen",
@@ -5046,7 +5116,8 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried karaage chicken // clear chicken broth // marinated egg // green onions // shiitake // corn // schezuan oil // nori"
           },
           {
             "title": "Vegan ramen",
@@ -5055,12 +5126,14 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Inari tofu // soy milk broth // bok choy // green onions // shiitake // schezuan pepper oil // nori"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or vegan"
           },
           {
             "title": "Salmon poke",
@@ -5068,7 +5141,8 @@
               "L",
               "M"
             ],
-            "price": "14,90 €"
+            "price": "14,90 €",
+            "desc": "Marinated raw salmon // furikake rice // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Eggplant poke",
@@ -5077,7 +5151,8 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Caramellized eggplant with tempeh // spiced rice // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Chicken katsu bowl",
@@ -5085,17 +5160,20 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or veggie"
           },
           {
             "title": "Salmon poke salad",
             "diets": [],
-            "price": "14,90 €"
+            "price": "14,90 €",
+            "desc": "Marinated raw salmon // mixed greens // passion vinaigrette // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Eggplant poke salad",
@@ -5105,7 +5183,8 @@
               "M",
               "Veg"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Caramellized eggplant with tempeh // mixed greens // passion vinaigrette // avocado // pickled cucumber // spring onions // nori // sweet and spicy pineapple // watermelon radish"
           },
           {
             "title": "Chicken katsu salad",
@@ -5113,12 +5192,14 @@
               "L",
               "M"
             ],
-            "price": "12,90 €"
+            "price": "12,90 €",
+            "desc": "Fried chicken // katsu sauce // mixed greens // passion vinaigrette // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
             "title": "Lunch combo with dumplings",
             "diets": [],
-            "price": "4,50 €"
+            "price": "4,50 €",
+            "desc": "Add 3 dumplings // chicken or vegan"
           }
         ]
       }
@@ -5534,7 +5615,8 @@
               "G",
               "L"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Mureaa kanaa mausteisessa sipuli-pinaattikastikkeessa"
           },
           {
             "title": "Veg. jalfrezi",
@@ -5542,14 +5624,16 @@
               "G",
               "L"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Erilaisia vihanneksia kermaisessa tomaatti-sipulikastikkeessa"
           },
           {
             "title": "Aloo gobi masala",
             "diets": [
               "Veg"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Perunaa ja kukkakaalia maustettuna aromikkaalla mausteseoksella"
           }
         ],
         "1": [
@@ -5559,19 +5643,22 @@
               "G",
               "L"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Voikana kanaa tomaatti–kerma–voikastikkeessa mausteiden kanssa"
           },
           {
             "title": "Choley palak",
             "diets": [],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Kikherneitä täyteläisessä pinaatti-tomaattikastikkeessa"
           },
           {
             "title": "Bhindi do pyaza",
             "diets": [
               "Veg"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Okraa paistettuna sipulin, juustokuminan ja mausteiden kanssa"
           }
         ],
         "2": [
@@ -5581,7 +5668,8 @@
               "G",
               "L"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Mehevää kanaa täyteläisessä sipulipohjainen kastike, jossa vivahde mustapippuria / lamb rassa on mausteinen intialainen lammascurry"
           },
           {
             "title": "Dal dhaba",
@@ -5589,14 +5677,16 @@
               "G",
               "L"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Keltaisia linssejä hitaasti haudutettuna valkosipulin, paistetun sipulin ja mausteiden kanssa"
           },
           {
             "title": "Handi",
             "diets": [
               "Veg"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Kausivihanneksia hitaasti haudutettuna tomaatti-sipulikastikkeessa"
           }
         ],
         "3": [
@@ -5606,7 +5696,8 @@
               "G",
               "L"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Kermainen ja laktoositon kanakastike, joka on maustettu intialaisittain. sisältää sipulia"
           },
           {
             "title": "Palak paneer",
@@ -5614,7 +5705,8 @@
               "G",
               "L"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Paneer-juustoa pehmeässä pinaattikastikkeessa"
           },
           {
             "title": "Jeera aloo",
@@ -5623,7 +5715,8 @@
               "L",
               "Veg"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Perunoita maustettuna juustokuminalla ja korianterilla"
           }
         ],
         "4": [
@@ -5633,7 +5726,8 @@
               "G",
               "L"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Kana, joka on kypsennetty runsaassa kermakastikkeessa sipulin, valkosipulin ja cashewpähkinöiden kanssa, voin ja mausteiden kera"
           },
           {
             "title": "Paneer jalfrezi",
@@ -5641,7 +5735,8 @@
               "G",
               "L"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Paneer, bell peppers, and onions in a spiced tomato sauce"
           },
           {
             "title": "Aloo tamatar",
@@ -5649,7 +5744,8 @@
               "G",
               "L"
             ],
-            "price": "13,50 €"
+            "price": "13,50 €",
+            "desc": "Perunoita ja tomaatteja haudutettuna intialaisilla mausteilla"
           }
         ]
       }

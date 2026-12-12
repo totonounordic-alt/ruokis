@@ -1416,6 +1416,30 @@
       --hero-position: 64% 62%;
     }
 
+    /* Vaasan teema: talvi-illan sininen ja esplanadin valopallojen kulta */
+    :root[data-theme="vaasa"] {
+      --bg-page: #f2f4f8;
+      --bg-header-start: #0d1a33;
+      --bg-header-end: #1f3a5f;
+      --surface-soft: #f7f9fc;
+      --surface-Tint: #e9eef6;
+      --primary: #8a5d0f;
+      --primary-dark: #6f4a0a;
+      --primary-soft: #f6ead0;
+      --border-soft: rgba(31, 58, 95, 0.1);
+      --chip-bg: #f8f0dc;
+      --chip-border: #e8d2a0;
+      --hero-position: 74% 40%;
+      --hero-pattern: radial-gradient(circle at 20% 30%, rgba(255, 215, 120, 0.08) 0 2px, transparent 3px);
+      --hero-gradient: linear-gradient(135deg, #0b1730 0%, #16294a 55%, #26406a 100%);
+      --hero-accent: #ffd77a;
+    }
+
+    :root[data-theme="vaasa"] .soft-btn.active,
+    :root[data-theme="vaasa"] .diet-pill.active {
+      box-shadow: 0 4px 12px rgba(138, 93, 15, 0.25);
+    }
+
     /* ==========================================================================
        7c. TULLINTORIN TEEMA – valkoinen funkkis, grafiitti ja lasiholvin kuparikehys
        ========================================================================== */
@@ -1519,6 +1543,24 @@
         --control-bg: #17222a;
         --control-border: #26363f;
         --tag-bg: #1c2930;
+      }
+
+      :root[data-theme="vaasa"] {
+        --bg-page: #0a0f1a;
+        --bg-header-start: #070d1a;
+        --bg-header-end: #14243f;
+        --surface: #121a29;
+        --surface-soft: #172133;
+        --surface-Tint: #1b263b;
+        --primary: #f0c25a;
+        --primary-dark: #f6d68a;
+        --primary-soft: #3a2c10;
+        --border-soft: rgba(240, 194, 90, 0.14);
+        --chip-bg: rgba(240, 194, 90, 0.12);
+        --chip-border: rgba(240, 194, 90, 0.3);
+        --control-bg: #172133;
+        --control-border: #26324a;
+        --tag-bg: #1b263b;
       }
 
       :root[data-theme="tullintori"] {
@@ -1799,22 +1841,28 @@
       };
     }
 
-    // Toimipisteen valitsin: siirtyy toisen toimipisteen omaan osoitteeseen
+    // Toimipisteen osoite: oma osoite (hosts) juuressa, verkoston toimipisteet polkuina (/kokkola).
+    // Paikallisessa testauksessa ilman Workeria käytetään ?paikka=-parametria.
+    function siteHref(conf, id) {
+      if ((conf.sites[id].hosts || []).includes(location.hostname)) return "/";
+      return /^\/[a-z0-9-]*\/?$/.test(location.pathname) && !location.search.includes("paikka=")
+        ? `/${id}`
+        : `${location.pathname}?paikka=${encodeURIComponent(id)}`;
+    }
+
+    // Toimipisteen valitsin: vain saman verkoston toimipisteet (verkostot eivät linkitä toisiinsa)
     function renderSiteSwitch(conf) {
       const el = document.getElementById("siteSwitch");
-      const ids = Object.keys(conf.sites).filter((k) => conf.sites[k].published !== false);
+      const ids = Object.keys(conf.sites).filter(
+        (k) => conf.sites[k].published !== false && conf.sites[k].network === SITE.network
+      );
       if (ids.length < 2) return;
       el.innerHTML = ids
         .map((k) => `<option value="${esc(k)}"${k === SITE_ID ? " selected" : ""}>${esc(conf.sites[k].kicker)}</option>`)
         .join("");
       el.hidden = false;
-      const knownHost = ids.some((k) => (conf.sites[k].hosts || []).includes(location.hostname));
       el.addEventListener("change", () => {
-        const target = conf.sites[el.value];
-        location.href =
-          knownHost && target.hosts && target.hosts.length
-            ? `https://${target.hosts[0]}/`
-            : `${location.pathname}?paikka=${encodeURIComponent(el.value)}`;
+        location.href = siteHref(conf, el.value);
       });
     }
 
@@ -1859,6 +1907,7 @@
       const ok = (key) => conf.sites[key] && conf.sites[key].published !== false;
       if (!ok(id)) id = conf.defaultSite;
       applySite(id, conf.sites[id]);
+      document.querySelector(".brand-link").href = siteHref(conf, id);
       renderSiteSwitch(conf);
     }
 

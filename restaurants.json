@@ -753,6 +753,205 @@
         "Päivän burger & fries 14 €. Myös lounasannokset 14–25 € (lihapullat, lohisalaatti, pihvit).",
         "Lounaaseen sisältyy salaattipöytä, jäätelöbuffet ja kahvi."
       ]
+    },
+    "vaasa-bank": {
+      "name": "Bank Food & Wine",
+      "address": "Hovioikeudenpuistikko 11",
+      "city": "Vaasa",
+      "lat": 63.09588,
+      "lon": 21.61143,
+      "hours": "11:00–14:00",
+      "price": null,
+      "url": "https://bankandpocket.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/bank-food-wine/vaasa"
+      }
+    },
+    "trattoria-puistikko": {
+      "name": "Trattoria Puistikko",
+      "address": "Hovioikeudenpuistikko 18",
+      "city": "Vaasa",
+      "lat": 63.09674,
+      "lon": 21.61889,
+      "hours": "11:00–14:00",
+      "price": null,
+      "url": "https://www.raflaamo.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/trattoria-puistikko/vaasa"
+      }
+    },
+    "wasafiika": {
+      "name": "WasaFiika",
+      "address": "Wasaborgsgränden 4",
+      "city": "Vaasa",
+      "lat": 63.09448,
+      "lon": 21.61533,
+      "hours": "11:00–14:00",
+      "price": null,
+      "url": "https://andreasknip.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/wasafiika/vaasa"
+      }
+    },
+    "venn-vaasa": {
+      "name": "Venn Vaasa",
+      "address": "Ylätori 2",
+      "city": "Vaasa",
+      "lat": 63.09562,
+      "lon": 21.6151,
+      "hours": "11:00–14:00",
+      "price": null,
+      "url": "https://www.raflaamo.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/venn-vaasa/vaasa"
+      }
+    },
+    "ernst-salonger": {
+      "name": "Ernst Salonger",
+      "address": "Hietasaarenkatu 7",
+      "city": "Vaasa",
+      "lat": 63.09579,
+      "lon": 21.60217,
+      "hours": "11:00–14:00",
+      "price": null,
+      "url": "https://www.wasateater.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/ernst-salonger/vaasa"
+      },
+      "info": [
+        "Lounas tiistaista perjantaihin."
+      ]
+    },
+    "fondis": {
+      "name": "Brasserie & Bar Fondis",
+      "address": "Hovioikeudenpuistikko 15",
+      "city": "Vaasa",
+      "lat": 63.09632,
+      "lon": 21.61474,
+      "hours": "11:00–14:00",
+      "price": null,
+      "url": "https://fondis.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/fondis/vaasa"
+      }
+    },
+    "cafe-no8": {
+      "name": "Cafe & Wine Bar No8",
+      "address": "Vaasanpuistikko 18",
+      "city": "Vaasa",
+      "lat": 63.09495,
+      "lon": 21.6178,
+      "hours": "11:00–14:00",
+      "price": null,
+      "url": "https://cafewinebar8.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/cafe-wine-bar-no8/vaasa"
+      }
+    },
+    "mamas-kitchen": {
+      "name": "Mama's Kitchen",
+      "address": "Rauhankatu 17",
+      "city": "Vaasa",
+      "lat": 63.09182,
+      "lon": 21.60786,
+      "hours": "10:30–14:30",
+      "price": null,
+      "url": "https://www.mamaskitchen.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/mamas-kitchen/vaasa"
+      }
+    },
+    "el-diablito": {
+      "name": "El Diablito",
+      "address": "Hovioikeudenpuistikko 19",
+      "city": "Vaasa",
+      "lat": 63.09692,
+      "lon": 21.61863,
+      "hours": "11:00–14:00",
+      "price": null,
+      "url": "https://www.diablito.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/diablito/vaasa"
+      }
+    },
+    "bacchus": {
+      "name": "Bacchus & Svenska Klubben",
+      "address": "Rantakatu 4",
+      "city": "Vaasa",
+      "lat": 63.09712,
+      "lon": 21.60211,
+      "hours": "10:30–14:30",
+      "price": null,
+      "url": "https://bacchus.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/bacchus/vaasa"
+      }
+    },
+    "sunsari": {
+      "name": "Ravintola Sunsari",
+      "address": "Hietasaarenkatu 18",
+      "city": "Vaasa",
+      "lat": 63.09795,
+      "lon": 21.61467,
+      "hours": "11:00–15:00",
+      "price": null,
+      "url": "https://www.ravintolasunsari.com",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/ravintola-sunsari/vaasa"
+      }
+    },
+    "pancho-villa-vaasa": {
+      "name": "Pancho Villa Vaasa",
+      "address": "Vaasanpuistikko 17",
+      "city": "Vaasa",
+      "lat": 63.09594,
+      "lon": 21.62016,
+      "hours": "11:00–14:00",
+      "price": null,
+      "url": "https://panchovilla.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/pancho-villa/vaasa"
+      }
+    },
+    "food-co-hermes": {
+      "name": "Food & Co Hermes",
+      "address": "Kauppapuistikko 2",
+      "city": "Vaasa",
+      "lat": 63.0946,
+      "lon": 21.61676,
+      "hours": "11:00–13:00",
+      "price": null,
+      "url": "https://www.compass-group.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/food-co-hermes/vaasa"
+      }
+    },
+    "scandic-vaasa": {
+      "name": "Scandic Vaasa",
+      "address": "Rosteninkatu 6",
+      "city": "Vaasa",
+      "lat": 63.09806,
+      "lon": 21.61813,
+      "hours": "11:00–14:00",
+      "price": null,
+      "url": "https://www.scandichotels.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/scandic-vaasa/vaasa"
+      }
     }
   }
 }

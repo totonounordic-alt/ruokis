@@ -1,5 +1,5 @@
 {
-  "_ohje": "Toimipisteet. Hakuskripti, sivu ja Worker lukevat tämän tiedoston. Ravintolat viittaavat restaurants.json-rekisteriin. published: false = ei vielä julkaistu.",
+  "_ohje": "Toimipisteet. Hakuskripti, sivu ja Worker lukevat tämän tiedoston. Ravintolat viittaavat restaurants.json-rekisteriin. published: false = ei vielä julkaistu. network: verkosto, jonka sisällä toimipisteiden valitsin linkittää. Verkoston toimipisteet ovat polkuina sen osoitteessa (esim. ruokis.aihio.fyi/kokkola); hosts = toimipiste omassa osoitteessaan; legacyHosts = vanhat osoitteet, jotka ohjataan uuteen; fallbackHosts = väliaikaiset osoitteet, joissa verkoston polut toimivat ennen oman osoitteen käyttöönottoa.",
   "defaultSite": "pinninkatu",
   "sites": {
     "pinninkatu": {
@@ -62,13 +62,11 @@
       "groups": {
         "label": "Alue",
         "other": "Muut"
-      }
+      },
+      "network": "pinninkatu"
     },
-    "rantakatu": {
+    "kokkola": {
       "published": true,
-      "hosts": [
-        "rantakadunlounas.aihio.fyi"
-      ],
       "title": "Rantakadun lounas – Kokkola",
       "description": "Kokkolan Rantakadun ja keskustan lounaslistat yhdellä silmäyksellä.",
       "brandMain": "Rantakadun",
@@ -104,7 +102,7 @@
       "ogImage": "assets/og-rantakatu-kesa.jpg",
       "ogImageWinter": "assets/og-rantakatu-talvi.jpg",
       "feedbackProject": "lounas-kokkola",
-      "data": "data/rantakatu.json",
+      "data": "data/kokkola.json",
       "groups": {
         "label": "Alue",
         "other": "Muut"
@@ -117,13 +115,15 @@
         "pancho-villa",
         "madez",
         "coccolita"
-      ]
+      ],
+      "legacyHosts": [
+        "rantakadunlounas.aihio.fyi"
+      ],
+      "hosts": [],
+      "network": "ruokis"
     },
     "ratina": {
       "published": true,
-      "hosts": [
-        "ratinanlounas.aihio.fyi"
-      ],
       "title": "Ratinan lounas – Tampere",
       "description": "Ratinan ja lähikortteleiden lounaslistat yhdellä silmäyksellä.",
       "brandMain": "Ratinan",
@@ -169,7 +169,86 @@
         "bistro-dindin",
         "aloha-ramen",
         "2hk"
+      ],
+      "legacyHosts": [
+        "ratinanlounas.aihio.fyi"
+      ],
+      "hosts": [],
+      "network": "ruokis"
+    },
+    "vaasa": {
+      "published": true,
+      "network": "ruokis",
+      "hosts": [],
+      "title": "Vaasanpuistikon lounas – Vaasa",
+      "description": "Vaasan keskustan ja Vaasanpuistikon lähiravintoloiden lounaslistat yhdellä silmäyksellä.",
+      "brandMain": "Vaasanpuistikon",
+      "kicker": "Vaasa · Vaasanpuistikko",
+      "place": "Vaasanpuistikolla",
+      "placeGenitive": "Vaasanpuistikon",
+      "centerName": "Vaasanpuistikolta",
+      "address": "Vaasanpuistikko 16, Vaasa",
+      "center": {
+        "lat": 63.0948081,
+        "lon": 21.6156697
+      },
+      "radius": 750,
+      "theme": "vaasa",
+      "themeColor": "#0d1a33",
+      "hero": {
+        "image": "assets/vaasa-kesa.svg",
+        "label": "Piirros: Vaasan esplanadi",
+        "winterImage": "assets/vaasa-talvi.svg",
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "icons": {
+        "svg": "assets/favicon-vaasa.svg",
+        "png": "assets/vaasa-favicon-32.png",
+        "touch": "assets/vaasa-apple-touch-icon.png"
+      },
+      "ogImage": "assets/og-vaasa-kesa.jpg",
+      "ogImageWinter": "assets/og-vaasa-talvi.jpg",
+      "feedbackProject": "lounas-vaasa",
+      "data": "data/vaasa.json",
+      "restaurants": [
+        "vaasa-bank",
+        "trattoria-puistikko",
+        "wasafiika",
+        "venn-vaasa",
+        "ernst-salonger",
+        "fondis",
+        "cafe-no8",
+        "mamas-kitchen",
+        "el-diablito",
+        "bacchus",
+        "sunsari",
+        "pancho-villa-vaasa",
+        "food-co-hermes",
+        "scandic-vaasa"
       ]
+    }
+  },
+  "networks": {
+    "pinninkatu": {
+      "hosts": [
+        "pinninkatu.aihio.fyi"
+      ]
+    },
+    "ruokis": {
+      "hosts": [
+        "ruokis.aihio.fyi"
+      ],
+      "fallbackHosts": [
+        "pinninkatu.aihio.fyi"
+      ],
+      "title": "Lounaslistat",
+      "description": "Toimipisteiden lähiravintoloiden lounaslistat yhdellä silmäyksellä."
     }
   }
 }
