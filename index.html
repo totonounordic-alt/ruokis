@@ -13,6 +13,14 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/tullintori-favicon-32.png" id="faviconPng" />
   <link rel="apple-touch-icon" href="/assets/tullintori-apple-touch-icon.png" id="touchIcon" />
   <script>
+    // Retrotila (luonnos): ?retro=1 / ?retro=0, valinta muistetaan selaimessa
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("retro");
+        if (q === "1" || q === "0") localStorage.setItem("ruokis_retro", q);
+        if (localStorage.getItem("ruokis_retro") === "1") document.documentElement.dataset.retro = "1";
+      } catch (e) {}
+    })();
     // Toimipiste: Workerin asettama data-site > ?paikka=… > polku /pinninkatu
     (function () {
       var root = document.documentElement;
@@ -1581,6 +1589,208 @@
         --tag-bg: #232930;
       }
     }
+
+    /* ==========================================================================
+       9. EGA-RETROTILA (luonnos): ?retro=1 käynnistää, ?retro=0 sammuttaa, valinta muistetaan.
+          EGA:n 16 väriä, IBM VGA -kirjasin ja DOS-ikkunat. Kirjasin: The Ultimate Oldschool PC
+          Font Pack (VileR), CC BY-SA 4.0, ks. assets/fonts/README.md.
+       ========================================================================== */
+    @font-face {
+      font-family: "IBM VGA";
+      src: url("/assets/fonts/ibm-vga-8x16.woff") format("woff");
+      font-display: swap;
+    }
+
+    :root[data-retro="1"] {
+      --font-system: "IBM VGA", ui-monospace, monospace;
+      --bg-page: #0000aa;
+      --surface: #aaaaaa;
+      --surface-soft: #aaaaaa;
+      --surface-Tint: #000000;
+      --primary: #0000aa;
+      --primary-dark: #0000aa;
+      --primary-soft: #55ffff;
+      --text-main: #000000;
+      --text-strong: #000000;
+      --text-secondary: #000000;
+      --text-muted: #555555;
+      --border-soft: #000000;
+      --border-hairline: #555555;
+      --radius-card: 0;
+      --radius-control: 0;
+      --radius-pill: 0;
+      --shadow-soft: 8px 8px 0 #000000;
+      --shadow-hover: 8px 8px 0 #000000;
+      --chip-bg: #00aaaa;
+      --chip-border: #000000;
+      --control-bg: #000000;
+      --control-border: #aaaaaa;
+      color-scheme: light;
+    }
+
+    :root[data-retro="1"] body {
+      background: #0000aa;
+      color: #aaaaaa;
+      font-size: 17px;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: none;
+    }
+
+    :root[data-retro="1"] *,
+    :root[data-retro="1"] *::before,
+    :root[data-retro="1"] *::after {
+      transition: none !important;
+      animation: none !important;
+      border-radius: 0 !important;
+      text-shadow: none !important;
+    }
+
+    /* Ylävalikko */
+    :root[data-retro="1"] .site-header {
+      background: #aaaaaa;
+      color: #000000;
+      box-shadow: none;
+      border-bottom: 2px solid #000000;
+    }
+    :root[data-retro="1"] .brand-text .word-main { color: #aa0000; }
+    :root[data-retro="1"] .brand-text .word-sub { color: #000000; }
+    :root[data-retro="1"] .brand-badge { background: none; box-shadow: none; border: 0; }
+    :root[data-retro="1"] .brand-badge img { image-rendering: pixelated; }
+    :root[data-retro="1"] .header-status-pill,
+    :root[data-retro="1"] .site-switch {
+      background-color: #000000;
+      color: #55ffff;
+      border: 0;
+      box-shadow: 4px 4px 0 #555555;
+    }
+    :root[data-retro="1"] .site-switch option { color: #000000; background: #aaaaaa; }
+
+    /* Hero: pikselikuva kehyksessä, teksti EGA:n keltaisella */
+    :root[data-retro="1"] .hero {
+      background: #0000aa;
+      border: 4px double #ffffff;
+      box-shadow: 8px 8px 0 #000000;
+      color: #ffffff;
+    }
+    :root[data-retro="1"] .hero-photo {
+      width: 52%;
+      -webkit-mask-image: none;
+      mask-image: none;
+      image-rendering: pixelated;
+      filter: none;
+      border-left: 4px double #ffffff;
+    }
+    :root[data-retro="1"] .hero-kicker { color: #55ffff; }
+    :root[data-retro="1"] .hero-kicker::before { background: #55ffff; }
+    :root[data-retro="1"] .hero h1,
+    :root[data-retro="1"] .hero h1 span { color: #ffff55; font-weight: normal; }
+    :root[data-retro="1"] .hero-sub { color: #ffffff; }
+    :root[data-retro="1"] .hero-chip { background: #000000; color: #55ffff; border: 0; }
+
+    /* Valintaikkunat: harmaa pohja, kaksoisreunus, musta varjo */
+    :root[data-retro="1"] .controls-panel,
+    :root[data-retro="1"] .restaurant-card,
+    :root[data-retro="1"] .footer-card,
+    :root[data-retro="1"] .notice-box,
+    :root[data-retro="1"] .empty-box,
+    :root[data-retro="1"] .feedback-dialog {
+      background: #aaaaaa;
+      color: #000000;
+      border: 4px double #000000;
+      box-shadow: 8px 8px 0 #000000;
+    }
+    :root[data-retro="1"] .restaurant-name,
+    :root[data-retro="1"] .restaurant-name a { color: #0000aa; font-weight: normal; }
+    :root[data-retro="1"] .restaurant-meta,
+    :root[data-retro="1"] .restaurant-info,
+    :root[data-retro="1"] .dish-desc { color: #555555; }
+    :root[data-retro="1"] .package-title { color: #aa0000; }
+    :root[data-retro="1"] .menu-item,
+    :root[data-retro="1"] .part-item { border-color: #555555; }
+    :root[data-retro="1"] .dish-title { color: #000000; }
+    :root[data-retro="1"] .dish-price-tag,
+    :root[data-retro="1"] .price-badge,
+    :root[data-retro="1"] .distance-pill { background: #000000; color: #ffffff; border: 0; }
+    :root[data-retro="1"] .open-pill { background: #000000; color: #55ff55; border: 0; }
+
+    /* Napit ja valitsimet: syaani, valittu keltainen */
+    :root[data-retro="1"] .soft-btn,
+    :root[data-retro="1"] .diet-pill,
+    :root[data-retro="1"] .day-btn,
+    :root[data-retro="1"] .group-btn,
+    :root[data-retro="1"] .fav-btn,
+    :root[data-retro="1"] .report-btn {
+      background: #00aaaa;
+      color: #000000;
+      border: 0;
+      box-shadow: 4px 4px 0 #000000;
+      font-weight: normal;
+    }
+    :root[data-retro="1"] .soft-btn.active,
+    :root[data-retro="1"] .diet-pill.active,
+    :root[data-retro="1"] .day-btn.active,
+    :root[data-retro="1"] .group-btn.active { background: #ffff55; color: #000000; box-shadow: 4px 4px 0 #000000; }
+    :root[data-retro="1"] .day-segmented,
+    :root[data-retro="1"] .group-segmented { background: transparent; gap: 0.6rem; padding: 0 0.3rem 0.3rem 0; }
+    :root[data-retro="1"] .today-indicator { background: #aa0000; }
+    :root[data-retro="1"] .search-input {
+      background: #000000;
+      color: #aaaaaa;
+      border: 0;
+      caret-color: #ffffff;
+    }
+    :root[data-retro="1"] .search-input::placeholder { color: #555555; }
+
+    /* Ruokavaliomerkinnät EGA-väreillä */
+    :root[data-retro="1"] .diet-badge { border: 0; font-weight: normal; }
+    :root[data-retro="1"] .diet-G { background: #ffff55; color: #000000; }
+    :root[data-retro="1"] .diet-PG { background: #aaaaaa; color: #000000; border: 2px dashed #000000; }
+    :root[data-retro="1"] .diet-L { background: #55ffff; color: #000000; }
+    :root[data-retro="1"] .diet-VL { background: #aaaaaa; color: #000000; border: 2px dashed #000000; }
+    :root[data-retro="1"] .diet-M { background: #ff55ff; color: #000000; }
+    :root[data-retro="1"] .diet-Veg { background: #55ff55; color: #000000; }
+    :root[data-retro="1"] .diet-legend { color: #000000; border-color: #555555; }
+
+    :root[data-retro="1"] .past-week-banner { background: #aa0000; color: #ffffff; border: 0; box-shadow: 8px 8px 0 #000000; }
+    :root[data-retro="1"] .past-week-banner button { color: #ffff55; }
+    :root[data-retro="1"] .site-footer { color: #aaaaaa; padding-bottom: 3.2rem; }
+    :root[data-retro="1"] .footer-sources a,
+    :root[data-retro="1"] .footer-card a { color: #0000aa; }
+
+    /* Alapalkki F-näppäimineen (vain retrotilassa) */
+    .retro-bar { display: none; }
+    :root[data-retro="1"] .retro-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1rem;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: #00aaaa;
+      color: #000000;
+      padding: 0.25rem 0.8rem;
+      font: 16px "IBM VGA", monospace;
+    }
+    :root[data-retro="1"] .retro-bar button {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    :root[data-retro="1"] .retro-bar kbd {
+      font: inherit;
+      background: #000000;
+      color: #ffffff;
+      padding: 0 0.25rem;
+      margin-right: 0.3rem;
+    }
+    :root[data-retro="1"] .retro-credit { display: block; margin-top: 0.6rem; font-size: 0.85em; }
+    .retro-credit { display: none; }
   </style>
 </head>
 <body>
@@ -1706,6 +1916,7 @@
         Listat haetaan ravintoloiden omilta sivuilta ja lounaat.info-palvelusta.
         Tarkista erityisruokavaliot ja allergeenit aina ravintolasta.
       </p>
+      <span class="retro-credit">Kirjasin: IBM VGA 8×16, <a href="https://int10h.org/oldschool-pc-fonts/" target="_blank" rel="noopener noreferrer">The Ultimate Oldschool PC Font Pack</a> (VileR), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</span>
       <div class="footer-feedback">
         <span>Huomasitko virheen tai onko sinulla toive? Kerro siitä!</span>
         <button type="button" class="soft-btn" id="feedbackBtn">
@@ -1741,6 +1952,14 @@
       <p class="feedback-privacy">Palaute tallentuu aihio.fyi-palautepalveluun. Yhteystietoa käytetään vain vastaamiseen.</p>
     </form>
   </dialog>
+
+  <!-- Retrotilan alapalkki (näkyy vain retrotilassa) -->
+  <nav class="retro-bar" aria-label="Retrotilan pikanäppäimet">
+    <button type="button" data-key="F2"><kbd>F2</kbd>Suosikit</button>
+    <button type="button" data-key="F3"><kbd>F3</kbd>Kolikko</button>
+    <button type="button" data-key="F4"><kbd>F4</kbd>Lähimmät</button>
+    <button type="button" data-key="F10"><kbd>F10</kbd>Normaali tila</button>
+  </nav>
 
   <!-- Pehmeä ilmoituskupla -->
   <div id="toast" class="toast-wrap" role="status" aria-live="polite"></div>
@@ -1884,7 +2103,8 @@
       setAttr("ogTitle", "content", cfg.title);
       setAttr("ogDescription", "content", cfg.description);
       const season = seasonal(cfg);
-      root.style.setProperty("--hero-image", `url("${abs(season.hero)}")`);
+      const heroImage = root.dataset.retro === "1" ? season.hero.replace(/\.svg$/, "-ega.png") : season.hero;
+      root.style.setProperty("--hero-image", `url("${abs(heroImage)}")`);
       setAttr("ogImage", "content", abs(season.og));
       setAttr("themeColor", "content", cfg.themeColor);
       setAttr("faviconSvg", "href", abs(cfg.icons.svg));
@@ -2716,6 +2936,28 @@
         say("Ei yhteyttä palautepalveluun. Tarkista verkkoyhteys.", false);
       }
       send.disabled = false;
+    });
+
+    // Retrotilan pikanäppäimet: F2 suosikit, F3 kolikko, F4 lähimmät, F10 normaali tila
+    function retroKey(key) {
+      if (key === "F2") document.querySelector(`.diet-pill[data-diet="${activeDiet === "FAV" ? "ALL" : "FAV"}"]`).click();
+      else if (key === "F3") document.getElementById("coinBtn").click();
+      else if (key === "F4") document.getElementById("geoBtn").click();
+      else if (key === "F10") {
+        try {
+          localStorage.setItem("ruokis_retro", "0");
+        } catch (e) {}
+        location.href = location.pathname;
+      } else return false;
+      return true;
+    }
+    document.addEventListener("keydown", (e) => {
+      if (document.documentElement.dataset.retro !== "1" || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (retroKey(e.key)) e.preventDefault();
+    });
+    document.querySelector(".retro-bar").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-key]");
+      if (btn) retroKey(btn.dataset.key);
     });
 
     // Käynnistys

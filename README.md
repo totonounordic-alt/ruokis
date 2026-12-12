@@ -62,12 +62,21 @@ python scraper/update.py pinninkatu # yksi
 npx wrangler dev                    # sivu ja Worker osoitteessa http://localhost:8787/pinninkatu
 ```
 
+## Retrotila (luonnos)
+
+`?retro=1` sivun osoitteen perässä vaihtaa sivun EGA-tyyliin (16 väriä, IBM VGA -kirjasin,
+DOS-ikkunat, F-näppäimet), ja `?retro=0` palauttaa normaalin tilan. Valinta muistetaan selaimessa.
+Kuvitusten pikseliversiot (`assets/*-ega.png`) tehdään komennolla
+`python tools/ega.py assets/<kuva>.svg …`.
+
 ## Lisenssit ja tietolähteet
 
 - **Koodi** on MIT-lisenssin alainen (`LICENSE`).
 - **Kuvitukset** kansiossa `assets/` (piirrokset, faviconit ja linkin esikatselukuvat) on
   julkaistu lisenssillä [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi).
   Käyttö on sallittua, kun tekijä ja tämä repo mainitaan.
+- **Retrotilan kirjasin** (`assets/fonts/ibm-vga-8x16.woff`) on The Ultimate Oldschool PC Font
+  Packista (VileR), lisenssi CC BY-SA 4.0. Ks. `assets/fonts/README.md`.
 - **Ruokalistadata ei kuulu projektin lisenssien piiriin.** Kansion `data/` listat, hinnat ja
   muut tiedot kootaan ravintoloiden omilta sivuilta ja lounaslistapalveluista (mm. lounaat.info,
   Compass Group, Sodexo), ja ne kuuluvat ravintoloille ja kyseisille palveluille. Jokaisen
