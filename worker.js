@@ -13,12 +13,13 @@ import conf from "./sites.json";
 
 const published = (id) => Boolean(conf.sites[id]) && conf.sites[id].published !== false;
 
+// Polku voittaa aladomainin, joten esim. pinninkatu.aihio.fyi/ratina näyttää Ratinan
 function siteFor(url) {
+  const m = url.pathname.match(/^\/([a-z0-9-]+)\/?$/);
+  if (m && published(m[1])) return m[1];
   for (const [id, site] of Object.entries(conf.sites)) {
     if (published(id) && (site.hosts || []).includes(url.hostname)) return id;
   }
-  const m = url.pathname.match(/^\/([a-z0-9-]+)\/?$/);
-  if (m && published(m[1])) return m[1];
   return null;
 }
 
