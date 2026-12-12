@@ -211,12 +211,9 @@
       "price": "13,70 €",
       "url": "https://panchovilla.fi/ravintolat/tampere-tullintori/",
       "source": {
-        "type": "pancho_today",
+        "type": "pancho_week",
         "url": "https://panchovilla.fi/ravintolat/tampere-tullintori/"
       },
-      "info": [
-        "Sivulla on vain päivän lista, joten viikon muut päivät näkyvät sitä mukaa kuin ne julkaistaan."
-      ],
       "group": "Tullintori"
     },
     "los-pollos": {
@@ -462,6 +459,299 @@
       },
       "info": [
         "Vietnamilainen lounas. Sisältää vegaanisen salaattipöydän sekä teen tai kahvin. Myös vegaanisena ja gluteenittomana."
+      ]
+    },
+    "harjun-rinkeli": {
+      "name": "Harjun Rinkeli",
+      "address": "Rantakatu 5",
+      "city": "Kokkola",
+      "lat": 63.83664,
+      "lon": 23.13242,
+      "hours": "10:30–14:00",
+      "price": "10,00–14,00 €",
+      "url": "https://harjunleipomo.fi/lounas",
+      "source": {
+        "type": "harjun_rinkeli",
+        "url": "https://harjunleipomo.fi/lounas",
+        "label": "Harjun Leipomo"
+      },
+      "group": "Rantakatu"
+    },
+    "hilda": {
+      "name": "Ravintola Hilda",
+      "address": "Rantakatu 7",
+      "city": "Kokkola",
+      "lat": 63.83692,
+      "lon": 23.13222,
+      "hours": "10:30–14:00",
+      "price": "13,40 €",
+      "url": "https://www.ravintolahilda.fi",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/hilda/kokkola",
+        "label": "lounaat.info"
+      },
+      "group": "Rantakatu"
+    },
+    "smokey-road": {
+      "name": "Smokey Road Diner & Bar",
+      "address": "Rantakatu 9",
+      "city": "Kokkola",
+      "lat": 63.8371,
+      "lon": 23.13218,
+      "hours": "10:30–14:00",
+      "price": "13,90–15,90 €",
+      "url": "https://smokeyroaddiner.fi/",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/smokey-road-diner-bar-oy/kokkola",
+        "label": "lounaat.info"
+      },
+      "group": "Rantakatu"
+    },
+    "kulma": {
+      "name": "Ravintola Kulma",
+      "address": "Rantakatu 10",
+      "city": "Kokkola",
+      "lat": 63.83697,
+      "lon": 23.13299,
+      "hours": "10:45–14:00",
+      "price": "13,60 €",
+      "url": "https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/kokkola/kulma/",
+      "source": {
+        "type": "compass",
+        "url": "https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/kokkola/kulma/",
+        "label": "Compass Group"
+      },
+      "group": "Rantakatu"
+    },
+    "pancho-villa": {
+      "name": "Pancho Villa",
+      "address": "Tehtaankatu 3–5",
+      "city": "Kokkola",
+      "lat": 63.83617,
+      "lon": 23.13454,
+      "hours": "11:00–14:00",
+      "price": "13,00–15,00 €",
+      "url": "https://panchovilla.fi/ravintolat/kokkola/",
+      "source": {
+        "type": "pancho",
+        "url": "https://panchovilla.fi/ravintolat/kokkola/",
+        "label": "panchovilla.fi"
+      },
+      "staticNote": [
+        "Panchon burgerit (juusto / pekoni / kana / valkosipuli / chili / kasvis) 14,00 €, tupla 17,50 € (gluteeniton pyydettäessä)",
+        "Lounassalaatti (kana / halloumi / lohi) 14,50 €",
+        "Lounaspihvi (paneroitu kana / paneroitu porsaan pihvi) 14,50 €"
+      ]
+    },
+    "madez": {
+      "name": "Madez Lounge",
+      "address": "Isokatu 15",
+      "city": "Kokkola",
+      "lat": 63.83824,
+      "lon": 23.13037,
+      "hours": "11:00–14:00",
+      "price": "13,00 €",
+      "url": "https://www.madez.fi/",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/madez-lounge/kokkola",
+        "package_title": "Lounasbuffet",
+        "label": "lounaat.info"
+      }
+    },
+    "coccolita": {
+      "name": "Food & Co Coccolita",
+      "address": "Kauppatori 5",
+      "city": "Kokkola",
+      "lat": 63.84027,
+      "lon": 23.13416,
+      "hours": "10:30–13:30",
+      "price": null,
+      "url": "https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/kokkola/coccolita/",
+      "source": {
+        "type": "compass",
+        "url": "https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/kokkola/coccolita/",
+        "label": "Compass Group"
+      }
+    },
+    "bistro-elisa": {
+      "name": "Juvenes Bistro Elisa",
+      "address": "Vuolteenkatu 2",
+      "city": "Tampere",
+      "lat": 61.49396,
+      "lon": 23.76857,
+      "hours": "10:30–13:00",
+      "price": null,
+      "url": "https://juvenes.fi/bistroelisa/",
+      "source": {
+        "type": "jamix",
+        "kitchen": 59,
+        "url": "https://juvenes.fi/bistroelisa/",
+        "label": "Juvenes / Jamix"
+      },
+      "info": [
+        "Lounas Elisan henkilöstölle ja heidän vierailleen."
+      ]
+    },
+    "caffitella-ratina": {
+      "name": "Caffitella Ratina",
+      "address": "Vuolteenkatu 1 (Ratina, 1. krs)",
+      "city": "Tampere",
+      "lat": 61.49327,
+      "lon": 23.76734,
+      "hours": "10:30–14:00",
+      "price": "11,90 €",
+      "url": "https://www.caffitella.fi/toimipaikat/ratina-tampere/",
+      "source": {
+        "type": "caffitella",
+        "url": "https://www.caffitella.fi/lounaslista/",
+        "label": "caffitella.fi"
+      },
+      "group": "Kauppakeskus",
+      "info": [
+        "Lounaaseen sisältyy salaattipöytä, kahvi ja pieni herkku."
+      ]
+    },
+    "momento-ratina": {
+      "name": "Momento Ratina",
+      "address": "Vuolteenkatu 1 (Ratina, 3. krs)",
+      "city": "Tampere",
+      "lat": 61.49327,
+      "lon": 23.76734,
+      "hours": "10:30–15:00",
+      "price": "13,70–14,00 €",
+      "url": "https://ristorantemomento.fi/momento/ratina/",
+      "source": {
+        "type": "momento",
+        "url": "https://ristorantemomento.fi/momento/ratina/",
+        "label": "ristorantemomento.fi"
+      },
+      "group": "Kauppakeskus",
+      "info": [
+        "Viikkotarjoukset ovat samat koko viikon (ma–pe)."
+      ]
+    },
+    "john-scotts-ratina": {
+      "name": "John Scott's Ratina",
+      "address": "Vuolteenkatu 1 (Ratina)",
+      "city": "Tampere",
+      "lat": 61.49327,
+      "lon": 23.76734,
+      "hours": "11:00–14:00",
+      "price": "13,50 €",
+      "url": "https://johnscotts.se/ratina/john-scotts-lunch/",
+      "source": {
+        "type": "johnscotts",
+        "url": "https://johnscotts.se/ratina/john-scotts-lunch/",
+        "label": "johnscotts.se"
+      },
+      "group": "Kauppakeskus",
+      "info": [
+        "Keittolounas 11,90 €."
+      ]
+    },
+    "via-tribunali": {
+      "name": "Pizzeria Via Tribunali",
+      "address": "Vuolteenkatu 1 (Ratina, 1. krs)",
+      "city": "Tampere",
+      "lat": 61.49327,
+      "lon": 23.76734,
+      "hours": "11:00–14:00",
+      "price": "14,00 €",
+      "url": "https://viatribunali.fi/tampere/",
+      "source": {
+        "type": "via_tribunali",
+        "url": "https://viatribunali.fi/lounasmenu/",
+        "label": "viatribunali.fi"
+      },
+      "group": "Kauppakeskus"
+    },
+    "roberts-ratina": {
+      "name": "Robert's Coffee Ratina",
+      "address": "Vuolteenkatu 5",
+      "city": "Tampere",
+      "lat": 61.49329,
+      "lon": 23.76673,
+      "hours": "11:00–14:00",
+      "price": "14,50 €",
+      "url": "https://www.lounaat.info/lounas/roberts-coffee-ratina/tampere",
+      "source": {
+        "type": "lounaat_info",
+        "url": "https://www.lounaat.info/lounas/roberts-coffee-ratina/tampere",
+        "label": "lounaat.info"
+      },
+      "group": "Kauppakeskus"
+    },
+    "juvenes-saarni": {
+      "name": "Juvenes Saarni",
+      "address": "Hatanpään valtatie 11",
+      "city": "Tampere",
+      "lat": 61.49138,
+      "lon": 23.7707,
+      "hours": "10:30–13:00",
+      "price": "13,50 €",
+      "url": "https://juvenes.fi/saarni/",
+      "source": {
+        "type": "jamix",
+        "kitchen": 32,
+        "url": "https://juvenes.fi/saarni/",
+        "label": "Juvenes / Jamix"
+      }
+    },
+    "neste-hatanpaa": {
+      "name": "Neste Hatanpää (Huili)",
+      "address": "Hatanpään valtatie 20",
+      "city": "Tampere",
+      "lat": 61.49219,
+      "lon": 23.77216,
+      "hours": "10:30–15:00",
+      "price": "13,90 €",
+      "url": "https://huilipiste.fi/lounas/",
+      "source": {
+        "type": "huili",
+        "url": "https://huilipiste.fi/lounas/",
+        "label": "huilipiste.fi"
+      },
+      "info": [
+        "Salaattibuffet 8,90 € tai keittolounas 9,90 €."
+      ]
+    },
+    "juvenes-dynamo": {
+      "name": "Juvenes Dynamo",
+      "address": "Hatanpään valtatie 24",
+      "city": "Tampere",
+      "lat": 61.49095,
+      "lon": 23.7721,
+      "hours": "10:30–13:00",
+      "price": "13,50 €",
+      "url": "https://juvenes.fi/restaurant-dynamo/",
+      "source": {
+        "type": "jamix",
+        "kitchen": 54,
+        "url": "https://juvenes.fi/restaurant-dynamo/",
+        "label": "Juvenes / Jamix"
+      }
+    },
+    "burgers-wine-ratina": {
+      "name": "Burgers & Wine Ratina",
+      "address": "Vuolteenkatu 1 (Ratina)",
+      "city": "Tampere",
+      "lat": 61.49327,
+      "lon": 23.76734,
+      "hours": "11:00–15:00",
+      "price": "14,00 €",
+      "url": "https://burgersandwine.fi/tampere-lounas/",
+      "source": {
+        "type": "burgers_wine",
+        "url": "https://burgersandwine.fi/tampere-lounas/",
+        "label": "burgersandwine.fi"
+      },
+      "group": "Kauppakeskus",
+      "info": [
+        "Päivän burger & fries 14 €. Myös lounasannokset 14–25 € (lihapullat, lohisalaatti, pihvit).",
+        "Lounaaseen sisältyy salaattipöytä, jäätelöbuffet ja kahvi."
       ]
     }
   }

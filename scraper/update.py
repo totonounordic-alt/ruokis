@@ -23,7 +23,7 @@ SOURCE_LABELS = {
     "jamix": "Jamix",
     "sodexo": "Sodexo",
     "static": "lounaat.info",
-    "pancho_today": "Pancho Villa",
+    "pancho_week": "Pancho Villa",
     "brander": "Brander",
     "pyymaen": "Pyymäen",
     "lospollos": "Los Pollos",
@@ -48,12 +48,31 @@ def fetch_source(source: dict, today) -> dict:
             for d in item.pop("days", range(5)):
                 menus[str(d)].append(dict(item))
         return {"menus": menus}
-    if kind == "pancho_today":
-        return {"menus": p.parse_pancho_today(source["url"], today)}
+    if kind == "pancho_week":
+        return {"menus": p.parse_pancho_week(source["url"], today)}
     if kind == "brander":
         return {"menus": p.parse_brander(source["url"], today)}
     if kind == "pyymaen":
         return {"menus": p.parse_pyymaen(source["slug"], today)}
+    if kind == "harjun_rinkeli":
+        return {"menus": p.parse_harjun_rinkeli(today)}
+    if kind == "pancho":
+        menus, static = p.parse_pancho(source["url"])
+        return {"menus": menus, "staticNote": static}
+    if kind == "caffitella":
+        return {"menus": p.parse_caffitella(today)}
+    if kind == "momento":
+        return {"menus": p.parse_momento()}
+    if kind == "johnscotts":
+        menus, static = p.parse_johnscotts(today)
+        return {"menus": menus, "staticNote": static}
+    if kind == "via_tribunali":
+        menus, info = p.parse_via_tribunali(today)
+        return {"menus": menus, "info": info}
+    if kind == "huili":
+        return {"menus": p.parse_huili(today)}
+    if kind == "burgers_wine":
+        return {"menus": p.parse_burgers_wine(source["url"], today)}
     if kind == "dindin":
         return {"menus": p.parse_dindin(source["url"])}
     if kind == "lospollos":

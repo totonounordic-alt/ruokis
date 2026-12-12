@@ -57,15 +57,24 @@ export default {
     const site = conf.sites[siteId];
     // Assets-palvelu ohjaa /index.html-osoitteen juureen, joten haetaan sivu juuresta
     const page = await env.ASSETS.fetch(new Request(new URL("/", url), request));
+    // Vuodenajan mukainen kuvitus ja esikatselukuva (Suomen aika), sama sääntö kuin sivulla
+    const month = Number(new Intl.DateTimeFormat("en", { timeZone: "Europe/Helsinki", month: "numeric" }).format(new Date()));
+    const winter = Boolean(site.hero.winterImage) && (site.hero.winterMonths || []).includes(month);
+    const heroImage = winter ? site.hero.winterImage : site.hero.image;
+    const ogImage = winter && site.ogImageWinter ? site.ogImageWinter : site.ogImage;
     const origin = url.origin;
 
     return new HTMLRewriter()
-      .on("html", new SetAttr({ "data-site": siteId, "data-theme": site.theme || "" }))
+      .on("html", new SetAttr({
+        "data-site": siteId,
+        "data-theme": site.theme || "",
+        style: `--hero-image: url("/${heroImage.replace(/^\//, "")}")`,
+      }))
       .on("title", new SetText(site.title))
       .on("#metaDescription", new SetAttr({ content: site.description }))
       .on("#ogTitle", new SetAttr({ content: site.title }))
       .on("#ogDescription", new SetAttr({ content: site.description }))
-      .on("#ogImage", new SetAttr({ content: abs(origin, site.ogImage) }))
+      .on("#ogImage", new SetAttr({ content: abs(origin, ogImage) }))
       .on("#themeColor", new SetAttr({ content: site.themeColor }))
       .on("#faviconSvg", new SetAttr({ href: "/" + site.icons.svg }))
       .on("#faviconPng", new SetAttr({ href: "/" + site.icons.png }))

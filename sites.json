@@ -63,6 +63,113 @@
         "label": "Alue",
         "other": "Muut"
       }
+    },
+    "rantakatu": {
+      "published": true,
+      "hosts": [
+        "rantakadunlounas.aihio.fyi"
+      ],
+      "title": "Rantakadun lounas – Kokkola",
+      "description": "Kokkolan Rantakadun ja keskustan lounaslistat yhdellä silmäyksellä.",
+      "brandMain": "Rantakadun",
+      "kicker": "Kokkola · Rantakatu",
+      "place": "Rantakadulla",
+      "placeGenitive": "Rantakadun",
+      "centerName": "Rantakadulta",
+      "address": "Rantakatu, Kokkola",
+      "center": {
+        "lat": 63.8369,
+        "lon": 23.1325
+      },
+      "radius": 500,
+      "theme": "rantakatu",
+      "themeColor": "#163b6d",
+      "hero": {
+        "image": "assets/rantakatu-kesa.svg",
+        "label": "Piirros: Rantakadun aukion kangaskatos",
+        "winterImage": "assets/rantakatu-talvi.svg",
+        "winterMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      },
+      "icons": {
+        "svg": "assets/favicon-rantakatu.svg",
+        "png": "assets/rantakatu-favicon-32.png",
+        "touch": "assets/rantakatu-apple-touch-icon.png"
+      },
+      "ogImage": "assets/og-rantakatu-kesa.jpg",
+      "ogImageWinter": "assets/og-rantakatu-talvi.jpg",
+      "feedbackProject": "lounas-kokkola",
+      "data": "data/rantakatu.json",
+      "groups": {
+        "label": "Alue",
+        "other": "Muut"
+      },
+      "restaurants": [
+        "harjun-rinkeli",
+        "hilda",
+        "smokey-road",
+        "kulma",
+        "pancho-villa",
+        "madez",
+        "coccolita"
+      ]
+    },
+    "ratina": {
+      "published": true,
+      "hosts": [
+        "ratinanlounas.aihio.fyi"
+      ],
+      "title": "Ratinan lounas – Tampere",
+      "description": "Ratinan ja lähikortteleiden lounaslistat yhdellä silmäyksellä.",
+      "brandMain": "Ratinan",
+      "kicker": "Tampere · Ratina",
+      "place": "Ratinassa",
+      "placeGenitive": "Ratinan",
+      "centerName": "Ratinasta",
+      "address": "Vuolteenkatu 1, Tampere",
+      "center": {
+        "lat": 61.4933,
+        "lon": 23.7673
+      },
+      "radius": 500,
+      "theme": "ratina",
+      "themeColor": "#1b2228",
+      "hero": {
+        "image": "assets/ratina.svg",
+        "label": "Piirros: Toimistotalo Ratina"
+      },
+      "icons": {
+        "svg": "assets/favicon-ratina.svg",
+        "png": "assets/ratina-favicon-32.png",
+        "touch": "assets/ratina-apple-touch-icon.png"
+      },
+      "ogImage": "assets/og-ratina.jpg",
+      "feedbackProject": "lounas-tampere",
+      "data": "data/ratina.json",
+      "groups": {
+        "label": "Alue",
+        "other": "Muut"
+      },
+      "restaurants": [
+        "bistro-elisa",
+        "caffitella-ratina",
+        "momento-ratina",
+        "john-scotts-ratina",
+        "via-tribunali",
+        "roberts-ratina",
+        "juvenes-saarni",
+        "neste-hatanpaa",
+        "juvenes-dynamo",
+        "burgers-wine-ratina",
+        "bistro-dindin",
+        "aloha-ramen",
+        "2hk"
+      ]
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "site": "pinninkatu",
-  "updated": "12.12.2026 klo 04.39",
+  "updated": "12.12.2026 klo 22.06",
   "week": "2026-W50",
   "restaurants": [
     {
@@ -270,9 +270,6 @@
         "url": "https://panchovilla.fi/ravintolat/tampere-tullintori/"
       },
       "group": "Tullintori",
-      "info": [
-        "Sivulla on vain päivän lista, joten viikon muut päivät näkyvät sitä mukaa kuin ne julkaistaan."
-      ],
       "menus": {
         "0": [
           {

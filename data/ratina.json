@@ -1,0 +1,2742 @@
+{
+  "site": "ratina",
+  "updated": "12.12.2026 klo 22.06",
+  "week": "2026-W50",
+  "restaurants": [
+    {
+      "id": "caffitella-ratina",
+      "name": "Caffitella Ratina",
+      "address": "Vuolteenkatu 1 (Ratina, 1. krs)",
+      "hours": "10:30–14:00",
+      "price": "11,90 €",
+      "lat": 61.49327,
+      "lon": 23.76734,
+      "distance": 4,
+      "url": "https://www.caffitella.fi/toimipaikat/ratina-tampere/",
+      "source": {
+        "label": "caffitella.fi",
+        "url": "https://www.caffitella.fi/lounaslista/"
+      },
+      "group": "Kauppakeskus",
+      "info": [
+        "Lounaaseen sisältyy salaattipöytä, kahvi ja pieni herkku."
+      ],
+      "menus": {
+        "0": [
+          {
+            "title": "Lounasbuffet",
+            "diets": [],
+            "price": "11,90 €",
+            "parts": [
+              {
+                "title": "Jauhelihapyöryköitä cheddar-pekonikastikkeessa",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "BBQ-broileria",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Kermaperunaa",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Salaattibuffet",
+                "diets": []
+              }
+            ]
+          },
+          {
+            "title": "Annosruoka (ei sisälly buffettiin)",
+            "diets": [
+              "L"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Chicken & fries",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Burger salaatti",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              }
+            ]
+          }
+        ],
+        "1": [
+          {
+            "title": "Lounasbuffet",
+            "diets": [],
+            "price": "11,90 €",
+            "parts": [
+              {
+                "title": "Cheddar-broileria",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Paneroitua possua & valkosipulimajoneesi",
+                "diets": []
+              },
+              {
+                "title": "Mausteista grilliperunaa",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Salaattibuffet",
+                "diets": []
+              }
+            ]
+          },
+          {
+            "title": "Annosruoka (ei sisälly buffettiin)",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Vuohenjuusto burger",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Teriyaki poke",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "title": "Lounasbuffet",
+            "diets": [],
+            "price": "11,90 €",
+            "parts": [
+              {
+                "title": "Possun sisäfilettä tuorejuustokastikkeessa",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Broilerin paistileikettä chimichurri-kastikkeella",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Paahdettua perunaa & riisiä",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Salaattibuffet",
+                "diets": []
+              }
+            ]
+          },
+          {
+            "title": "Annosruoka (ei sisälly buffettiin)",
+            "diets": [
+              "L"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Chili burger",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Paneroitu broileri poke",
+                "diets": [
+                  "L"
+                ]
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "title": "Lounasbuffet",
+            "diets": [],
+            "price": "11,90 €",
+            "parts": [
+              {
+                "title": "Crispy chicken & curry-jogurttikastike",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Kaalikääryleet & puolukkahillo",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Perunamuusia",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Salaattibuffet",
+                "diets": []
+              }
+            ]
+          },
+          {
+            "title": "Annosruoka (ei sisälly buffettiin)",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Juusto burger",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Broilerisalaatti",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "title": "Lounasbuffet",
+            "diets": [],
+            "price": "11,90 €",
+            "parts": [
+              {
+                "title": "Smetanainen uunilohi",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Juustoista uunimakkaraa",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Perunamuusia",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Salaattibuffet",
+                "diets": []
+              }
+            ]
+          },
+          {
+            "title": "Annosruoka (ei sisälly buffettiin)",
+            "diets": [
+              "L"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Halloum burger",
+                "diets": [
+                  "L"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "momento-ratina",
+      "name": "Momento Ratina",
+      "address": "Vuolteenkatu 1 (Ratina, 3. krs)",
+      "hours": "10:30–15:00",
+      "price": "13,70–14,00 €",
+      "lat": 61.49327,
+      "lon": 23.76734,
+      "distance": 4,
+      "url": "https://ristorantemomento.fi/momento/ratina/",
+      "source": {
+        "label": "ristorantemomento.fi",
+        "url": "https://ristorantemomento.fi/momento/ratina/"
+      },
+      "group": "Kauppakeskus",
+      "info": [
+        "Viikkotarjoukset ovat samat koko viikon (ma–pe)."
+      ],
+      "menus": {
+        "0": [
+          {
+            "title": "Possua talon tapaan",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Leivitetty porsaanleike bearnaisekastikkeella sekä chiliraidoilla"
+          },
+          {
+            "title": "Viikon kana",
+            "diets": [],
+            "price": "15,00 €",
+            "desc": "Grillattu broilerin rintafile, pariloitu vuohenjuusto sekä paholaisenhilloa"
+          },
+          {
+            "title": "Metsästäjän lohta",
+            "diets": [],
+            "price": "16,00 €",
+            "desc": "Pariloitu lohi kermaisella metsäsienikastikkeella"
+          },
+          {
+            "title": "Viikon pasta",
+            "diets": [],
+            "price": "13,70 €",
+            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä"
+          },
+          {
+            "title": "Viikon pizza",
+            "diets": [],
+            "price": "13,70 €",
+            "desc": "Savuporo, koskenlaskijajuusto sekä marinoitu punasipuli"
+          }
+        ],
+        "1": [
+          {
+            "title": "Possua talon tapaan",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Leivitetty porsaanleike bearnaisekastikkeella sekä chiliraidoilla"
+          },
+          {
+            "title": "Viikon kana",
+            "diets": [],
+            "price": "15,00 €",
+            "desc": "Grillattu broilerin rintafile, pariloitu vuohenjuusto sekä paholaisenhilloa"
+          },
+          {
+            "title": "Metsästäjän lohta",
+            "diets": [],
+            "price": "16,00 €",
+            "desc": "Pariloitu lohi kermaisella metsäsienikastikkeella"
+          },
+          {
+            "title": "Viikon pasta",
+            "diets": [],
+            "price": "13,70 €",
+            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä"
+          },
+          {
+            "title": "Viikon pizza",
+            "diets": [],
+            "price": "13,70 €",
+            "desc": "Savuporo, koskenlaskijajuusto sekä marinoitu punasipuli"
+          }
+        ],
+        "2": [
+          {
+            "title": "Possua talon tapaan",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Leivitetty porsaanleike bearnaisekastikkeella sekä chiliraidoilla"
+          },
+          {
+            "title": "Viikon kana",
+            "diets": [],
+            "price": "15,00 €",
+            "desc": "Grillattu broilerin rintafile, pariloitu vuohenjuusto sekä paholaisenhilloa"
+          },
+          {
+            "title": "Metsästäjän lohta",
+            "diets": [],
+            "price": "16,00 €",
+            "desc": "Pariloitu lohi kermaisella metsäsienikastikkeella"
+          },
+          {
+            "title": "Viikon pasta",
+            "diets": [],
+            "price": "13,70 €",
+            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä"
+          },
+          {
+            "title": "Viikon pizza",
+            "diets": [],
+            "price": "13,70 €",
+            "desc": "Savuporo, koskenlaskijajuusto sekä marinoitu punasipuli"
+          }
+        ],
+        "3": [
+          {
+            "title": "Possua talon tapaan",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Leivitetty porsaanleike bearnaisekastikkeella sekä chiliraidoilla"
+          },
+          {
+            "title": "Viikon kana",
+            "diets": [],
+            "price": "15,00 €",
+            "desc": "Grillattu broilerin rintafile, pariloitu vuohenjuusto sekä paholaisenhilloa"
+          },
+          {
+            "title": "Metsästäjän lohta",
+            "diets": [],
+            "price": "16,00 €",
+            "desc": "Pariloitu lohi kermaisella metsäsienikastikkeella"
+          },
+          {
+            "title": "Viikon pasta",
+            "diets": [],
+            "price": "13,70 €",
+            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä"
+          },
+          {
+            "title": "Viikon pizza",
+            "diets": [],
+            "price": "13,70 €",
+            "desc": "Savuporo, koskenlaskijajuusto sekä marinoitu punasipuli"
+          }
+        ],
+        "4": [
+          {
+            "title": "Possua talon tapaan",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Leivitetty porsaanleike bearnaisekastikkeella sekä chiliraidoilla"
+          },
+          {
+            "title": "Viikon kana",
+            "diets": [],
+            "price": "15,00 €",
+            "desc": "Grillattu broilerin rintafile, pariloitu vuohenjuusto sekä paholaisenhilloa"
+          },
+          {
+            "title": "Metsästäjän lohta",
+            "diets": [],
+            "price": "16,00 €",
+            "desc": "Pariloitu lohi kermaisella metsäsienikastikkeella"
+          },
+          {
+            "title": "Viikon pasta",
+            "diets": [],
+            "price": "13,70 €",
+            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä"
+          },
+          {
+            "title": "Viikon pizza",
+            "diets": [],
+            "price": "13,70 €",
+            "desc": "Savuporo, koskenlaskijajuusto sekä marinoitu punasipuli"
+          }
+        ]
+      }
+    },
+    {
+      "id": "john-scotts-ratina",
+      "name": "John Scott's Ratina",
+      "address": "Vuolteenkatu 1 (Ratina)",
+      "hours": "11:00–14:00",
+      "price": "13,50 €",
+      "lat": 61.49327,
+      "lon": 23.76734,
+      "distance": 4,
+      "url": "https://johnscotts.se/ratina/john-scotts-lunch/",
+      "source": {
+        "label": "johnscotts.se",
+        "url": "https://johnscotts.se/ratina/john-scotts-lunch/"
+      },
+      "group": "Kauppakeskus",
+      "info": [
+        "Keittolounas 11,90 €."
+      ],
+      "staticNote": [
+        "Porsaan leike pekonikastikkeella ja ranskalaisilla perunoilla (L) 14,90 €",
+        "John Scott’s Burger 13,90 € – 120 g naudanlihapihvi, cheddarjuusto, 3 dippiä",
+        "Fish & Chips (L) 14,90 €"
+      ],
+      "menus": {
+        "0": [
+          {
+            "title": "Päivän lounas",
+            "diets": [],
+            "price": "13,50 €",
+            "parts": [
+              {
+                "title": "Päivän Keitto: Kermainen Lohikeitto",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Porsaan leike chilimajoneesilla",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Karjajalanpaisti",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Perunamuusi",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Päivän kasvis lautaselta: Soija-nuudeli bowl",
+                "diets": [
+                  "Veg"
+                ]
+              }
+            ]
+          }
+        ],
+        "1": [
+          {
+            "title": "Päivän lounas",
+            "diets": [],
+            "price": "13,50 €",
+            "parts": [
+              {
+                "title": "Päivän Keitto: Siskonmakkarakeitto",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Lasagne",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Broileria kermakastikkeella",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Riisi (L Päivän kasvis lautaselta: Soija-nuudeli bowl",
+                "diets": [
+                  "G",
+                  "Veg"
+                ]
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "title": "Päivän lounas",
+            "diets": [],
+            "price": "13,50 €",
+            "parts": [
+              {
+                "title": "Päivän keitto: Gulassikeitto",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Broileria teriyakikastikkeessa",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Chili-seesamilohi",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Jogurttikastike",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Valkosipuliperunat",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Paistettu riisi",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Päivän kasvis lautaselta: Vegaaninen bolognese pastalla",
+                "diets": [
+                  "Veg"
+                ]
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "title": "Päivän lounas",
+            "diets": [],
+            "price": "13,50 €",
+            "parts": [
+              {
+                "title": "Päivän keitto: Hernekeitto & pannukakku",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Riistakäristys puolukkahillolla",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Kaalikääryleet",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Perunamuusi",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Päivän kasvis lautaselta: Vegaaninen bolognese pastalla",
+                "diets": [
+                  "Veg"
+                ]
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "title": "Päivän lounas",
+            "diets": [],
+            "price": "13,50 €",
+            "parts": [
+              {
+                "title": "Päivän keitto: Pinaattikeitto",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Bataattilohkot",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Täyslihapihvi ja juusto",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Turkey Hot dog",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Broileripihvi sinihomejuustolla",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Kasvis lautaselta: Vegeburger",
+                "diets": [
+                  "Veg"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "via-tribunali",
+      "name": "Pizzeria Via Tribunali",
+      "address": "Vuolteenkatu 1 (Ratina, 1. krs)",
+      "hours": "11:00–14:00",
+      "price": "14,00 €",
+      "lat": 61.49327,
+      "lon": 23.76734,
+      "distance": 4,
+      "url": "https://viatribunali.fi/tampere/",
+      "source": {
+        "label": "viatribunali.fi",
+        "url": "https://viatribunali.fi/lounasmenu/"
+      },
+      "group": "Kauppakeskus",
+      "info": [
+        "Gluteeniton pizzataikina +4 € (keittiö ei ole gluteeniton ympäristö)."
+      ],
+      "menus": {
+        "0": [
+          {
+            "title": "Campione",
+            "diets": [
+              "Veg"
+            ],
+            "price": "14,00 €",
+            "desc": "Tomaattikastiketta napolilaisista tomaateista, herkkusieniä, oreganoa, valkosipulia, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Spianata Ricotta (valkoinen)",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Chili-ricottaa, Fior di Latte -mozzarellaa, Spianataa (tulista salamia), pikkelöityä punasipulia, kuivattua chiliä, oliiviöljyä, basilikaa"
+          },
+          {
+            "title": "Tonnikala Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, tonnikalatahnaa, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Kasvis Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, paistettua kasvisproteinia, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Lasagne della nonna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Perinteistä lasagnea Via Tribunalin tyyliin ja pieni salaatti. Käytämme 100 % suomalaista naudan jauhelihaa."
+          }
+        ],
+        "1": [
+          {
+            "title": "Campione",
+            "diets": [
+              "Veg"
+            ],
+            "price": "14,00 €",
+            "desc": "Tomaattikastiketta napolilaisista tomaateista, herkkusieniä, oreganoa, valkosipulia, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Spianata Ricotta (valkoinen)",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Chili-ricottaa, Fior di Latte -mozzarellaa, Spianataa (tulista salamia), pikkelöityä punasipulia, kuivattua chiliä, oliiviöljyä, basilikaa"
+          },
+          {
+            "title": "Tonnikala Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, tonnikalatahnaa, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Kasvis Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, paistettua kasvisproteinia, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Lasagne della nonna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Perinteistä lasagnea Via Tribunalin tyyliin ja pieni salaatti. Käytämme 100 % suomalaista naudan jauhelihaa."
+          }
+        ],
+        "2": [
+          {
+            "title": "Campione",
+            "diets": [
+              "Veg"
+            ],
+            "price": "14,00 €",
+            "desc": "Tomaattikastiketta napolilaisista tomaateista, herkkusieniä, oreganoa, valkosipulia, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Spianata Ricotta (valkoinen)",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Chili-ricottaa, Fior di Latte -mozzarellaa, Spianataa (tulista salamia), pikkelöityä punasipulia, kuivattua chiliä, oliiviöljyä, basilikaa"
+          },
+          {
+            "title": "Tonnikala Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, tonnikalatahnaa, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Kasvis Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, paistettua kasvisproteinia, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Lasagne della nonna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Perinteistä lasagnea Via Tribunalin tyyliin ja pieni salaatti. Käytämme 100 % suomalaista naudan jauhelihaa."
+          }
+        ],
+        "3": [
+          {
+            "title": "Campione",
+            "diets": [
+              "Veg"
+            ],
+            "price": "14,00 €",
+            "desc": "Tomaattikastiketta napolilaisista tomaateista, herkkusieniä, oreganoa, valkosipulia, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Spianata Ricotta (valkoinen)",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Chili-ricottaa, Fior di Latte -mozzarellaa, Spianataa (tulista salamia), pikkelöityä punasipulia, kuivattua chiliä, oliiviöljyä, basilikaa"
+          },
+          {
+            "title": "Tonnikala Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, tonnikalatahnaa, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Kasvis Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, paistettua kasvisproteinia, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Lasagne della nonna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Perinteistä lasagnea Via Tribunalin tyyliin ja pieni salaatti. Käytämme 100 % suomalaista naudan jauhelihaa."
+          }
+        ],
+        "4": [
+          {
+            "title": "Campione",
+            "diets": [
+              "Veg"
+            ],
+            "price": "14,00 €",
+            "desc": "Tomaattikastiketta napolilaisista tomaateista, herkkusieniä, oreganoa, valkosipulia, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Spianata Ricotta (valkoinen)",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Chili-ricottaa, Fior di Latte -mozzarellaa, Spianataa (tulista salamia), pikkelöityä punasipulia, kuivattua chiliä, oliiviöljyä, basilikaa"
+          },
+          {
+            "title": "Tonnikala Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, tonnikalatahnaa, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Kasvis Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, paistettua kasvisproteinia, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Lasagne della nonna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Perinteistä lasagnea Via Tribunalin tyyliin ja pieni salaatti. Käytämme 100 % suomalaista naudan jauhelihaa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "burgers-wine-ratina",
+      "name": "Burgers & Wine Ratina",
+      "address": "Vuolteenkatu 1 (Ratina)",
+      "hours": "11:00–15:00",
+      "price": "14,00 €",
+      "lat": 61.49327,
+      "lon": 23.76734,
+      "distance": 4,
+      "url": "https://burgersandwine.fi/tampere-lounas/",
+      "source": {
+        "label": "burgersandwine.fi",
+        "url": "https://burgersandwine.fi/tampere-lounas/"
+      },
+      "group": "Kauppakeskus",
+      "info": [
+        "Päivän burger & fries 14 €. Myös lounasannokset 14–25 € (lihapullat, lohisalaatti, pihvit).",
+        "Lounaaseen sisältyy salaattipöytä, jäätelöbuffet ja kahvi."
+      ],
+      "menus": {
+        "0": [
+          {
+            "title": "Paprika smash burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "2 x 70 g smashpihvi, cheddar, rucola, marinoitu punasipuli, rapea valkosipuli, paprikahilloke, paprikamajoneesi"
+          },
+          {
+            "title": "Paprika veggie burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Grillattu herneproteiinipihvi, cheddar, rucola, marinoitu punasipuli, rapea valkosipuli, paprikahilloke, paprikamajoneesi"
+          },
+          {
+            "title": "Big smash burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Seesamisämpylä, Talon Big Mac-majoneesi, 2 x 70 g smashpihvi, cheddar, romaine, pikkelöity punasipuli, myrttisen suolakurkku, kuivattu sipuli, ketsuppi ja sinappia"
+          }
+        ],
+        "1": [
+          {
+            "title": "Cheese & bacon burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Black Angus -pihvi, Monterey Jack -juusto, pekoni, grillattu punasipuli, Myrttisen valkosipulisuolakurkku, rapea romaine, ketsuppi, sinappi, valkosipulimajoneesi"
+          },
+          {
+            "title": "Cheese & parmesan veggie burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Grillattu herneproteiinipihvi, Monterey Jack -juusto, parmesaanikeksi, grillattu punasipuli, rapea romaine, ketsuppi, sinappi, valkosipulimajoneesi"
+          },
+          {
+            "title": "Big smash burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Seesamisämpylä, Talon Big Mac-majoneesi, 2 x 70 g smashpihvi, cheddar, romaine, pikkelöity punasipuli, myrttisen suolakurkku, kuivattu sipuli, ketsuppi ja sinappia"
+          }
+        ],
+        "2": [
+          {
+            "title": "Lemon balm smash burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "2 x 70 g smashpihvi, cheddar, paistettu punasipuli, romainesalaatti, rucola, talon limoncello-hyytelö, fermentoitu sitruunamelissamajoneesi"
+          },
+          {
+            "title": "Lemon balm veggie burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Grillattu herneproteiinipihvi, cheddar, paistettu punasipuli, romainesalaatti, rucola, talon limoncello-hyytelö, fermentoitu sitruunamelissamajoneesi"
+          },
+          {
+            "title": "Big smash burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Seesamisämpylä, Talon Big Mac-majoneesi, 2 x 70 g smashpihvi, cheddar, romaine, pikkelöity punasipuli, myrttisen suolakurkku, kuivattu sipuli, ketsuppi ja sinappia"
+          }
+        ],
+        "3": [
+          {
+            "title": "Pistachio angus burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Black Angus -pihvi, sitruunaista pistaasi-korianteripestoa, Balsamico majoneesi, Monterey jack juusto, puolikuivattu tomaatti, pikkelöity punasipuli, rucola"
+          },
+          {
+            "title": "Pistachio veggie burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Grillattu herneproteiinipihvi, sitruunaista pistaasi-korianteripestoa, Balsamico majoneesi, Monterey jack juusto, puolikuivattu tomaatti, pikkelöity punasipuli, rucola"
+          },
+          {
+            "title": "Big smash burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Seesamisämpylä, Talon Big Mac-majoneesi, 2 x 70 g smashpihvi, cheddar, romaine, pikkelöity punasipuli, myrttisen suolakurkku, kuivattu sipuli, ketsuppi ja sinappia"
+          }
+        ],
+        "4": [
+          {
+            "title": "Dry aged burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Dry Aged -häränlihapihvi, cheddar, marinoitu punasipuli, rucola, makeansuolainen pekonihillo, chili-bearnaisemajoneesi"
+          },
+          {
+            "title": "Double cheddar beast veggie burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Grillattu herneproteiinipihvi, 2 x mature cheddar, grillattu punasipuli, Myrttisen suolakurkku, rucola, valkosipulimajoneesi, ketsuppi, sinappi"
+          },
+          {
+            "title": "Big smash burger & fries",
+            "diets": [],
+            "price": "14,00 €",
+            "desc": "Seesamisämpylä, Talon Big Mac-majoneesi, 2 x 70 g smashpihvi, cheddar, romaine, pikkelöity punasipuli, myrttisen suolakurkku, kuivattu sipuli, ketsuppi ja sinappia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "roberts-ratina",
+      "name": "Robert's Coffee Ratina",
+      "address": "Vuolteenkatu 5",
+      "hours": "11:00–14:00",
+      "price": "14,50 €",
+      "lat": 61.49329,
+      "lon": 23.76673,
+      "distance": 30,
+      "url": "https://www.lounaat.info/lounas/roberts-coffee-ratina/tampere",
+      "source": {
+        "label": "lounaat.info",
+        "url": "https://www.lounaat.info/lounas/roberts-coffee-ratina/tampere"
+      },
+      "group": "Kauppakeskus",
+      "info": [
+        "Lounas on tarjolla Ma-Pe klo 11-14.",
+        "Lounasbuffet sisältää runsaan salaattibuffetin, kaksi lämmintä ruokaa ja päivittäin vaihtuvan jälkiruoan hintaan 14,50€.",
+        "Huomiottehan, että emme pysty takaamaan ruokien gluteenittomuutta, sillä valmistamme samoissa tiloissa gluteenia sisältäviä tuotteita.",
+        "Klo 13:30-14 hävikkilounas opiskelijoille ja eläkeläisille 10 €"
+      ],
+      "menus": {
+        "0": [
+          {
+            "title": "Vuohenjuusto raviolit punaisessa pestokastikkeessa sis. pähkinä",
+            "diets": [
+              "VL"
+            ],
+            "price": null
+          },
+          {
+            "title": "Pannupizza saatavilla",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          }
+        ],
+        "1": [
+          {
+            "title": "Pähkinäinen currytofu",
+            "diets": [
+              "G",
+              "Veg"
+            ],
+            "price": null
+          },
+          {
+            "title": "Pippurinen possuwokki riisinuudelilla",
+            "diets": [
+              "G",
+              "M"
+            ],
+            "price": null
+          }
+        ],
+        "2": [
+          {
+            "title": "Turkkilainen pasta soijarouheella",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Paholaisen broileria",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          }
+        ],
+        "3": [
+          {
+            "title": "Feta-kasvispihvit",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Savulohi-currypastaa",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          }
+        ],
+        "4": [
+          {
+            "title": "Halloumi burritot",
+            "diets": [
+              "VL"
+            ],
+            "price": null
+          },
+          {
+            "title": "Cajun broileria",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "bistro-elisa",
+      "name": "Juvenes Bistro Elisa",
+      "address": "Vuolteenkatu 2",
+      "hours": "10:30–13:00",
+      "price": null,
+      "lat": 61.49396,
+      "lon": 23.76857,
+      "distance": 100,
+      "url": "https://juvenes.fi/bistroelisa/",
+      "source": {
+        "label": "Juvenes / Jamix",
+        "url": "https://juvenes.fi/bistroelisa/"
+      },
+      "info": [
+        "Lounas Elisan henkilöstölle ja heidän vierailleen."
+      ],
+      "menus": {
+        "0": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "1": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "2": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "3": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "4": [
+          {
+            "title": "Lounas",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Lihapyöryköitä",
+                "diets": [
+                  "M"
+                ]
+              },
+              {
+                "title": "Tummaa rosmariinikastiketta",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Paahdettuja perunoita",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Paahdettua retiisiä ja pinaattia",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Kasvislounas",
+            "diets": [
+              "M",
+              "Veg"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Kikherne-papulasagnettea",
+                "diets": [
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Paahdettua retiisiä ja pinaattia",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Keittolounas",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Maa-artisokkakeittoa",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "juvenes-saarni",
+      "name": "Juvenes Saarni",
+      "address": "Hatanpään valtatie 11",
+      "hours": "10:30–13:00",
+      "price": "13,50 €",
+      "lat": 61.49138,
+      "lon": 23.7707,
+      "distance": 280,
+      "url": "https://juvenes.fi/saarni/",
+      "source": {
+        "label": "Juvenes / Jamix",
+        "url": "https://juvenes.fi/saarni/"
+      },
+      "menus": {
+        "0": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "1": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "2": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "3": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "4": [
+          {
+            "title": "Cozy",
+            "diets": [
+              "L"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Metwursti punasipulipizza",
+                "diets": [
+                  "L"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Cozy",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Intialaista voikanaa - Butter Chicken",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Roots",
+            "diets": [
+              "G"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Marokkolaisia kasvispihvejä",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Sweet chilikermaviilikastike",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Sides",
+            "diets": [
+              "G",
+              "Veg"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Paahdettuja juureksia",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Paahdettuja sitruunaperunoita",
+                "diets": [
+                  "G",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Täysjyväriisiä",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "My soup",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Bataatti-tuorejuustokeittoa",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Dessert",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Pappilan hätävara",
+                "diets": []
+              },
+              {
+                "title": "Pistaasipannacotta",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "neste-hatanpaa",
+      "name": "Neste Hatanpää (Huili)",
+      "address": "Hatanpään valtatie 20",
+      "hours": "10:30–15:00",
+      "price": "13,90 €",
+      "lat": 61.49219,
+      "lon": 23.77216,
+      "distance": 286,
+      "url": "https://huilipiste.fi/lounas/",
+      "source": {
+        "label": "huilipiste.fi",
+        "url": "https://huilipiste.fi/lounas/"
+      },
+      "info": [
+        "Salaattibuffet 8,90 € tai keittolounas 9,90 €."
+      ],
+      "menus": {
+        "0": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "1": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "2": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "3": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "4": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "aloha-ramen",
+      "name": "Aloha Ramen",
+      "address": "Tuomiokirkonkatu 40",
+      "hours": "10:30–15:00",
+      "price": null,
+      "lat": 61.49591,
+      "lon": 23.77052,
+      "distance": 337,
+      "url": "https://aloharamentampere.com",
+      "source": {
+        "label": "lounaat.info",
+        "url": "https://www.lounaat.info/lounas/aloha-ramen/tampere"
+      },
+      "menus": {
+        "0": [
+          {
+            "title": "Pork ramen",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Shio chicken ramen",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Vegan ramen",
+            "diets": [
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          },
+          {
+            "title": "Salmon poke",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Eggplant poke",
+            "diets": [
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Chicken katsu bowl",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          },
+          {
+            "title": "Salmon poke salad",
+            "diets": [],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Eggplant poke salad",
+            "diets": [
+              "G",
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Chicken katsu salad",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          }
+        ],
+        "1": [
+          {
+            "title": "Pork ramen",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Shio chicken ramen",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Vegan ramen",
+            "diets": [
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          },
+          {
+            "title": "Salmon poke",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Eggplant poke",
+            "diets": [
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Chicken katsu bowl",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          },
+          {
+            "title": "Salmon poke salad",
+            "diets": [],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Eggplant poke salad",
+            "diets": [
+              "G",
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Chicken katsu salad",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          }
+        ],
+        "2": [
+          {
+            "title": "Pork ramen",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Shio chicken ramen",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Vegan ramen",
+            "diets": [
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          },
+          {
+            "title": "Salmon poke",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Eggplant poke",
+            "diets": [
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Chicken katsu bowl",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          },
+          {
+            "title": "Salmon poke salad",
+            "diets": [],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Eggplant poke salad",
+            "diets": [
+              "G",
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Chicken katsu salad",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          }
+        ],
+        "3": [
+          {
+            "title": "Pork ramen",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Shio chicken ramen",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Vegan ramen",
+            "diets": [
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          },
+          {
+            "title": "Salmon poke",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Eggplant poke",
+            "diets": [
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Chicken katsu bowl",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          },
+          {
+            "title": "Salmon poke salad",
+            "diets": [],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Eggplant poke salad",
+            "diets": [
+              "G",
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Chicken katsu salad",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          }
+        ],
+        "4": [
+          {
+            "title": "Pork ramen",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Shio chicken ramen",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Vegan ramen",
+            "diets": [
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          },
+          {
+            "title": "Salmon poke",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Eggplant poke",
+            "diets": [
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Chicken katsu bowl",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          },
+          {
+            "title": "Salmon poke salad",
+            "diets": [],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Eggplant poke salad",
+            "diets": [
+              "G",
+              "L",
+              "M",
+              "Veg"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Chicken katsu salad",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "12,90 €"
+          },
+          {
+            "title": "Lunch combo with dumplings",
+            "diets": [],
+            "price": "4,50 €"
+          }
+        ]
+      }
+    },
+    {
+      "id": "juvenes-dynamo",
+      "name": "Juvenes Dynamo",
+      "address": "Hatanpään valtatie 24",
+      "hours": "10:30–13:00",
+      "price": "13,50 €",
+      "lat": 61.49095,
+      "lon": 23.7721,
+      "distance": 365,
+      "url": "https://juvenes.fi/restaurant-dynamo/",
+      "source": {
+        "label": "Juvenes / Jamix",
+        "url": "https://juvenes.fi/restaurant-dynamo/"
+      },
+      "menus": {
+        "0": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "1": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "2": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "3": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null
+          }
+        ],
+        "4": [
+          {
+            "title": "Cozy",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Nyhtökanaburger",
+                "diets": []
+              },
+              {
+                "title": "Sweetchili majoneesia",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Paahdettuja yrtti-lohkoperunoita",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Paahdettua palsternakkaa",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Cozy",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Pasta carbonara",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Paahdettua palsternakkaa",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Roots vegan",
+            "diets": [
+              "M",
+              "Veg"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Rapeat kasvispihvit",
+                "diets": [
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Aiolia",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Riisiä",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Paahdettua palsternakkaa",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "My soup",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null,
+            "parts": [
+              {
+                "title": "Punajuurisosekeittoa",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Dessert",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Päivän jälkiruoka",
+                "diets": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bistro-dindin",
+      "name": "Bistro DinDín",
+      "address": "Tuomiokirkonkatu 38",
+      "hours": "11:00–15:00",
+      "price": "14,00 €",
+      "lat": 61.49623,
+      "lon": 23.77056,
+      "distance": 369,
+      "url": "https://bistrodindin.com/lounasmenu/",
+      "source": {
+        "label": "bistrodindin.com",
+        "url": "https://bistrodindin.com/lounasmenu/"
+      },
+      "info": [
+        "Vietnamilainen lounas. Sisältää vegaanisen salaattipöydän sekä teen tai kahvin. Myös vegaanisena ja gluteenittomana."
+      ],
+      "menus": {
+        "0": [
+          {
+            "title": "Lounasmenu (valitse yksi)",
+            "diets": [],
+            "price": "14,00 €",
+            "parts": [
+              {
+                "title": "Phở-keitto: nauta / kana / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Phở on fire paistettua riisinuudelia: nauta / kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Phở fun paistettua riisinuudelia kastikkeen kanssa: nauta / kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Bò Kho - Vietnamilainen naudanlihapadan ja keiton mehevä risteytys",
+                "diets": []
+              },
+              {
+                "title": "Bún Bò Hue sitruunaruoholla maustettu riisinuudelikeitto - naudan potka- ja porsaanlihasiivuja",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Paistettua riisiä: kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Höyrystetty riisi",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Curry riisin kanssa: kana / katkarapu / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Curry riisinuudelikeitto: kana / katkarapu / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "DinDín paistettua vehnänuudelia: nauta / kana / katkarapu / tofu",
+                "diets": []
+              },
+              {
+                "title": "Riisinuudelisalaatti: Grillattua possua / kanaa / Paistettua nautaa / kanaa / tofua sitruunaruohon kanssa",
+                "diets": [
+                  "PG"
+                ]
+              }
+            ]
+          }
+        ],
+        "1": [
+          {
+            "title": "Lounasmenu (valitse yksi)",
+            "diets": [],
+            "price": "14,00 €",
+            "parts": [
+              {
+                "title": "Phở-keitto: nauta / kana / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Phở on fire paistettua riisinuudelia: nauta / kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Phở fun paistettua riisinuudelia kastikkeen kanssa: nauta / kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Bò Kho - Vietnamilainen naudanlihapadan ja keiton mehevä risteytys",
+                "diets": []
+              },
+              {
+                "title": "Bún Bò Hue sitruunaruoholla maustettu riisinuudelikeitto - naudan potka- ja porsaanlihasiivuja",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Paistettua riisiä: kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Höyrystetty riisi",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Curry riisin kanssa: kana / katkarapu / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Curry riisinuudelikeitto: kana / katkarapu / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "DinDín paistettua vehnänuudelia: nauta / kana / katkarapu / tofu",
+                "diets": []
+              },
+              {
+                "title": "Riisinuudelisalaatti: Grillattua possua / kanaa / Paistettua nautaa / kanaa / tofua sitruunaruohon kanssa",
+                "diets": [
+                  "PG"
+                ]
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "title": "Lounasmenu (valitse yksi)",
+            "diets": [],
+            "price": "14,00 €",
+            "parts": [
+              {
+                "title": "Phở-keitto: nauta / kana / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Phở on fire paistettua riisinuudelia: nauta / kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Phở fun paistettua riisinuudelia kastikkeen kanssa: nauta / kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Bò Kho - Vietnamilainen naudanlihapadan ja keiton mehevä risteytys",
+                "diets": []
+              },
+              {
+                "title": "Bún Bò Hue sitruunaruoholla maustettu riisinuudelikeitto - naudan potka- ja porsaanlihasiivuja",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Paistettua riisiä: kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Höyrystetty riisi",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Curry riisin kanssa: kana / katkarapu / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Curry riisinuudelikeitto: kana / katkarapu / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "DinDín paistettua vehnänuudelia: nauta / kana / katkarapu / tofu",
+                "diets": []
+              },
+              {
+                "title": "Riisinuudelisalaatti: Grillattua possua / kanaa / Paistettua nautaa / kanaa / tofua sitruunaruohon kanssa",
+                "diets": [
+                  "PG"
+                ]
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "title": "Lounasmenu (valitse yksi)",
+            "diets": [],
+            "price": "14,00 €",
+            "parts": [
+              {
+                "title": "Phở-keitto: nauta / kana / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Phở on fire paistettua riisinuudelia: nauta / kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Phở fun paistettua riisinuudelia kastikkeen kanssa: nauta / kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Bò Kho - Vietnamilainen naudanlihapadan ja keiton mehevä risteytys",
+                "diets": []
+              },
+              {
+                "title": "Bún Bò Hue sitruunaruoholla maustettu riisinuudelikeitto - naudan potka- ja porsaanlihasiivuja",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Paistettua riisiä: kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Höyrystetty riisi",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Curry riisin kanssa: kana / katkarapu / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Curry riisinuudelikeitto: kana / katkarapu / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "DinDín paistettua vehnänuudelia: nauta / kana / katkarapu / tofu",
+                "diets": []
+              },
+              {
+                "title": "Riisinuudelisalaatti: Grillattua possua / kanaa / Paistettua nautaa / kanaa / tofua sitruunaruohon kanssa",
+                "diets": [
+                  "PG"
+                ]
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "title": "Lounasmenu (valitse yksi)",
+            "diets": [],
+            "price": "14,00 €",
+            "parts": [
+              {
+                "title": "Phở-keitto: nauta / kana / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Phở on fire paistettua riisinuudelia: nauta / kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Phở fun paistettua riisinuudelia kastikkeen kanssa: nauta / kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Bò Kho - Vietnamilainen naudanlihapadan ja keiton mehevä risteytys",
+                "diets": []
+              },
+              {
+                "title": "Bún Bò Hue sitruunaruoholla maustettu riisinuudelikeitto - naudan potka- ja porsaanlihasiivuja",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Paistettua riisiä: kana / katkarapu / tofu",
+                "diets": [
+                  "PG"
+                ]
+              },
+              {
+                "title": "Höyrystetty riisi",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Curry riisin kanssa: kana / katkarapu / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Curry riisinuudelikeitto: kana / katkarapu / tofu",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "DinDín paistettua vehnänuudelia: nauta / kana / katkarapu / tofu",
+                "diets": []
+              },
+              {
+                "title": "Riisinuudelisalaatti: Grillattua possua / kanaa / Paistettua nautaa / kanaa / tofua sitruunaruohon kanssa",
+                "diets": [
+                  "PG"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "2hk",
+      "name": "2h+k",
+      "address": "Aleksanterinkatu 33",
+      "hours": "11:00–15:00",
+      "price": null,
+      "lat": 61.49673,
+      "lon": 23.76928,
+      "distance": 396,
+      "url": "https://www.2hk.fi",
+      "source": {
+        "label": "lounaat.info",
+        "url": "https://www.lounaat.info/lounas/2hk/tampere"
+      },
+      "info": [
+        "Lounas salaatit sisältävät paprikaa, tomaattia, marinoitua punasipulia, makeita rypäleitä ja basilika-vinaigrette kastikkeen sekä leipää tapenaden kera",
+        "Lämpimät lounaat sisältävät alkuun vihreän salaatin ja leipää tapenaden kera",
+        "Ruoan päälle tarjoamme kahvin"
+      ],
+      "menus": {
+        "0": [
+          {
+            "title": "Ei lounasta, avaamme kello",
+            "diets": [],
+            "price": "15,00 €",
+            "desc": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu"
+          },
+          {
+            "title": "Lisäksi tarjolla talon puna/valkoviinilasi 12cl",
+            "diets": [],
+            "price": "5,90 €"
+          }
+        ],
+        "1": [
+          {
+            "title": "Pariloitua lohifileetä, lohkoperunaa, juureksia & hollandaisekastiketta",
+            "diets": [
+              "G",
+              "VL"
+            ],
+            "price": "17,80 €"
+          },
+          {
+            "title": "Pasta fetalla ja kirsikkatomaateilla",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,00 €"
+          },
+          {
+            "title": "Lounassalaatti, valitse: vuohenjuusto, halloumi tai broilerin sisäfilee",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "13,30 €"
+          },
+          {
+            "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
+            "diets": [],
+            "price": "5,90 €"
+          },
+          {
+            "title": "Lisäksi tarjolla talon puna/valkoviinilasi 12cl",
+            "diets": [],
+            "price": "5,90 €"
+          }
+        ],
+        "2": [
+          {
+            "title": "Pariloitua lohifileetä, lohkoperunaa, juureksia & hollandaisekastiketta",
+            "diets": [
+              "G",
+              "VL"
+            ],
+            "price": "17,80 €"
+          },
+          {
+            "title": "Pasta All Amatriciano",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,00 €"
+          },
+          {
+            "title": "Lounassalaatti, valitse: vuohenjuusto, halloumi tai broilerin sisäfilee",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "13,30 €"
+          },
+          {
+            "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
+            "diets": [],
+            "price": "5,90 €"
+          },
+          {
+            "title": "Lisäksi tarjolla talon puna/valkoviinilasi 12cl",
+            "diets": [],
+            "price": "5,90 €"
+          }
+        ],
+        "3": [
+          {
+            "title": "Pariloitua lohifileetä, lohkoperunaa, juureksia & hollandaisekastiketta",
+            "diets": [
+              "G",
+              "VL"
+            ],
+            "price": "17,80 €"
+          },
+          {
+            "title": "Pasta Alfredo kanalla",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,00 €"
+          },
+          {
+            "title": "Lounassalaatti, valitse: vuohenjuusto, halloumi tai broilerin sisäfilee",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "13,30 €"
+          },
+          {
+            "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
+            "diets": [],
+            "price": "5,90 €"
+          },
+          {
+            "title": "Lisäksi tarjolla talon puna/valkoviinilasi 12cl",
+            "diets": [],
+            "price": "5,90 €"
+          }
+        ],
+        "4": [
+          {
+            "title": "Pariloitua lohifileetä, lohkoperunaa, juureksia & hollandaisekastiketta",
+            "diets": [
+              "G",
+              "VL"
+            ],
+            "price": "17,80 €"
+          },
+          {
+            "title": "Pasta Diavola",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,00 €"
+          },
+          {
+            "title": "Lounassalaatti, valitse: vuohenjuusto, halloumi tai broilerin sisäfilee",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "13,30 €"
+          },
+          {
+            "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
+            "diets": [],
+            "price": "5,90 €"
+          },
+          {
+            "title": "Lisäksi tarjolla talon puna/valkoviinilasi 12cl",
+            "diets": [],
+            "price": "5,90 €"
+          }
+        ]
+      }
+    }
+  ]
+}

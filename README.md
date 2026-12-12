@@ -1,7 +1,12 @@
 # Lounassivut: yhteinen pohja kaikille toimipisteille
 
-Yksi koodipohja usean toimipisteen lounassivuille. Ensimmäisenä julkaistaan
-**Pinninkadun lounas** (Tampere): https://pinninkatu.aihio.fyi
+Yksi koodipohja usean toimipisteen lounassivuille:
+
+- **Pinninkadun lounas** (Tampere): https://pinninkatu.aihio.fyi
+- **Ratinan lounas** (Tampere): https://ratinanlounas.aihio.fyi
+- **Rantakadun lounas** (Kokkola): https://rantakadunlounas.aihio.fyi
+
+Sivun yläpalkin valitsimella voi siirtyä toimipisteestä toiseen.
 
 ## Rakenne
 
@@ -12,6 +17,7 @@ Yksi koodipohja usean toimipisteen lounassivuille. Ensimmäisenä julkaistaan
 | `scraper/parsers.py` | Lähteiden jäsentimet (siirretty kokkola-lounas-reposta). |
 | `scraper/update.py` | Hakee kunkin ravintolan kerran ja kirjoittaa tiedostot `data/<toimipiste>.json`. |
 | `index.html` | Sivu. Lukee toimipisteen asetukset `sites.json`-tiedostosta. |
+| `tools/` | Piirrosten lähteet (esim. Rantakadun aukio talvi- ja kesäversiona). |
 | `worker.js` | Cloudflare Worker: valitsee toimipisteen osoitteesta ja kirjoittaa linkin esikatselun tiedot sivuun. |
 | `.github/workflows/update-menus.yml` | Päivitysajot arkiaamuisin. |
 
@@ -28,7 +34,8 @@ Muuten näytetään oletustoimipiste (`defaultSite`). Paikallisesti voi käyttä
 
 1. Lisää ravintolat `restaurants.json`-tiedostoon (koordinaatit esim. OpenStreetMapista).
 2. Lisää toimipiste `sites.json`-tiedostoon. Kun `published` on `false`, toimipiste ei näy vielä missään.
-3. Lisää teema (`:root[data-theme="…"]`) ja kuvat `assets/`-kansioon.
+3. Lisää teema (`:root[data-theme="…"]`) ja kuvat `assets/`-kansioon. Kuvitus voi vaihtua
+   vuodenajan mukaan: `hero.winterImage`, `hero.winterMonths` ja `ogImageWinter`.
 4. Lisää aladomain Cloudflaressa Workerin Custom domains -asetuksiin.
 
 ## Lähdetyypit (restaurants.json → source.type)

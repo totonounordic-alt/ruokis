@@ -601,16 +601,13 @@ def parse_pancho(url: str = "https://panchovilla.fi/ravintolat/kokkola/"):
     return menus, static or None
 
 
-def parse_pancho_today(url: str, today: date) -> dict:
-    """Pancho Villa, jonka sivulla on vain päivän lista ("Tänään 13.11.", esim. Tullintori).
+def parse_pancho_week(url: str, today: date) -> dict:
+    """Pancho Villa, jonka sivulla on päiväkohtainen lista (esim. Tullintori).
 
-    Jokainen lounas on oma lohkonsa: "MEKSIKOLOUNAS 13,70 €", vaihtoehdot/merkinnät ja kuvaus.
-    Viikon aiemmat päivät täydentyvät aiemmista ajoista.
+    Päivät alkavat otsikolla "Maanantai 14.12." tai "Tänään 13.11.". Jokainen lounas on oma
+    lohkonsa: "MEKSIKOLOUNAS 13,70 €", vaihtoehdot/merkinnät ja kuvaus.
     """
     menus = empty_week()
-    idx = today.weekday()
-    if idx > 4:
-        return menus
     html = fetch_html(url)
     if not html:
         return menus
@@ -618,18 +615,21 @@ def parse_pancho_today(url: str, today: date) -> dict:
     for tag in soup(["script", "style", "noscript", "svg"]):
         tag.decompose()
     lines = [l.strip() for l in soup.get_text("\n").splitlines() if l.strip()]
-    start = next((i for i, l in enumerate(lines) if re.match(r"^tänään\s+\d{1,2}\.\d{1,2}\.?$", l, re.IGNORECASE)), None)
-    if start is None:
-        print("  Panchon päivän listaa ei löytynyt")
-        return menus
-    dm = re.search(r"(\d{1,2})\.(\d{1,2})", lines[start])
-    if (int(dm.group(1)), int(dm.group(2))) != (today.day, today.month):
-        print(f"  Panchon lista on päivältä {lines[start]}, ohitetaan")
-        return menus
-    items = []
-    for line in lines[start + 1:]:
+    dates = [(d.day, d.month) for d in week_dates(today)]
+    day_re = re.compile(r"^(tänään|huomenna|maanantai|tiistai|keskiviikko|torstai|perjantai|lauantai|sunnuntai)\s+(\d{1,2})\.(\d{1,2})\.?$", re.IGNORECASE)
+    current, items = None, None
+    for line in lines:
+        dm = day_re.match(line)
+        if dm:
+            key = (int(dm.group(2)), int(dm.group(3)))
+            current = dates.index(key) if key in dates else None
+            items = menus[str(current)] if current is not None else None
+            continue
         if line.lower() in ("palvelut", "aukioloajat", "yhteystiedot"):
-            break
+            current = items = None
+            continue
+        if items is None:
+            continue
         head = re.match(r"^([A-ZÅÄÖ][A-ZÅÄÖ \-–&]{3,})\s+(\d{1,2}(?:[,.]\d{1,2})?\s*€.*)$", line)
         if head:
             pm = PRICE_RE.search(head.group(2))
@@ -643,14 +643,16 @@ def parse_pancho_today(url: str, today: date) -> dict:
         item["diets"] = normalize_diets(item["diets"] + diets)
         text = PAREN_DIETS_RE.sub("", line).strip(" ,")
         if text:
-            item["desc"] = f"{item['desc']} {text}".strip()
-    for item in items:
-        extra = item.pop("_extra")
-        if extra:
-            item["desc"] = f"{item['desc']} ({extra})".strip()
-        if not item["desc"]:
-            item.pop("desc")
-    menus[str(idx)] = items
+            # Annoksen nimi ja kuvaus ovat eri riveillä: "Tortillatasku porsaalla" + "Tortillan sisällä ..."
+            sep = " " if not item["desc"] or item["desc"][-1] in ".!?" else ". "
+            item["desc"] = f"{item['desc']}{sep}{text}".strip()
+    for day in menus.values():
+        for item in day:
+            extra = item.pop("_extra", "")
+            if extra:
+                item["desc"] = f"{item['desc']} ({extra})".strip()
+            if not item.get("desc"):
+                item.pop("desc", None)
     return menus
 
 
@@ -718,16 +720,11 @@ def parse_dindin(url: str) -> dict:
     return menus
 
 
-# --------------------------------------------------------------------------
-# Tampere: Tullintori
-# --------------------------------------------------------------------------
-def _slash_diets(text: str) -> str:
-    """"L/G" ja "L,G" -> "L, G", jotta merkinnät tunnistetaan."""
-    return re.sub(rf"\b({DIET_TOKEN})\s*/\s*(?={DIET_TOKEN}\b)", r"\1, ", text, flags=re.IGNORECASE)
+def parse_burgers_wine(url: str, today: date) -> dict:
+    """Burgers & Wine: päivän lounasburgerit ("MAANANTAI 2.11." ja sen alla annos + kuvaus).
 
-
-def parse_brander(url: str, today: date) -> dict:
-    """Brander-kahvila: "Maanantai 16.11" ja sen alla päivän keitot (merkinnät "M/G")."""
+    Sivu päivittyy joskus myöhässä, joten vain tämän viikon päivät otetaan mukaan.
+    """
     menus = empty_week()
     html = fetch_html(url)
     if not html:
@@ -736,6 +733,10 @@ def parse_brander(url: str, today: date) -> dict:
     for tag in soup(["script", "style", "noscript", "svg", "header", "footer", "nav"]):
         tag.decompose()
     lines = [l.strip() for l in soup.get_text("\n").splitlines() if l.strip()]
+    # "Päivän vaihtuva lounasburger & Fries 14€"
+    price_line = next((l for l in lines if re.search(r"päivän vaihtuva lounasburger", l, re.IGNORECASE)), "")
+    pm = PRICE_RE.search(price_line)
+    price = format_price(pm) if pm else None
     dates = week_dates(today)
     current = None
     for line in lines:
@@ -745,14 +746,74 @@ def parse_brander(url: str, today: date) -> dict:
             d = dates[idx]
             current = idx if (int(m.group(2)), int(m.group(3))) == (d.day, d.month) else None
             continue
-        if re.match(r"^(lauantai|sunnuntai|konditoriatuotteet|kakut|suolaiset)\b", line, re.IGNORECASE):
+        if re.match(r"^(lauantai|sunnuntai)\b", line, re.IGNORECASE):
             current = None
             continue
         if current is None:
             continue
+        # Päivän annokset ovat isoilla kirjoitettuja burgereita, joita seuraa yksi kuvausrivi.
+        # Muu teksti (esim. toisen toimipisteen buffet) päättää päivän osion.
+        letters = [c for c in line if c.isalpha()]
+        if letters and all(c.isupper() for c in letters) and "BURGER" in line:
+            menus[str(current)].append({"title": line.capitalize(), "diets": [], "price": price})
+        elif menus[str(current)] and "desc" not in menus[str(current)][-1]:
+            menus[str(current)][-1]["desc"] = line
+        else:
+            current = None
+    return menus
+
+
+# --------------------------------------------------------------------------
+# Tampere: Tullintori
+# --------------------------------------------------------------------------
+def _slash_diets(text: str) -> str:
+    """"L/G" ja "L,G" -> "L, G", jotta merkinnät tunnistetaan."""
+    return re.sub(rf"\b({DIET_TOKEN})\s*/\s*(?={DIET_TOKEN}\b)", r"\1, ", text, flags=re.IGNORECASE)
+
+
+def parse_brander(url: str, today: date) -> dict:
+    """Brander-kahvila: "Maanantai 14.12" ja sen alla päivän keitot (merkinnät "M/G").
+
+    Sivun muotoilu katkaisee tekstiä kesken sanojen ("K" + "anakeittoa", "Tiistai 15" + ".12"),
+    joten rivit luetaan kappaleittain ja merkinnät omilla riveillään liitetään edelliseen annokseen.
+    """
+    menus = empty_week()
+    html = fetch_html(url)
+    if not html:
+        return menus
+    soup = BeautifulSoup(html, "html.parser")
+    for tag in soup(["script", "style", "noscript", "svg", "header", "footer", "nav"]):
+        tag.decompose()
+    for br in soup.find_all("br"):
+        br.replace_with("\n")
+    lines = []
+    for el in soup.find_all(["p", "h1", "h2", "h3", "h4", "h5", "h6", "li"]):
+        if el.find(["p", "li"]):
+            continue
+        lines += [re.sub(r"\s+", " ", l).strip() for l in el.get_text("").split("\n")]
+    lines = [l for l in lines if l]
+    dates = week_dates(today)
+    current = None
+    for line in lines:
+        m = re.match(r"^(maanantai|tiistai|keskiviikko|torstai|perjantai)\s+(\d{1,2})(?:\s*\.\s*(\d{1,2}))?\.?$", line, re.IGNORECASE)
+        if m:
+            idx = WEEKDAYS_FI.index(m.group(1).lower())
+            d = dates[idx]
+            same_day = int(m.group(2)) == d.day and (not m.group(3) or int(m.group(3)) == d.month)
+            current = idx if same_day else None
+            continue
+        # Listan jälkeen tulevat tuoteryhmät ja evästeasetukset (osin numeroihin liimattuina)
+        if re.match(r"^(lauantai|sunnuntai|konditoriatuotteet|kakut|suolaiset|gluteenittomat|hallinnoi|hallitse)", line, re.IGNORECASE):
+            current = None
+            continue
+        if current is None:
+            continue
+        day = menus[str(current)]
         title, diets, price = parse_dish_line(_slash_diets(line))
-        if title and len(title) > 3:
-            menus[str(current)].append({"title": title, "diets": diets, "price": price})
+        if day and not title and diets:
+            day[-1]["diets"] = normalize_diets(day[-1]["diets"] + diets)
+        elif title and len(title) > 3:
+            day.append({"title": title, "diets": diets, "price": price})
     return menus
 
 

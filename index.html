@@ -184,51 +184,31 @@
       justify-content: flex-end;
     }
 
-    /* Kaupunkikytkin (liukukytkin) */
-    .city-switch {
-      position: relative;
-      display: inline-grid;
-      grid-template-columns: 1fr 1fr;
-      background: rgba(255, 255, 255, 0.1);
+    /* Toimipisteen valitsin (näkyy, kun julkaistuja toimipisteitä on useampi) */
+    .site-switch {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.1)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e2e8f0' stroke-width='1.6'/%3E%3C/svg%3E")
+        no-repeat right 0.7rem center;
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: var(--radius-pill);
-      padding: 3px;
-      isolation: isolate;
-    }
-
-    .city-switch button {
-      appearance: none;
-      border: none;
-      background: transparent;
       color: #e2e8f0;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.32rem 0.85rem;
-      border-radius: var(--radius-pill);
+      font: 700 0.8rem var(--font-system);
+      padding: 0.36rem 1.9rem 0.36rem 0.85rem;
       cursor: pointer;
-      transition: color 0.2s ease;
-      min-width: 76px;
     }
 
-    .city-switch button[aria-checked="true"] {
-      color: var(--bg-header-start);
+    .site-switch[hidden] {
+      display: none;
     }
 
-    .city-switch .thumb {
-      position: absolute;
-      z-index: -1;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
-      width: calc(50% - 3px);
-      border-radius: var(--radius-pill);
-      background: #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    .site-switch option {
+      color: #0f172a;
     }
 
-    :root[data-theme="ratina"] .city-switch .thumb {
-      transform: translateX(100%);
+    .site-switch:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
     }
 
     /* Näppäimistöllä valittu kohde näkyy selvästi */
@@ -251,12 +231,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       .loading-icon { animation: none; }
-      .city-switch .thumb { transition: none; }
-    }
-
-    .city-switch button:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 2px;
     }
 
     .header-status-pill {
@@ -413,7 +387,6 @@
       /* Kevyempi yläpalkki: ei kiinnitetä pienellä näytöllä */
       .site-header { position: static; padding: 0.8rem 1rem; }
       .header-right { width: 100%; justify-content: flex-start; }
-      .city-switch button { min-width: 68px; padding: 0.28rem 0.7rem; }
     }
 
     .controls-panel {
@@ -1438,6 +1411,11 @@
       box-shadow: 0 4px 12px rgba(15, 127, 108, 0.25);
     }
 
+    /* Rantakadun teema käyttää perusvärejä (sininen). Kuvitus vaihtuu vuodenajan mukaan (sites.json: hero). */
+    :root[data-theme="rantakatu"] {
+      --hero-position: 64% 62%;
+    }
+
     /* ==========================================================================
        7c. TULLINTORIN TEEMA – valkoinen funkkis, grafiitti ja lasiholvin kuparikehys
        ========================================================================== */
@@ -1579,6 +1557,7 @@
       </a>
 
       <div class="header-right">
+        <select class="site-switch" id="siteSwitch" aria-label="Vaihda toimipiste" hidden></select>
         <div class="header-status-pill" id="liveStatusPill">
           <span class="status-dot" id="liveStatusDot"></span>
           <span id="liveStatusText"></span>
@@ -1811,6 +1790,34 @@
       if (el) el.setAttribute(attr, value);
     }
 
+    // Vuodenajan mukainen kuvitus: talvikuukausina hero.winterImage, muuten hero.image (sama sääntö Workerissa)
+    function seasonal(cfg, month = new Date().getMonth() + 1) {
+      const winter = cfg.hero.winterImage && (cfg.hero.winterMonths || []).includes(month);
+      return {
+        hero: winter ? cfg.hero.winterImage : cfg.hero.image,
+        og: winter && cfg.ogImageWinter ? cfg.ogImageWinter : cfg.ogImage,
+      };
+    }
+
+    // Toimipisteen valitsin: siirtyy toisen toimipisteen omaan osoitteeseen
+    function renderSiteSwitch(conf) {
+      const el = document.getElementById("siteSwitch");
+      const ids = Object.keys(conf.sites).filter((k) => conf.sites[k].published !== false);
+      if (ids.length < 2) return;
+      el.innerHTML = ids
+        .map((k) => `<option value="${esc(k)}"${k === SITE_ID ? " selected" : ""}>${esc(conf.sites[k].kicker)}</option>`)
+        .join("");
+      el.hidden = false;
+      const knownHost = ids.some((k) => (conf.sites[k].hosts || []).includes(location.hostname));
+      el.addEventListener("change", () => {
+        const target = conf.sites[el.value];
+        location.href =
+          knownHost && target.hosts && target.hosts.length
+            ? `https://${target.hosts[0]}/`
+            : `${location.pathname}?paikka=${encodeURIComponent(el.value)}`;
+      });
+    }
+
     // Ottaa toimipisteen asetukset käyttöön (otsikot, teema, kuvakkeet, kuvitus)
     function applySite(id, cfg) {
       SITE_ID = id;
@@ -1828,7 +1835,9 @@
       setAttr("metaDescription", "content", cfg.description);
       setAttr("ogTitle", "content", cfg.title);
       setAttr("ogDescription", "content", cfg.description);
-      setAttr("ogImage", "content", abs(cfg.ogImage));
+      const season = seasonal(cfg);
+      root.style.setProperty("--hero-image", `url("${abs(season.hero)}")`);
+      setAttr("ogImage", "content", abs(season.og));
       setAttr("themeColor", "content", cfg.themeColor);
       setAttr("faviconSvg", "href", abs(cfg.icons.svg));
       setAttr("faviconPng", "href", abs(cfg.icons.png));
@@ -1850,6 +1859,7 @@
       const ok = (key) => conf.sites[key] && conf.sites[key].published !== false;
       if (!ok(id)) id = conf.defaultSite;
       applySite(id, conf.sites[id]);
+      renderSiteSwitch(conf);
     }
 
     async function loadLunchData() {
