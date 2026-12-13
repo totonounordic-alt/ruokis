@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "13.12.2026 klo 14.55",
-  "checked": "13.12.2026 klo 15.09",
+  "updated": "13.12.2026 klo 16.47",
+  "checked": "13.12.2026 klo 16.47",
   "week": "2026-W50",
-  "contentHash": "918a30bec8c40e9b",
+  "contentHash": "a9a1ef6c6b2c154e",
   "restaurants": [
     {
       "id": "myllarit",
@@ -362,7 +362,10 @@
               "L"
             ],
             "price": "13,70 €",
-            "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa."
+            "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa.",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Lounassalaatti",
@@ -461,7 +464,10 @@
               "L"
             ],
             "price": "13,70 €",
-            "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa."
+            "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa.",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Lounassalaatti",
@@ -546,7 +552,10 @@
               "L"
             ],
             "price": "13,70 €",
-            "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa."
+            "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa.",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Lounassalaatti",
@@ -581,7 +590,10 @@
               "L"
             ],
             "price": "13,70 €",
-            "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa."
+            "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa.",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Savujuusto-pekoniburger",
@@ -1170,6 +1182,9 @@
                 "diets": [
                   "G",
                   "M"
+                ],
+                "derived": [
+                  "Veg"
                 ]
               }
             ]
@@ -1290,6 +1305,9 @@
                 "title": "Tacoja Vebab-täytteellä (2kpl/ann), mangosalsaa ja riisiä",
                 "diets": [
                   "M"
+                ],
+                "derived": [
+                  "Veg"
                 ]
               }
             ]
@@ -1393,6 +1411,9 @@
                 "diets": [
                   "G",
                   "M"
+                ],
+                "derived": [
+                  "K"
                 ]
               }
             ]
@@ -1410,6 +1431,9 @@
                 "title": "Täytettyjä paprikoita (x kpl/ann) , Soijagurtti kastiketta ja perunaa",
                 "diets": [
                   "M"
+                ],
+                "derived": [
+                  "Veg"
                 ]
               }
             ]
@@ -1530,7 +1554,10 @@
             "parts": [
               {
                 "title": "Linssi-falafelmureketta,\nPunajuuricremeä ja\nBataatti-pecanpähkinävuokaa",
-                "diets": []
+                "diets": [],
+                "derived": [
+                  "Veg"
+                ]
               }
             ]
           },
@@ -1607,6 +1634,9 @@
                 "diets": [
                   "G",
                   "M"
+                ],
+                "derived": [
+                  "Veg"
                 ]
               }
             ]
@@ -2264,36 +2294,30 @@
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Perunasosetta ja tummaa sipulikastiketta sekä salaattia & pikkeleitä"
+            "desc": "Paahdettuja kuoriperunoita & romesco-kastiketta sekä paahdettu lintuliemi"
           },
           {
-            "title": "Pistaasi-mortadela panini",
+            "title": "Pippuripossua metsärannan tilan kokonaisena palvatusta possusta",
             "diets": [
+              "G",
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Runsaasti mortadela-leikkelettä, mozzarellaa, yrttimajoa, paahdettuja pinjansiemeniä, rucolaa ja tomaattia paahdetussa paninissa"
+            "desc": "Pippurikermakastiketta suussa sulavaa possua ja ranskalaisia sekä pikkeleitä & salaattia"
           },
           {
-            "title": "Kanatasku & romesco-kastiketta",
+            "title": "Päivän kanatasku kananrinta-gorgonzola-ananas",
             "diets": [
+              "PG",
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Pariloitu potturieska täytettynä, kanalla, sipulilla, paprikalla & salaatilla. lisukkeena romesco-kastiketta ja aiolia"
-          },
-          {
-            "title": "Hawaijin kanaleike",
-            "diets": [
-              "PG"
-            ],
-            "price": "17,90 €",
-            "desc": "Kananpaistileikkeestä keittiössämme valmistettu ja rapeaksi paistettu leike. grillattua tuoretta ananasta sekä ruohosipuli-voikastike"
+            "desc": "Kevyesti currylla maustettu kermainen kastike pariloidun ohutrieskan kera, sekäsalaattimix"
           }
         ],
         "1": [
           {
-            "title": "Kanatasku espanjalaisella valkohomejuustolla & membrillo-hyytelöllä",
+            "title": "Kana-katkarapu rieskatasku salsa rosa-kastikkeen kera & salaattimix",
             "diets": [
               "PG",
               "L"
@@ -2328,7 +2352,7 @@
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Valkosipuli-lohkoperunoita, omena-punajuurisalaattia ja paahdettu lintuliemi."
+            "desc": "."
           },
           {
             "title": "Pippuri-kanatasku",
@@ -2339,12 +2363,13 @@
             "price": "13,90 €"
           },
           {
-            "title": "Perinteinen läskisoosi",
+            "title": "Pippuripossua",
             "diets": [
+              "G",
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Perunamuussia, suolakurkkua ja punajuurta"
+            "desc": "."
           }
         ],
         "3": [
@@ -2358,13 +2383,13 @@
             "desc": "Sipulia, paprikaa, salsaa & aiolia sekä raikas salaattimix"
           },
           {
-            "title": "Gulassi metsärannan tilan leppäsavu palvipossusta",
+            "title": "Pyttipannu peuramakkarasta parilla munalla",
             "diets": [
               "G",
               "L"
             ],
-            "price": "16,90 €",
-            "desc": "Perunaa ja valkosipuli-persiljavoita"
+            "price": "13,90 €",
+            "desc": "."
           },
           {
             "title": "Los pollos grillikanaa avotuligrillistä",
@@ -2385,15 +2410,6 @@
             ],
             "price": "13,90 €",
             "desc": "Savuchilikastike ja cajun-ranskalaisia"
-          },
-          {
-            "title": "Gulassi metsärannan tilan leppäsavu palvipossusta",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "16,90 €",
-            "desc": "Perunaa ja valkosipuli-persiljavoita"
           },
           {
             "title": "Tandoori kanatasku",
@@ -2465,7 +2481,10 @@
             "diets": [
               "VL"
             ],
-            "price": "14,00 €"
+            "price": "14,00 €",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Kanakeitto",
@@ -3030,7 +3049,7 @@
       "name": "Semafori",
       "address": "Rautatienkatu 25",
       "hours": "10:30–15:00",
-      "price": null,
+      "price": "13,80 €",
       "lat": 61.49824,
       "lon": 23.77386,
       "distance": 316,
@@ -4420,13 +4439,6 @@
             "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie",
-            "kind": "extra"
-          },
-          {
             "title": "Salmon poke salad",
             "diets": [],
             "price": "14,90 €",
@@ -4516,13 +4528,6 @@
             ],
             "price": "12,90 €",
             "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
-          },
-          {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie",
-            "kind": "extra"
           },
           {
             "title": "Salmon poke salad",
@@ -4616,13 +4621,6 @@
             "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie",
-            "kind": "extra"
-          },
-          {
             "title": "Salmon poke salad",
             "diets": [],
             "price": "14,90 €",
@@ -4714,13 +4712,6 @@
             "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie",
-            "kind": "extra"
-          },
-          {
             "title": "Salmon poke salad",
             "diets": [],
             "price": "14,90 €",
@@ -4810,13 +4801,6 @@
             ],
             "price": "12,90 €",
             "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
-          },
-          {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie",
-            "kind": "extra"
           },
           {
             "title": "Salmon poke salad",
@@ -4887,10 +4871,7 @@
               "G",
               "L"
             ],
-            "price": "14,00 €",
-            "derived": [
-              "Veg"
-            ]
+            "price": "14,00 €"
           },
           {
             "title": "Hähnchensalat, Kanasalaatti",
@@ -4928,10 +4909,7 @@
               "G",
               "L"
             ],
-            "price": "14,00 €",
-            "derived": [
-              "Veg"
-            ]
+            "price": "14,00 €"
           },
           {
             "title": "Hähnchensalat, Kanasalaatti",
@@ -4969,10 +4947,7 @@
               "G",
               "L"
             ],
-            "price": "14,00 €",
-            "derived": [
-              "Veg"
-            ]
+            "price": "14,00 €"
           },
           {
             "title": "Hähnchensalat, Kanasalaatti",
@@ -5010,10 +4985,7 @@
               "G",
               "L"
             ],
-            "price": "14,00 €",
-            "derived": [
-              "Veg"
-            ]
+            "price": "14,00 €"
           },
           {
             "title": "Hähnchensalat, Kanasalaatti",
@@ -5051,10 +5023,7 @@
               "G",
               "L"
             ],
-            "price": "14,00 €",
-            "derived": [
-              "Veg"
-            ]
+            "price": "14,00 €"
           },
           {
             "title": "Hähnchensalat, Kanasalaatti",
@@ -5379,7 +5348,10 @@
               "L"
             ],
             "price": "13,50 €",
-            "desc": "Paneer-juustoa pehmeässä pinaattikastikkeessa"
+            "desc": "Paneer-juustoa pehmeässä pinaattikastikkeessa",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Jeera aloo",
@@ -5409,7 +5381,10 @@
               "L"
             ],
             "price": "13,50 €",
-            "desc": "Paneer, bell peppers, and onions in a spiced tomato sauce"
+            "desc": "Paneer, bell peppers, and onions in a spiced tomato sauce",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Aloo tamatar",

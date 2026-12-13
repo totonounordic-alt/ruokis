@@ -11,7 +11,8 @@ Ajetaan jokaiselle ravintolalle hakemisen jälkeen (update.py). Tehtävät:
    tai kalaa, ja Veg muuttuu K:ksi, jos tekstissä on maitotuotteita, kananmunaa tai hunajaa.
    Jokaisesta korjauksesta tulee varoitus aamutarkistukselle.
 3. Nimestä päätelty merkintä ("Vegaaninen lounas", "Kasvislounas") tallennetaan kenttään
-   "derived", jotta sivu voi näyttää sen erikseen. Arvauksia (esim. "tofu") ei tehdä.
+   "derived", jotta sivu voi näyttää sen erikseen. Samoin kasviproteiini (tofu, halloumi, falafel,
+   paneer...) ilman lihaa tai kalaa tekstissä ja "Kasvislounas"-paketin osat ovat päätelty K.
 4. Päivän tila: "Ei lounasta" -rivit merkitään kind = "closed", puuttuva lista kind = "nolist".
 5. Lisämyynti ("Add 3 dumplings 4,50 €", "jälkiherkkuna tiramisu 5,90 €") kind = "extra",
    ja saman päivän toistuvat rivit yhdistetään.
@@ -30,7 +31,7 @@ MEAT_RE = re.compile(
     r"|simpuk|musl|muiku|muikku|silak|siika|siian|kuha|ahven|turska|torsk|sei\b|seiti|kampela|rapu|ravun"
     r"|scampi|prawns?\b|shrimps?\b|tuna\b|salmon\b|chicken\b|kyckling|beef\b|pork\b|ham\b|duck\b|ankka|lamb\b|meat\b|kött|carne\b"
     r"|karaage|chashu|char siu|tonkotsu|anjov|sardiin|poro|poron|hirvi|hirven|peura|villisi|vasikan|riista"
-    r"|pulled pork|nyhtöpossu|lihapul)",
+    r"|pulled pork|nyhtöpossu|lihapul|\w*wurst)",
     re.IGNORECASE,
 )
 MEAT_INSIDE_RE = re.compile(
@@ -74,6 +75,25 @@ GLUED_VE_RE = re.compile(r"(?<=[a-zåäö]{4})(gve|lve|mve|gmve|glve|gveg|lveg|m
 GLUED_AFTER_LONG_VOWEL_RE = re.compile(r"(?<=[a-zåäö]{3}(?:aa|ää|ee|ii|oo|uu|yy|öö))(l|m|lm|ml|gl|lg)$")
 
 CLOSED_RE = re.compile(r"^\s*(ei lounasta|ravintola suljettu|suljettu|kiinni tänään|stängt|ingen lunch)\b", re.IGNORECASE)
+# Lyhyt ilmoitus ilman hintaa ja merkintöjä: "Ravintolamme on tänään suljettu", "TODAY WE ARE CLOSED"
+CLOSED_NOTICE_RE = re.compile(r"\b(suljettu|suljet\w+|closed|stängt|stängd|kiinni)\b", re.IGNORECASE)
+# Merkintöjen selitysrivi: "= Laktoositon | = Gluteeniton | V = Vegaaninen"
+LEGEND_RE = re.compile(r"=\s*(laktoositon|gluteeniton|maidoton|vegaaninen|kasvis\w*|lactose|gluten|vegan)", re.IGNORECASE)
+# Kasviproteiinit, joista annos on kasvisruokaa, jos tekstissä ei ole lihaa tai kalaa
+VEG_PROTEIN_RE = re.compile(
+    r"\b(tofu\w*|\w*tofu\w*|halloum\w*|falafel\w*|paneer\w*|tempeh\w*|seitan\w*|härkis\w*|nyhtökaura\w*)",
+    re.IGNORECASE,
+)
+# Paketin nimi, joka kertoo osien ruokavalion ("Kasvislounas buffasta")
+PACKAGE_VEGAN_RE = re.compile(r"\b(vegaan\w* (?:kasvis)?lounas|vegaanilounas|vegan lunch)\b", re.IGNORECASE)
+# "Currywurst ... saatavilla myös vegaanisena": vaihtoehto, ei annoksen oma merkintä
+ALSO_VEGAN_RE = re.compile(r"\b(myös|saatavilla|available|also|även|finns)\b[^,.]{0,20}\bvega", re.IGNORECASE)
+PACKAGE_VEG_RE = re.compile(r"^(kasvislounas|kasvisannos|kasvisbuffet|vegetarian lunch)\b", re.IGNORECASE)
+# Kuvaukseen kirjoitetut osat merkintöineen: "Broilerin paistileike g , l Ylikypsä häränrintag , l ..."
+_CODE = r"(?:g|l|m|ve|veg)"
+DESC_PART_RE = re.compile(
+    rf"(?:\s+|(?<=[a-zåäö]))({_CODE}(?:\s*,\s*{_CODE})+)(?=\s|$)|(?:\s+|(?<=[a-zåäö]{{3}}))({_CODE})(?=\s+[A-ZÅÄÖ]|\s*$)"
+)
 EXTRA_RE = re.compile(
     r"(^add\b|^lisä(?:ksi|tilaus|annos)?\b|^extra\b|\bjälkiherkku\w*|\bjälkiruoka\w*\s+\d|\blunch combo\b"
     r"|viinilasi|\bwine\b.*\d+\s*cl|^kahvi\s*\+|^\+)",
@@ -84,7 +104,7 @@ EXTRA_RE = re.compile(
 SV_RE = re.compile(
     r"(\boch\b|\bmed\b|\bpå\b|soppa|gryta|\bsås|potatis|kyckling|fläsk|\blax\b|\bris\b|bollar|\bstek|stekt"
     r"|grönsak|frestelse|kött|räkor|svamp|blomkål|rödbet|rostad|örter|vegetarisk|marockansk|italiensk"
-    r"|klyft|\bsallad|jullunch|\bfisk|biff|korv|\bskink|\bsill|torsk|kål\b)",
+    r"|klyft|indisk|kebab och|\bsallad|jullunch|\bfisk|biff|korv|\bskink|\bsill|torsk|kål\b)",
     re.IGNORECASE,
 )
 
@@ -189,7 +209,7 @@ def fix_info_line(line: str) -> str:
     return re.sub(r"\s{2,}", " ", line).strip()
 
 
-def validate_diets(entry: dict, context: str = "") -> list:
+def validate_diets(entry: dict, context: str = "", package_hint: str = None) -> list:
     """Poistaa ristiriitaiset Veg/K-merkinnät ja lisää nimestä pääteltävät. Palauttaa varoitukset."""
     warnings = []
     diets = set(entry.get("diets") or [])
@@ -198,9 +218,17 @@ def validate_diets(entry: dict, context: str = "") -> list:
     name = entry.get("title") or ""
 
     if not diets & {"Veg", "K"}:
-        if NAME_VEGAN_RE.search(name):
+        if ALSO_VEGAN_RE.search(name):
+            pass
+        elif NAME_VEGAN_RE.search(name):
             derived.add("Veg")
         elif NAME_VEGETARIAN_RE.search(name):
+            derived.add("K")
+        elif package_hint:
+            # Osa paketista, jonka nimi on esim. "Kasvislounas buffasta"
+            derived.add(package_hint)
+        elif VEG_PROTEIN_RE.search(text):
+            # Tofu, halloumi, falafel...: kasvisruokaa, jos tekstissä ei ole lihaa (tarkistetaan alla)
             derived.add("K")
     meat = has_meat(text)
     if meat:
@@ -241,11 +269,22 @@ def merge_languages(items: list) -> list:
     regular = [it for it in items if not it.get("kind")]
     sv = [it for it in regular if _is_swedish(it["title"])]
     fi = [it for it in regular if not _is_swedish(it["title"])]
-    if not sv or len(sv) != len(fi):
-        return items
-    pairs = {id(f): s for f, s in zip(fi, sv) if f.get("price") == s.get("price")}
-    if len(pairs) != len(fi):
-        return items
+    pairs = {}
+    if sv and len(sv) == len(fi):
+        pairs = {id(f): s for f, s in zip(fi, sv) if f.get("price") == s.get("price")}
+    if not sv or len(pairs) != len(fi):
+        # Kieli ei aina tunnistu ("Indisk butter chicken"): jos rivit ovat kahtena samanlaisena
+        # puoliskona (fi ensin, sv perässä) ja hinnat sekä merkinnät täsmäävät pareittain, ne yhdistetään.
+        half = len(regular) // 2
+        first, second = regular[:half], regular[half:]
+        if not half or len(regular) % 2 or not any(_is_swedish(it["title"]) for it in second):
+            return items
+        if any(_is_swedish(it["title"]) for it in first):
+            return items
+        if any(f.get("price") != s.get("price") or f.get("diets") != s.get("diets") for f, s in zip(first, second)):
+            return items
+        fi, sv = first, second
+        pairs = {id(f): s for f, s in zip(fi, sv)}
     out = []
     for it in items:
         if any(it is s for s in sv):
@@ -256,6 +295,61 @@ def merge_languages(items: list) -> list:
             it["alt"] = s["title"]
             it["diets"] = order(set(it.get("diets") or []) & set(s.get("diets") or []) or it.get("diets") or [])
         out.append(it)
+    return out
+
+
+def split_desc_parts(item: dict) -> bool:
+    """Kuvaukseen kirjoitetut osat merkintöineen omiksi osikseen (source.desc_parts).
+
+    "Cajun broilerin paistileike g , l Ylikypsä häränrintag , l Yrttilohkotg" ->
+    osat "Cajun broilerin paistileike" (G, L), "Ylikypsä häränrinta" (G, L), "Yrttilohkot" (G).
+    """
+    desc = item.get("desc") or ""
+    if item.get("parts") or not desc:
+        return False
+    parts, pos = [], 0
+    for m in DESC_PART_RE.finditer(desc):
+        text = desc[pos:m.start()].strip(" ,")
+        codes = re.split(r"\s*,\s*", (m.group(1) or m.group(2)).strip())
+        pos = m.end()
+        if not text:
+            continue
+        parts.append({"title": text[:1].upper() + text[1:], "diets": order(INLINE_MAP[c.upper()] for c in codes)})
+    rest = desc[pos:].strip(" ,")
+    if len(parts) < 2:
+        return False
+    if rest:
+        parts.append({"title": rest[:1].upper() + rest[1:], "diets": []})
+    item["parts"] = parts
+    item.pop("desc", None)
+    return True
+
+
+def merge_numbered_translations(items: list) -> list:
+    """Numeroitu rivi ja sen käännös perässä (Sunsari):
+    "4. Tofuchili intialais-nepalilaiseen tapaan" G, L, K + "Tofu Chilli – Indo-Nepali Style"
+    -> yksi rivi, käännös kenttään "alt". Otsikkorivi, jonka kuvaus alkaa numerolla, saa kuvauksen otsikoksi."""
+    out = []
+    for it in items:
+        if it.get("kind"):
+            out.append(it)
+            continue
+        if re.match(r"^\d+\.\s", it.get("desc") or "") and not re.search(r"\d", it.get("title") or ""):
+            it = dict(it)
+            it["title"] = it.pop("desc")
+        prev = out[-1] if out else None
+        if (
+            prev is not None and not prev.get("kind") and "alt" not in prev
+            and re.match(r"^\d+\.\s", prev.get("title") or "")
+            and not re.match(r"^\d+\.\s", it.get("title") or "")
+            and not it.get("diets") and not it.get("price")
+        ):
+            prev["alt"] = it["title"]
+            continue
+        out.append(it)
+    for it in out:
+        if re.match(r"^\d+\.\s", it.get("title") or ""):
+            it["title"] = re.sub(r"^\d+\.\s+", "", it["title"])
     return out
 
 
@@ -284,7 +378,18 @@ def clean_day(items: list, spec: dict) -> tuple:
             # Intialaisten ravintoloiden "veg" = kasvisruoka, ei välttämättä vegaaninen
             for entry in [item, *(item.get("parts") or [])]:
                 entry["diets"] = order(["K" if d == "Veg" else d for d in entry.get("diets") or []])
-        if CLOSED_RE.search(item.get("title") or ""):
+        title = item.get("title") or ""
+        if LEGEND_RE.search(title):
+            continue
+        if any(re.search(rx, title, re.IGNORECASE) for rx in source.get("drop_lines") or []):
+            continue
+        if source.get("desc_parts"):
+            split_desc_parts(item)
+        notice = (
+            len(title) < 80 and not item.get("price") and not item.get("diets") and not item.get("parts")
+            and CLOSED_NOTICE_RE.search(title)
+        )
+        if CLOSED_RE.search(title) or notice:
             item["kind"] = "closed"
             item["price"] = None
             item["diets"] = []
@@ -295,17 +400,22 @@ def clean_day(items: list, spec: dict) -> tuple:
                 price is not None and price < 7 and EXTRA_RE.search(item.get("desc") or "")
             ):
                 item["kind"] = "extra"
-        key = repr(sorted((k, repr(v)) for k, v in item.items()))
+        if item.get("kind") == "extra":
+            # Sama lisämyynti eri sanoin ("chicken or vegan" / "chicken or veggie") näytetään kerran
+            key = repr(("extra", title.lower(), item.get("price")))
+        else:
+            key = repr(sorted((k, repr(v)) for k, v in item.items()))
         if key in seen:
             continue
         seen.add(key)
 
         if item.get("parts"):
             parts = []
+            hint = "Veg" if PACKAGE_VEGAN_RE.search(title) else "K" if PACKAGE_VEG_RE.search(title) else None
             for part in item["parts"]:
                 part = dict(part)
                 fix_text(part, source.get("glued_diets", False))
-                warnings += validate_diets(part)
+                warnings += validate_diets(part, package_hint=hint)
                 parts.append(part)
             item["parts"] = parts
             if item.get("diets"):
@@ -318,6 +428,8 @@ def clean_day(items: list, spec: dict) -> tuple:
             part.pop("_fromDesc", None)
         out.append(item)
 
+    if source.get("numbered_translations"):
+        out = merge_numbered_translations(out)
     if source.get("bilingual"):
         out = merge_languages(out)
     # Suljettu-ilmoitus yksinään: päivällä ei ole lounasta
@@ -334,6 +446,15 @@ def clean_restaurant(rest: dict, spec: dict) -> list:
         warnings += [f"{day}: {x}" for x in w]
     if rest.get("info"):
         rest["info"] = list(dict.fromkeys(fix_info_line(x) for x in rest["info"]))
+    if not rest.get("price") and not any(
+        it.get("price") for items in (rest.get("menus") or {}).values() for it in items
+    ):
+        # Hinta vain lisätiedoissa: "Hinta: 10,90 joulutarjous norm / henkilö"
+        for line in rest.get("info") or []:
+            m = re.search(r"\bhinta\b\D{0,12}(\d{1,2})[,.](\d{2})", line, re.IGNORECASE)
+            if m:
+                rest["price"] = f"{m.group(1)},{m.group(2)} €"
+                break
     return warnings
 
 

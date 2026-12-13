@@ -652,6 +652,10 @@
       font-size: 0.66rem;
     }
 
+    .restaurant-info-block {
+      margin: -0.2rem 0 0.6rem;
+    }
+
     .restaurant-info {
       font-size: 0.78rem;
       color: var(--text-muted);
@@ -1909,8 +1913,13 @@
     }
     :root[data-retro="1"] .toast-wrap { bottom: 3rem; border-radius: 0; background: #000000; border: 2px solid #ffffff; }
     @media (max-width: 559px) {
-      :root[data-retro="1"] .hero-photo { width: 100%; opacity: 0.55; border-left: 0; }
-      :root[data-retro="1"] .hero-text { max-width: none; }
+      /* Mobiilissa kuva omana lohkonaan ylhäällä ja teksti sen alla, jotta paneeli ei peitä kuvitusta */
+      :root[data-retro="1"] .hero { flex-direction: column; align-items: stretch; min-height: 0; }
+      :root[data-retro="1"] .hero-photo {
+        position: relative; width: 100%; height: 170px; flex: none; opacity: 1;
+        border-left: 0; border-bottom: 4px double #ffffff;
+      }
+      :root[data-retro="1"] .hero-text { max-width: none; margin: 0.6rem; }
       :root[data-retro="1"] .retro-bar { font-size: 14px; gap: 0.7rem; }
       :root[data-retro="1"] .retro-bar .bar-label-long { display: none; }
       :root[data-retro="1"] .site-footer { padding-bottom: 2.4rem; }
@@ -2125,6 +2134,9 @@
     let activeFilters = urlState.filters; // ruokavaliot, JA-logiikka
     let favOnly = urlState.favOnly;
     let activeGroup = urlState.group || null; // null = muistettu valinta
+    // Muistetut asetukset (retro, alue) näkyvät osoitteessa vain, jos ne tulivat osoitteesta tai valittiin nyt
+    let groupChosen = Boolean(urlState.group);
+    const retroChosen = urlState.retro !== null;
     let searchQuery = urlState.query;
     let favorites = [];
     let nearest = urlState.nearest;
@@ -2159,9 +2171,9 @@
           query: searchQuery,
           filters: activeFilters,
           favOnly,
-          group: activeGroup,
+          group: groupChosen ? activeGroup : null,
           nearest,
-          retro: document.documentElement.dataset.retro === "1",
+          retro: retroChosen ? document.documentElement.dataset.retro === "1" : null,
         },
         location.search
       ).replace(/%2C/g, ",");
@@ -2205,7 +2217,7 @@
     // Toimipisteen osoite: oma osoite (hosts) juuressa, verkoston toimipisteet polkuina (/kokkola).
     // Retrotila säilyy vaihdettaessa. Paikallisessa testauksessa ilman Workeria käytetään ?paikka=-parametria.
     function siteHref(conf, id) {
-      const retro = document.documentElement.dataset.retro === "1" ? "retro=1" : "";
+      const retro = retroChosen && document.documentElement.dataset.retro === "1" ? "retro=1" : "";
       if ((conf.sites[id].hosts || []).includes(location.hostname)) return "/" + (retro ? "?" + retro : "");
       if (/^\/[a-z0-9-]*\/?$/.test(location.pathname) && !location.search.includes("paikka=")) {
         return `/${id}` + (retro ? "?" + retro : "");
@@ -2631,7 +2643,7 @@
       const staffHtml = rest.access === "staff" ? `<span class="staff-pill">Henkilöstöravintola</span>` : "";
 
       const hasDimmed = items.some((it) => Array.isArray(it.parts) && it.parts.some((p) => !p.match));
-      const filterNoteHtml = hasDimmed ? `<p class="filter-note">Himmennetyt osat eivät sovi valittuihin ruokavalioihin.</p>` : "";
+      const filterNoteHtml = hasDimmed ? `<p class="filter-note">Himmennetyt osat eivät sovi ${searchTerms.length && activeFilters.length ? "hakuun tai valittuihin ruokavalioihin" : searchTerms.length ? "hakuun" : "valittuihin ruokavalioihin"}.</p>` : "";
       const bodyHtml =
         status === "menu"
           ? `<ul class="menu-list">${items.map(renderMenuItem).join("")}</ul>${filterNoteHtml}${renderExtras(extras)}`
@@ -2654,6 +2666,11 @@
           `
           : "";
 
+      const infoLines = status === "menu" ? rest.info || [] : [];
+      const infoHtml = infoLines.length
+        ? `<div class="restaurant-info-block">${infoLines.map((line) => `<p class="restaurant-info">${esc(line)}</p>`).join("")}</div>`
+        : "";
+
       card.innerHTML = `
         ${winnerBadgeHtml}
         <div class="card-top">
@@ -2670,7 +2687,6 @@
               ${openPillHtml}
               ${staffHtml}
             </div>
-            ${status === "menu" ? (rest.info || []).map((line) => `<p class="restaurant-info">${esc(line)}</p>`).join("") : ""}
           </div>
 
           <div class="card-top-right">
@@ -2690,6 +2706,7 @@
           </div>
         </div>
 
+        ${infoHtml}
         ${bodyHtml}
         ${staticBoxHtml}
         <button type="button" class="report-btn" data-report="${esc(rest.id)}">
@@ -2806,9 +2823,8 @@
         let extras = [];
         if (rest.status === "menu") {
           rest.dayItems.forEach((item) => {
-            const f = R.filterItem(item, activeFilters);
+            const f = R.matchItem(item, activeFilters, searchTerms, restMatchesSearch);
             if (!f) return;
-            if (searchTerms.length && !restMatchesSearch && !R.textMatches(R.itemText(f), searchTerms)) return;
             if (f.kind === "extra") extras.push(f);
             else if (!f.kind) items.push(f);
           });
@@ -2817,7 +2833,7 @@
           return; // suodatettaessa näytetään vain ravintolat, joilla on sopivia annoksia
         }
         visibleCards++;
-        dishCount += items.length;
+        dishCount += items.reduce((n, it) => n + R.matchCount(it), 0);
         lastVisibleIds.push({ id: rest.id, status: rest.status, access: rest.access });
         container.appendChild(renderCard(rest, { items, extras, status: rest.status, viewingPastWeek }));
       });
@@ -2833,9 +2849,10 @@
         );
       }
 
+      countEl.title = "Kokonaisuuksista (esim. buffet) lasketaan hakuun ja ruokavalioihin sopivat osat";
       if (searchTerms.length || filtering || favOnly) {
         countEl.textContent = visibleCards
-          ? `${visibleCards} ${visibleCards === 1 ? "ravintola" : "ravintolaa"}, ${dishCount} ${dishCount === 1 ? "annos" : "annosta"}`
+          ? `${visibleCards} ${visibleCards === 1 ? "ravintola" : "ravintolaa"}, ${dishCount} ${dishCount === 1 ? "sopiva annos" : "sopivaa annosta"}`
           : "Ei osumia";
       }
 
@@ -2904,6 +2921,7 @@
       const btn = e.target.closest(".group-btn");
       if (!btn) return;
       activeGroup = btn.dataset.group;
+      groupChosen = true;
       try {
         localStorage.setItem("ruokis_group_" + SITE_ID, activeGroup);
       } catch (err) {}

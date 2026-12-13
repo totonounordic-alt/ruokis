@@ -92,7 +92,8 @@
     const real = (items || []).filter((it) => it.kind !== "extra");
     if (!real.length) return (items || []).length ? "menu" : "nolist";
     if (real.every((it) => it.kind === "nolist")) return "nolist";
-    if (real.every((it) => it.kind === "closed" || it.kind === "nolist")) return "closed";
+    // Suljettu-ilmoitus koskee koko päivää, vaikka sen perässä olisi viikon lista ("TODAY WE ARE CLOSED")
+    if (real.some((it) => it.kind === "closed")) return "closed";
     return "menu";
   }
 
@@ -107,6 +108,35 @@
       return { ...item, parts };
     }
     return entryMatches(item, filters) ? item : null;
+  }
+
+  // Haku ja ruokavaliot samaan annokseen: kokonaisuuden osan on täytettävä molemmat.
+  // Paketin nimi ja kuvaus kuuluvat jokaisen osan hakutekstiin ("Kasvislounas" + "tortillat").
+  // restMatches = ravintolan nimi osui hakuun, jolloin hakusana ei rajaa annoksia.
+  function matchItem(item, filters, terms, restMatches) {
+    const dietActive = Boolean(filters && filters.length);
+    const textActive = Boolean(terms && terms.length) && !restMatches;
+    if (item.kind === "nolist" || item.kind === "closed") return dietActive || textActive ? null : item;
+    if (item.kind === "extra") return dietActive || (terms && terms.length) ? null : item;
+    const head = [item.title, item.desc, item.alt].filter(Boolean).join(" ");
+    if (Array.isArray(item.parts) && item.parts.length) {
+      const parts = item.parts.map((p) => ({
+        ...p,
+        match: entryMatches(p, filters) && (!textActive || textMatches(head + " " + (p.title || "") + " " + (p.desc || ""), terms)),
+      }));
+      if ((dietActive || textActive) && !parts.some((p) => p.match)) return null;
+      if (!dietActive && !textActive) parts.forEach((p) => (p.match = true));
+      return { ...item, parts };
+    }
+    if (!entryMatches(item, filters)) return null;
+    if (textActive && !textMatches(head, terms)) return null;
+    return item;
+  }
+
+  // Osumien määrä: kokonaisuudesta lasketaan sopivat osat, muuten rivi on yksi annos
+  function matchCount(item) {
+    if (Array.isArray(item.parts) && item.parts.length) return item.parts.filter((p) => p.match).length || 1;
+    return 1;
   }
 
   function restaurantHasDietInfo(items) {
@@ -362,7 +392,8 @@
     set("suosikit", state.favOnly ? "1" : "");
     set("alue", state.group && state.group !== "ALL" ? state.group : "");
     set("lahimmat", state.nearest ? "1" : "");
-    set("retro", state.retro ? "1" : "");
+    // Retro ja alue kirjoitetaan vain, jos ne tulivat osoitteesta tai käyttäjä valitsi ne (null = ei kirjoiteta)
+    set("retro", state.retro === true ? "1" : state.retro === false ? "0" : "");
     const s = p.toString();
     return s ? "?" + s : "";
   }
@@ -382,6 +413,8 @@
     hasDietInfo,
     dayStatus,
     filterItem,
+    matchItem,
+    matchCount,
     restaurantHasDietInfo,
     isoWeekKey,
     weekDates,

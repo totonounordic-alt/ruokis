@@ -198,3 +198,47 @@ test("URL-tila: oletuspäivää ei kirjoiteta, tuntemattomat suodattimet hylät�
   assert.equal(R.decodeState("?retro=0").retro, false);
   assert.equal(R.decodeState("").retro, null);
 });
+
+// Kodan uusintatesti 13.12.2026
+test("haku ja ruokavalio osuvat samaan annokseen (lohikeitto G,L ei osu hakuun lohi + G,M)", () => {
+  const pkg = {
+    title: "Lounas",
+    parts: [
+      { title: "Lohikeitto", diets: ["G", "L"] },
+      { title: "Broileria ja riisiä", diets: ["G", "M"] },
+    ],
+  };
+  const terms = R.parseQuery("lohi");
+  assert.equal(R.matchItem(pkg, ["G", "M"], terms, false), null);
+  const ok = R.matchItem(pkg, ["G"], terms, false);
+  assert.deepEqual(ok.parts.map((p) => p.match), [true, false]);
+  assert.equal(R.matchCount(ok), 1);
+  // Paketin nimi kuuluu osien hakutekstiin
+  const veg = { title: "Kasvislounas", parts: [{ title: "Tortilloja", diets: ["L"] }, { title: "Salsaa", diets: ["M"] }] };
+  assert.equal(R.matchCount(R.matchItem(veg, [], R.parseQuery("kasvislounas"), false)), 2);
+  // Tavallinen rivi: molempien on osuttava samaan riviin
+  assert.equal(R.matchItem({ title: "Lohikeitto", diets: ["G", "L"] }, ["M"], terms, false), null);
+  assert.ok(R.matchItem({ title: "Lohikeitto", diets: ["G", "M"] }, ["M"], terms, false));
+  // Ravintolan nimi osui: hakusana ei rajaa, ruokavalio rajaa
+  assert.ok(R.matchItem({ title: "Pasta", diets: ["M"] }, ["M"], terms, true));
+  assert.equal(R.matchItem({ title: "Pasta", diets: ["L"] }, ["M"], terms, true), null);
+  // Lisämyynti ei näy haussa
+  assert.equal(R.matchItem({ title: "Add lohi", kind: "extra" }, [], terms, false), null);
+});
+
+test("suljettu-ilmoitus tekee koko päivästä suljetun, vaikka perässä olisi viikon lista", () => {
+  assert.equal(
+    R.dayStatus([
+      { title: "HOLA AMIGOS, TODAY WE ARE CLOSED", kind: "closed" },
+      { title: "BBQ BURRITO", price: "14,50 €" },
+    ]),
+    "closed"
+  );
+  assert.equal(R.dayStatus([{ title: "Lisäksi kahvi", kind: "extra" }, { title: "Keitto" }]), "menu");
+});
+
+test("muistettu retro tai alue ei ilmesty osoitteeseen itsestään", () => {
+  assert.equal(R.encodeState({ day: 1, retro: null, group: null }, ""), "?paiva=ti");
+  assert.equal(R.encodeState({ retro: false }, ""), "?retro=0");
+  assert.equal(R.encodeState({ retro: null }, "?retro=1"), "");
+});

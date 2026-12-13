@@ -62,10 +62,25 @@ class VegData(unittest.TestCase):
         self.assertEqual(out[0].get("derived"), ["K"])
 
     def test_ei_arvailua(self):
-        # Tofu tai pelkkä kasvis-sana annoksen keskellä ei riitä merkinnäksi
-        for title in ["Tofu-wokki", "Broileria ja kasviksia", "Lohta ja satokauden kasviksia"]:
+        # Pelkkä kasvis-sana annoksen keskellä ei riitä merkinnäksi
+        for title in ["Broileria ja kasviksia", "Lohta ja satokauden kasviksia", "Phở-keitto: nauta / kana / tofu",
+                      "Lounassalaatti, valitse: halloumi tai broilerin sisäfilee", "Currywurst saatavilla myös vegaanisena"]:
             out, _ = day([{"title": title, "diets": []}])
             self.assertNotIn("derived", out[0], title)
+
+    def test_kasviproteiini_on_paateltya_kasvisruokaa(self):
+        for title in ["Tofu-wokki", "Soija-seesammarinoitua tofua, wokattuja kasviksia", "Friteerattua halloumia",
+                      "Halloum burger", "Palak Paneer"]:
+            out, _ = day([{"title": title, "diets": ["G", "L"]}])
+            self.assertEqual(out[0].get("derived"), ["K"], title)
+            self.assertEqual(out[0]["diets"], ["G", "L"], title)
+
+    def test_kasvislounas_paketin_osat_ovat_kasvisruokaa(self):
+        out, _ = day([{"title": "Kasvislounas buffasta", "diets": ["L"], "parts": [
+            {"title": "Tortilloja kotijuusto-pähkinätäytteellä", "diets": ["L"]},
+            {"title": "Ranskalaisia perunoita", "diets": ["G", "L", "M", "Veg"]}]}])
+        self.assertEqual(out[0]["parts"][0].get("derived"), ["K"])
+        self.assertNotIn("derived", out[0]["parts"][1])
 
     def test_epaselva_v_voidaan_ohittaa_ravintolakohtaisesti(self):
         out, _ = day([{"title": "Porkkanakeitto", "diets": ["G", "L", "K"]}], diet_v="ignore")
@@ -162,6 +177,64 @@ class Timestamp(unittest.TestCase):
         c = [{"id": "x", "name": "X", "menus": {"0": [{"title": "Kana"}]}, "distance": 10}]
         self.assertEqual(clean.content_signature(a), clean.content_signature(b))
         self.assertNotEqual(clean.content_signature(a), clean.content_signature(c))
+
+
+class RetestFixes(unittest.TestCase):
+    def test_suljettu_ilmoitus_muodossa_kuin_tahansa(self):
+        for title in ["Ravintolamme on tänään suljettu", "HOLA AMIGOS, TODAY WE ARE CLOSED"]:
+            out, _ = day([{"title": title, "diets": [], "price": None, "desc": "BUT HERE IS OUR WEEKLY LUNCH"},
+                          {"title": "BBQ BURRITO", "diets": [], "price": "14,50 €"}])
+            self.assertEqual(out[0]["kind"], "closed", title)
+            self.assertNotIn("kind", out[1])
+
+    def test_merkintojen_selitysrivi_ei_ole_annos(self):
+        out, _ = day([{"title": "= Laktoositon | = Gluteeniton | V = Vegaaninen", "diets": ["G", "L"]},
+                      {"title": "Aloo Gobi", "diets": ["G", "L", "K"]}])
+        self.assertEqual([x["title"] for x in out], ["Aloo Gobi"])
+
+    def test_sama_lisamyynti_kerran(self):
+        out, _ = day([{"title": "Lunch combo with dumplings", "price": "4,50 €", "desc": "Add 3 dumplings // chicken or vegan", "diets": []},
+                      {"title": "Lunch combo with dumplings", "price": "4,50 €", "desc": "Add 3 dumplings // chicken or veggie", "diets": []}])
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["kind"], "extra")
+
+    def test_kieliparit_puoliskoina(self):
+        fi = [("Intialainen butter chicken", ["G", "L"]), ("Kebabia ja tomaattikastiketta", ["G", "L"]),
+              ("Vege kebab", ["K"]), ("Riisiä", ["G", "K"])]
+        sv = [("Indisk butter chicken", ["G", "L"]), ("Kebab och tomatsås", ["G", "L"]),
+              ("Vegetarisk kebab", ["K"]), ("Ris", ["G", "K"])]
+        out, _ = day([{"title": t, "diets": d, "price": None} for t, d in fi + sv], bilingual=True)
+        self.assertEqual([x["title"] for x in out], [t for t, _ in fi])
+        self.assertEqual(out[0]["alt"], "Indisk butter chicken")
+        # BBQ ribsit / BBQ ribs: kumpikaan ei tunnistu ruotsiksi, mutta puoliskot täsmäävät
+        fi2 = [("BBQ ribsit", ["G", "L"]), ("Lohkoperunat", ["G", "K"])]
+        sv2 = [("BBQ ribs", ["G", "L"]), ("Klyftpotatis", ["G", "K"])]
+        out, _ = day([{"title": t, "diets": d, "price": None} for t, d in fi2 + sv2], bilingual=True)
+        self.assertEqual([x.get("alt") for x in out], ["BBQ ribs", "Klyftpotatis"])
+
+    def test_kuvauksen_merkinnat_osiksi(self):
+        out, _ = day([{"title": "Lounasbuffet", "diets": ["L"], "price": "14,90 €",
+                       "desc": "Cajun marinoitu broilerin paistileike g , l Ylikypsä häränrintag , l tomaatti-oliivikastike g , l Yrttilohkotg , l Sokeriherne-paprikag"}],
+                     desc_parts=True)
+        parts = out[0]["parts"]
+        self.assertEqual([p["title"] for p in parts], ["Cajun marinoitu broilerin paistileike", "Ylikypsä häränrinta",
+                                                       "Tomaatti-oliivikastike", "Yrttilohkot", "Sokeriherne-paprika"])
+        self.assertEqual(parts[1]["diets"], ["G", "L"])
+        self.assertEqual(parts[4]["diets"], ["G"])
+        self.assertNotIn("desc", out[0])
+
+    def test_numeroidut_kaannokset(self):
+        out, _ = day([{"title": "4. Tofuchili intialais-nepalilaiseen tapaan", "diets": ["G", "L", "K"]},
+                      {"title": "Tofu Chilli – Indo-Nepali Style", "diets": []}], numbered_translations=True)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["title"], "Tofuchili intialais-nepalilaiseen tapaan")
+        self.assertEqual(out[0]["alt"], "Tofu Chilli – Indo-Nepali Style")
+
+    def test_hinta_lisatiedoista(self):
+        rest = {"menus": {"0": [{"title": "Butter Chicken", "diets": [], "price": None}]},
+                "info": ["Hinta: 10,90 joulutarjous norm / henkilö"], "price": None}
+        clean.clean_restaurant(rest, {"source": {}})
+        self.assertEqual(rest["price"], "10,90 €")
 
 
 if __name__ == "__main__":

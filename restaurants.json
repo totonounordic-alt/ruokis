@@ -2,7 +2,10 @@
   "_ohje": [
     "Ravintolarekisteri: kukin ravintola kerran. Toimipisteet (sites.json) valitsevat näistä omansa tunnisteella. Koordinaatit: OpenStreetMap / Nominatim.",
     "source.diet_v = \"ignore\": lähteen V-merkintä ei tarkoita kasvisruokaa. source.veg_means = \"K\": lähteen veg tarkoittaa kasvisruokaa (ei vegaaninen). source.bilingual = true: fi/sv-rivit yhdistetään. access = \"staff\": henkilöstöravintola, ei kolikon arvontaan.",
-    "source.glued_diets = true: ravintola kirjoittaa merkinnät kiinni sanaan (\"kasviksial\" = kasviksia, L)."
+    "source.glued_diets = true: ravintola kirjoittaa merkinnät kiinni sanaan (\"kasviksial\" = kasviksia, L).",
+    "source.desc_parts: true = kuvaukseen kirjoitetut osat merkintöineen ('Broilerin paistileike g , l Yrttilohkotg') pilkotaan kokonaisuuden osiksi.",
+    "source.drop_lines: lista säännöllisiä lausekkeita; otsikoltaan osuvat rivit (otsikot, mainokset, aukioloajat) jätetään pois.",
+    "source.numbered_translations: true = numeroidun rivin perässä tuleva merkinnätön rivi on sen käännös (kenttä alt)."
   ],
   "restaurants": {
     "myllarit": {
@@ -815,7 +818,8 @@
       "url": "https://www.raflaamo.fi",
       "source": {
         "type": "lounaat_info",
-        "url": "https://www.lounaat.info/lounas/venn-vaasa/vaasa"
+        "url": "https://www.lounaat.info/lounas/venn-vaasa/vaasa",
+        "desc_parts": true
       }
     },
     "ernst-salonger": {
@@ -917,7 +921,18 @@
       "url": "https://www.ravintolasunsari.com",
       "source": {
         "type": "lounaat_info",
-        "url": "https://www.lounaat.info/lounas/ravintola-sunsari/vaasa"
+        "url": "https://www.lounaat.info/lounas/ravintola-sunsari/vaasa",
+        "drop_lines": [
+          "lunch (buffet|menu)$",
+          "^(sides & drinks|dessert|salad buffet|lisukkeet)$",
+          "^lunch hours",
+          "^over \\d+ varieties",
+          "^lämpimästi tervetuloa",
+          "^tarjous voimassa",
+          "^christmas offer",
+          "joulubuffet$"
+        ],
+        "numbered_translations": true
       }
     },
     "pancho-villa-vaasa": {

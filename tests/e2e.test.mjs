@@ -254,6 +254,62 @@ test("selain: retrotilan kontrasti – otsikolla oma paneeli ja näkyvä sulkuna
   await page.goto(BASE + "/kokkola?retro=0");
 });
 
+test("selain: haku ja ruokavalio kohdistuvat samaan annokseen", { skip }, async () => {
+  for (const site of ["vaasa", "ratina", "kokkola"]) {
+    for (const day of ["ma", "ti", "ke", "to", "pe"]) {
+      await open(`/${site}?paiva=${day}&haku=lohi&ruoka=G,M`);
+      const rows = await page.$$eval(".menu-item:not(.has-parts), .part-item.match", (els) =>
+        els.map((el) => {
+          const pkg = el.closest(".menu-item.has-parts");
+          const head = pkg ? pkg.querySelector(".package-title, .dish-title")?.textContent || "" : "";
+          return {
+            text: (head + " " + el.textContent).toLowerCase(),
+            badges: [...el.querySelectorAll(".diet-badge")].map((b) => b.textContent.trim()),
+          };
+        })
+      );
+      for (const r of rows) {
+        assert.match(r.text, /loh|lax|salmon/, `${site} ${day}: ${r.text}`);
+        assert.ok(r.badges.some((b) => b === "G" || b === "(G)"), `${site} ${day}: ${r.text}`);
+        assert.ok(r.badges.some((b) => b === "M" || b === "Veg"), `${site} ${day}: ${r.text}`);
+      }
+    }
+  }
+});
+
+test("selain: suljetut ja listattomat ovat aina listan lopussa", { skip }, async () => {
+  for (const site of ["vaasa", "ratina", "kokkola"]) {
+    for (const day of ["ma", "ti", "ke", "to", "pe"]) {
+      await open(`/${site}?paiva=${day}`);
+      const muted = await page.$$eval(".restaurant-card", (cs) => cs.map((c) => c.classList.contains("card-muted")));
+      const firstMuted = muted.indexOf(true);
+      if (firstMuted >= 0) assert.ok(muted.slice(firstMuted).every(Boolean), `${site} ${day}: ${muted.join(",")}`);
+    }
+  }
+});
+
+test("selain: muistettu retrotila ei kirjoita retro=1 suoraan linkkiin", { skip }, async () => {
+  await open("/kokkola?retro=1");
+  await open("/kokkola?paiva=ti");
+  assert.equal(await page.getAttribute("html", "data-retro"), "1");
+  assert.equal(new URL(page.url()).searchParams.get("retro"), null);
+  // Mobiilissa kuvitus näkyy kokonaan tekstipaneelin yläpuolella
+  const [photo, text] = await page.$$eval(".hero-photo, .hero-text", (els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+  assert.ok(photo.height >= 120, `kuva ${photo.height}px`);
+  assert.ok(photo.bottom <= text.top + 1, `kuva ${photo.bottom} / teksti ${text.top}`);
+  await page.goto(BASE + "/kokkola?retro=0");
+});
+
+test("selain: ravintolan lisätiedot kortin levyisenä, eivät otsikkosarakkeessa", { skip }, async () => {
+  await open("/vaasa?paiva=ma");
+  const info = await page.$$eval(".restaurant-info", (els) => els.map((e) => [Boolean(e.closest(".card-top")), e.getBoundingClientRect().width, e.closest(".restaurant-card").getBoundingClientRect().width]));
+  assert.ok(info.length > 0);
+  for (const [inTop, w, cw] of info) {
+    assert.equal(inTop, false);
+    assert.ok(w > cw * 0.7, `${w} / ${cw}`);
+  }
+});
+
 test("selain: ei JavaScript-virheitä", { skip }, () => {
   assert.deepEqual(errors, []);
 });

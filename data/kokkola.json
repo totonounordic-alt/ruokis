@@ -1,9 +1,9 @@
 {
   "site": "kokkola",
-  "updated": "13.12.2026 klo 14.53",
-  "checked": "13.12.2026 klo 15.09",
+  "updated": "13.12.2026 klo 16.42",
+  "checked": "13.12.2026 klo 16.47",
   "week": "2026-W50",
-  "contentHash": "0ece6f0e4aee1caf",
+  "contentHash": "45672cde2acd1968",
   "restaurants": [
     {
       "id": "hilda",
@@ -351,6 +351,9 @@
                 "diets": [
                   "G",
                   "L"
+                ],
+                "derived": [
+                  "K"
                 ]
               },
               {
@@ -478,6 +481,9 @@
                 "diets": [
                   "G",
                   "L"
+                ],
+                "derived": [
+                  "K"
                 ]
               }
             ]
@@ -589,6 +595,9 @@
                 "title": "Meidän keittiön pinaattiohukaisia",
                 "diets": [
                   "L"
+                ],
+                "derived": [
+                  "K"
                 ]
               },
               {
@@ -727,6 +736,9 @@
                 "title": "Tortilloja kotijuusto-pähkinätäytteellä",
                 "diets": [
                   "L"
+                ],
+                "derived": [
+                  "K"
                 ]
               },
               {
@@ -752,6 +764,9 @@
                 "diets": [
                   "G",
                   "L"
+                ],
+                "derived": [
+                  "K"
                 ]
               },
               {
@@ -1528,6 +1543,9 @@
                 "diets": [
                   "G",
                   "L"
+                ],
+                "derived": [
+                  "K"
                 ]
               },
               {
@@ -1819,6 +1837,9 @@
                 "title": "Halloumi-kukkakaalikormaa ja pikkelöityä chiliä",
                 "diets": [
                   "G"
+                ],
+                "derived": [
+                  "K"
                 ]
               },
               {

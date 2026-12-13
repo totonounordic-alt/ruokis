@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "13.12.2026 klo 14.55",
-  "checked": "13.12.2026 klo 15.09",
+  "updated": "13.12.2026 klo 16.42",
+  "checked": "13.12.2026 klo 16.47",
   "week": "2026-W50",
-  "contentHash": "94eccf6a2df2e081",
+  "contentHash": "ee48c6f49361a115",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -283,6 +283,9 @@
                 "title": "Halloum burger",
                 "diets": [
                   "L"
+                ],
+                "derived": [
+                  "K"
                 ]
               }
             ]
@@ -332,7 +335,10 @@
             "title": "Viikon pasta",
             "diets": [],
             "price": "13,70 €",
-            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä"
+            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Viikon pizza",
@@ -364,7 +370,10 @@
             "title": "Viikon pasta",
             "diets": [],
             "price": "13,70 €",
-            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä"
+            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Viikon pizza",
@@ -396,7 +405,10 @@
             "title": "Viikon pasta",
             "diets": [],
             "price": "13,70 €",
-            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä"
+            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Viikon pizza",
@@ -428,7 +440,10 @@
             "title": "Viikon pasta",
             "diets": [],
             "price": "13,70 €",
-            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä"
+            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Viikon pizza",
@@ -460,7 +475,10 @@
             "title": "Viikon pasta",
             "diets": [],
             "price": "13,70 €",
-            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä"
+            "desc": "Falafelpyörykät ja linguinepasta curry-tomaattikermakastikkeessa. Rucola, parmesan ja leipä",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Viikon pizza",
@@ -1220,7 +1238,10 @@
             "diets": [
               "VL"
             ],
-            "price": null
+            "price": null,
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Cajun broileria",
@@ -1292,7 +1313,10 @@
             "parts": [
               {
                 "title": "Halloumiwokkia",
-                "diets": []
+                "diets": [],
+                "derived": [
+                  "K"
+                ]
               },
               {
                 "title": "Paahdettua porkkanaa, parsakaalia ja soijapapuja",
@@ -1481,6 +1505,9 @@
                 "diets": [
                   "G",
                   "L"
+                ],
+                "derived": [
+                  "K"
                 ]
               },
               {
@@ -1597,6 +1624,9 @@
                 "diets": [
                   "G",
                   "L"
+                ],
+                "derived": [
+                  "K"
                 ]
               },
               {
@@ -2641,13 +2671,6 @@
             "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie",
-            "kind": "extra"
-          },
-          {
             "title": "Salmon poke salad",
             "diets": [],
             "price": "14,90 €",
@@ -2737,13 +2760,6 @@
             ],
             "price": "12,90 €",
             "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
-          },
-          {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie",
-            "kind": "extra"
           },
           {
             "title": "Salmon poke salad",
@@ -2837,13 +2853,6 @@
             "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie",
-            "kind": "extra"
-          },
-          {
             "title": "Salmon poke salad",
             "diets": [],
             "price": "14,90 €",
@@ -2935,13 +2944,6 @@
             "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
           },
           {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie",
-            "kind": "extra"
-          },
-          {
             "title": "Salmon poke salad",
             "diets": [],
             "price": "14,90 €",
@@ -3031,13 +3033,6 @@
             ],
             "price": "12,90 €",
             "desc": "Fried chicken // katsu sauce // furikake rice // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
-          },
-          {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie",
-            "kind": "extra"
           },
           {
             "title": "Salmon poke salad",
