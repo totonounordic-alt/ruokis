@@ -20,10 +20,14 @@ ohjataan uusiin (`legacyHosts`), kun ne on liitetty tähän Workeriin.
 | `restaurants.json` | Ravintolarekisteri: kukin ravintola kerran, myös lähde (lounaat.info, Compass, Sodexo, Jamix…). |
 | `scraper/parsers.py` | Lähteiden jäsentimet (siirretty kokkola-lounas-reposta). |
 | `scraper/update.py` | Hakee kunkin ravintolan kerran ja kirjoittaa tiedostot `data/<toimipiste>.json`. |
+| `scraper/clean.py` | Siivous ja merkintöjen tarkistus ennen julkaisua (ks. alla). |
+| `assets/logic.js` | Sivun logiikka ilman DOMia: suodattimet, haku, päivämäärät, kolikko, hinnat, URL-tila. |
+| `tests/` | Hyväksymistestit (ks. Testit). |
 | `index.html` | Sivu. Lukee toimipisteen asetukset `sites.json`-tiedostosta. |
 | `tools/` | Piirrosten lähteet (esim. Rantakadun aukio talvi- ja kesäversiona). |
 | `worker.js` | Cloudflare Worker: valitsee toimipisteen osoitteesta ja kirjoittaa linkin esikatselun tiedot sivuun. |
-| `.github/workflows/update-menus.yml` | Päivitysajot arkiaamuisin. |
+| `.github/workflows/update-menus.yml` | Päivitysajot arkisin neljä kertaa aamupäivän aikana; data tarkistetaan ennen tallennusta. |
+| `.github/workflows/tests.yml` | Testit jokaisesta muutoksesta. |
 
 ## Osoitteet
 
@@ -50,6 +54,29 @@ ohjataan uusiin (`legacyHosts`), kun ne on liitetty tähän Workeriin.
 | `jamix` | `kitchen`, valinnainen `customer` |
 | `static` | `items` (kiinteä viikkotarjous), `url` |
 
+## Ruokavaliomerkinnät
+
+Merkinnät tarkoittavat samaa kaikilla sivuilla: **G** gluteeniton, **(G)** gluteeniton pyydettäessä,
+**L** laktoositon, **VL** vähälaktoosinen, **M** maidoton, **K** kasvisruoka (voi sisältää maitoa
+tai munaa), **Veg** vegaaninen. `scraper/clean.py` tarkistaa merkinnät ennen julkaisua:
+
+- Veg- tai K-merkintä poistetaan, jos annoksen tekstissä on lihaa tai kalaa, ja Veg muuttuu K:ksi,
+  jos tekstissä on maitotuotteita, kananmunaa tai hunajaa (vegaaniset korvikkeet huomioidaan).
+- Annoksen nimestä päätellään vain selvät tapaukset ("Vegaaninen lounas", "Kasvislounas"); ne
+  tallennetaan kenttään `derived` ja näytetään sivulla katkoviivalla.
+- Ravintolakohtaiset poikkeukset (`restaurants.json`, `source`): `diet_v: "ignore"` (lähteen V ei
+  tarkoita kasvisruokaa), `veg_means: "K"` (lähteen veg = kasvisruoka), `glued_diets: true`
+  (merkinnät kiinni sanassa), `bilingual: true` (fi/sv-rivit yhdistetään).
+- Päivän tila: `kind: "closed"` (ei lounasta), `"nolist"` (listaa ei saatu), `"extra"` (lisämyynti).
+- `access: "staff"`: henkilöstöravintola (ei kolikon arvontaan, listan loppuun).
+
+Sivulla suodattimet ovat monivalinta: kaikkien valittujen on sovittava samaan annokseen. Päätelmät
+M ⇒ L ⇒ VL ja Veg ⇒ M, L, K näytetään katkoviivalla. Ravintolat, joiden päivän listassa ei ole
+merkintöjä, näytetään suodatettaessa erillisessä "Ei ruokavaliomerkintöjä" -laatikossa.
+
+Datassa `checked` on viimeisimmän hakuajon aika ja `updated` aika, jolloin listojen sisältö
+(`contentHash`) viimeksi muuttui.
+
 Hakuskripti merkitsee epäilyttävät rivit (esim. hinta otsikossa, toimipisteteksti) kenttään
 `warnings`. Sivu ei näytä niitä, mutta aamutarkistus raportoi ne.
 
@@ -61,6 +88,17 @@ python scraper/update.py            # kaikki toimipisteet
 python scraper/update.py pinninkatu # yksi
 npx wrangler dev                    # sivu ja Worker osoitteessa http://localhost:8787/pinninkatu
 ```
+
+## Testit
+
+```
+node --test tests/logic.test.mjs                 # suodattimet, haku, päivämäärät, kolikko, URL-tila
+python -m unittest discover -s tests             # siivous, Veg-data, julkaistu data, osoitteet
+npx wrangler@4 dev --port 8787 --ip 127.0.0.1 &  # selain- ja osoitetestit (Playwright)
+BASE=http://127.0.0.1:8787 node --test tests/e2e.test.mjs
+```
+
+Sivun tila on osoitteessa: `?paiva=ti&haku=lohi&ruoka=G,M&suosikit=1&alue=Tullintori&lahimmat=1&retro=1`.
 
 ## Retrotila (luonnos)
 

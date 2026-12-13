@@ -1,5 +1,9 @@
 {
-  "_ohje": "Ravintolarekisteri: kukin ravintola kerran. Toimipisteet (sites.json) valitsevat näistä omansa tunnisteella. Koordinaatit: OpenStreetMap / Nominatim.",
+  "_ohje": [
+    "Ravintolarekisteri: kukin ravintola kerran. Toimipisteet (sites.json) valitsevat näistä omansa tunnisteella. Koordinaatit: OpenStreetMap / Nominatim.",
+    "source.diet_v = \"ignore\": lähteen V-merkintä ei tarkoita kasvisruokaa. source.veg_means = \"K\": lähteen veg tarkoittaa kasvisruokaa (ei vegaaninen). source.bilingual = true: fi/sv-rivit yhdistetään. access = \"staff\": henkilöstöravintola, ei kolikon arvontaan.",
+    "source.glued_diets = true: ravintola kirjoittaa merkinnät kiinni sanaan (\"kasviksial\" = kasviksia, L)."
+  ],
   "restaurants": {
     "myllarit": {
       "name": "Ravintola Myllärit",
@@ -184,7 +188,8 @@
       "url": "https://delhihouse.fi",
       "source": {
         "type": "lounaat_info",
-        "url": "https://www.lounaat.info/lounas/delhi-house/tampere"
+        "url": "https://www.lounaat.info/lounas/delhi-house/tampere",
+        "veg_means": "K"
       }
     },
     "2hk": {
@@ -593,7 +598,8 @@
       },
       "info": [
         "Lounas Elisan henkilöstölle ja heidän vierailleen."
-      ]
+      ],
+      "access": "staff"
     },
     "caffitella-ratina": {
       "name": "Caffitella Ratina",
@@ -779,7 +785,8 @@
       "url": "https://www.raflaamo.fi",
       "source": {
         "type": "lounaat_info",
-        "url": "https://www.lounaat.info/lounas/trattoria-puistikko/vaasa"
+        "url": "https://www.lounaat.info/lounas/trattoria-puistikko/vaasa",
+        "glued_diets": true
       }
     },
     "wasafiika": {
@@ -793,7 +800,9 @@
       "url": "https://andreasknip.fi",
       "source": {
         "type": "lounaat_info",
-        "url": "https://www.lounaat.info/lounas/wasafiika/vaasa"
+        "url": "https://www.lounaat.info/lounas/wasafiika/vaasa",
+        "diet_v": "ignore",
+        "bilingual": true
       }
     },
     "venn-vaasa": {
@@ -866,7 +875,8 @@
       "url": "https://www.mamaskitchen.fi",
       "source": {
         "type": "lounaat_info",
-        "url": "https://www.lounaat.info/lounas/mamas-kitchen/vaasa"
+        "url": "https://www.lounaat.info/lounas/mamas-kitchen/vaasa",
+        "glued_diets": true
       }
     },
     "el-diablito": {
@@ -950,7 +960,8 @@
       "url": "https://www.scandichotels.fi",
       "source": {
         "type": "lounaat_info",
-        "url": "https://www.lounaat.info/lounas/scandic-vaasa/vaasa"
+        "url": "https://www.lounaat.info/lounas/scandic-vaasa/vaasa",
+        "bilingual": true
       }
     }
   }

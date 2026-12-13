@@ -47,12 +47,16 @@ DIET_MAP = {
     "VEG": "Veg",
     "PG": "PG",
     "GV!": "PG",  # Harjun Rinkeli: "toteutettavissa gluteenittomana tilauksesta"
-    "V": "Veg",
-    "V*": "Veg",  # Smokey Road Diner
+    # Pelkkä "V" tarkoittaa useimmilla kasvisruokaa (Fondis: "v" kasvis, "ve" vegaaninen; Scandic).
+    # Jos ravintola käyttää sitä muuhun, restaurants.json: source.diet_v = "ignore".
+    "V": "K",
+    "K": "K",
+    "KASVIS": "K",
+    "V*": "Veg",  # Smokey Road Diner: "V* = vegaaninen"
     "VE": "Veg",  # John Scott's, Robert's Coffee
     "VEGAANINEN": "Veg",  # Via Tribunali
 }
-DIET_ORDER = ["G", "PG", "L", "VL", "M", "Veg"]
+DIET_ORDER = ["G", "PG", "L", "VL", "M", "K", "Veg"]
 
 DIET_TOKEN = r"(?:g|l|m|vl|veg|ve|pg|gv!|v\*?)"
 # Rivin lopussa olevat merkinnät, esim. "g,l", "l gv!", "(L, PG)"
@@ -379,8 +383,12 @@ def tidy_lounaat_info(menus: dict, info: list):
         tidied = []
         for item in items:
             title = item["title"]
-            m = TRAILING_NUMBER_PRICE_RE.search(title)
+            m = TRAILING_NUMBER_PRICE_RE.search(title.rstrip("."))
+            # "Avaamme kello 15.00." on kellonaika, ei hinta
+            if m and re.search(r"\b(klo|kello|kl)\s*$", title[: m.start()], re.IGNORECASE):
+                m = None
             if m:
+                title = title.rstrip(".")
                 title = title[: m.start()].strip()
                 item["price"] = item.get("price") or format_price(m)
             title = IGNORED_TRAILING_RE.sub("", title)
@@ -408,6 +416,11 @@ def tidy_lounaat_info(menus: dict, info: list):
         while i < len(tidied):
             item = tidied[i]
             nxt = tidied[i + 1] if i + 1 < len(tidied) else None
+            if re.match(r"^(ei lounasta|suljettu|stängt)\b", item["title"], re.IGNORECASE):
+                # Päiväkohtainen sulkuilmoitus jää päivälle (clean.py merkitsee sen kind = "closed")
+                merged.append({**item, "title": item["title"].capitalize().rstrip("."), "price": None})
+                i += 1
+                continue
             if _is_caps(item["title"]) and not item["diets"] and nxt and not _is_caps(nxt["title"]):
                 if re.search(r"\d", item["title"]):
                     note(item["title"].capitalize())
@@ -1159,9 +1172,11 @@ def parse_johnscotts(today: date):
             else:
                 static[-1] += f" – {line}"
         elif current is not None:
-            title, diets = split_diet_groups(line)
-            if title and not title.endswith(":"):
-                menus[str(current)].append({"title": title, "diets": diets})
+            # Sulkematon merkintäsulku yhdistää kaksi riviä: "Riisi (L Päivän kasvis…" -> kaksi annosta
+            for piece in re.sub(r"\((\s*(?:G|L|M|VE)(?:\s*,\s*(?:G|L|M|VE))*)\s+(?=[A-ZÅÄÖ])", r"(\1)\n", line).split("\n"):
+                title, diets = split_diet_groups(piece)
+                if title and not title.endswith(":"):
+                    menus[str(current)].append({"title": title, "diets": diets})
     for d in range(5):
         if menus[str(d)]:
             menus[str(d)] = [package("Päivän lounas", menus[str(d)], price)]

@@ -13,6 +13,7 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+import clean
 import parsers as p
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -91,13 +92,16 @@ def distance_m(a: dict, b: dict) -> int:
     return round(6371000 * math.hypot(x, y))
 
 
-def previous_menus(path: str, week_key: str) -> dict:
-    """Saman viikon aiemman ajon listat, joilla paikataan päivät, joita ei nyt saatu."""
+def load_previous(path: str) -> dict:
     try:
         with open(path, encoding="utf-8") as f:
-            old = json.load(f)
+            return json.load(f)
     except Exception:
         return {}
+
+
+def previous_menus(old: dict, week_key: str) -> dict:
+    """Saman viikon aiemman ajon listat, joilla paikataan päivät, joita ei nyt saatu."""
     if old.get("week") != week_key:
         return {}
     return {r["id"]: r["menus"] for r in old.get("restaurants", []) if p.has_any_items(r.get("menus", {}))}
@@ -110,7 +114,7 @@ def fill_week(new: dict, prev: dict) -> dict:
         items = new.get(key) or []
         if not items:
             prev_items = prev.get(key) or []
-            if prev_items and prev_items != [p.PLACEHOLDER_ITEM]:
+            if prev_items and not all(it.get("title") == p.PLACEHOLDER_ITEM["title"] for it in prev_items):
                 items = prev_items
             else:
                 items = [dict(p.PLACEHOLDER_ITEM)]
@@ -146,7 +150,8 @@ def main():
     for site_id in selected:
         site = sites[site_id]
         path = os.path.join(ROOT, site["data"])
-        prev = previous_menus(path, week_key)
+        old = load_previous(path)
+        prev = previous_menus(old, week_key)
         out = []
         for rid in site["restaurants"]:
             spec = registry[rid]
@@ -167,22 +172,32 @@ def main():
             }
             if spec.get("group"):
                 rest["group"] = spec["group"]
+            if spec.get("access"):
+                rest["access"] = spec["access"]
             for key in ("info", "staticNote"):
                 if spec.get(key) or result.get(key):
                     rest[key] = result.get(key) or spec.get(key)
             rest["menus"] = fill_week(menus, prev.get(rid, {}))
+            # Siivous ja merkintöjen tarkistus ennen julkaisua (scraper/clean.py)
+            warnings = clean.clean_restaurant(rest, spec)
             # Aamutarkistus raportoi nämä; sivusto ei näytä niitä
-            warnings = p.quality_warnings(rest["menus"])
+            warnings += p.quality_warnings(rest["menus"])
             if warnings:
                 rest["warnings"] = warnings
                 for w in warnings:
                     print(f"  VAROITUS ({rid}): {w}")
             out.append(rest)
         out.sort(key=lambda r: r["distance"])
+        # "checked" = viimeisin hakuajo, "updated" = milloin listojen sisältö viimeksi muuttui
+        stamp = now_fi.strftime("%d.%m.%Y klo %H.%M")
+        signature = clean.content_signature(out)
+        same = old.get("contentHash") == signature and old.get("week") == week_key
         data = {
             "site": site_id,
-            "updated": now_fi.strftime("%d.%m.%Y klo %H.%M"),
+            "updated": old.get("updated", stamp) if same else stamp,
+            "checked": stamp,
             "week": week_key,
+            "contentHash": signature,
             "restaurants": out,
         }
         os.makedirs(os.path.dirname(path), exist_ok=True)

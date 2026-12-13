@@ -1,0 +1,200 @@
+// Hyväksymistestit sivun logiikalle (assets/logic.js). Ajo: node --test tests/
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const R = require("../assets/logic.js");
+
+// ---------------------------------------------------------------- suodattimet
+test("suodattimet: monivalinta on JA samassa annoksessa", () => {
+  assert.equal(R.entryMatches({ diets: ["G", "L"] }, ["G", "L"]), true);
+  assert.equal(R.entryMatches({ diets: ["G"] }, ["G", "L"]), false);
+  assert.equal(R.entryMatches({ diets: ["L"] }, ["G", "L"]), false);
+  assert.equal(R.entryMatches({ diets: [] }, []), true);
+});
+
+test("suodattimet: M-suodatin ei näytä pelkkää G/L-annosta (Kodan löydös)", () => {
+  assert.equal(R.entryMatches({ diets: ["G", "L"] }, ["M"]), false);
+  assert.equal(R.entryMatches({ diets: ["K"] }, ["M"]), false);
+  assert.equal(R.entryMatches({ diets: ["M"] }, ["M"]), true);
+});
+
+test("suodattimet: perustellut päätelmät M ⇒ L ⇒ VL ja Veg ⇒ M, L, K", () => {
+  assert.equal(R.entryMatches({ diets: ["M"] }, ["L"]), true);
+  assert.equal(R.entryMatches({ diets: ["M"] }, ["VL"]), true);
+  assert.equal(R.entryMatches({ diets: ["L"] }, ["VL"]), true);
+  assert.equal(R.entryMatches({ diets: ["Veg"] }, ["M", "L", "K"]), true);
+  // kasvisruoka ei ole maidoton eikä vegaaninen
+  assert.equal(R.entryMatches({ diets: ["K"] }, ["Veg"]), false);
+  assert.equal(R.entryMatches({ diets: ["K", "L"] }, ["M"]), false);
+  // laktoositon ei ole maidoton
+  assert.equal(R.entryMatches({ diets: ["L"] }, ["M"]), false);
+});
+
+test("suodattimet: (G) eli gluteeniton pyydettäessä kelpaa G-suodattimeen", () => {
+  assert.equal(R.entryMatches({ diets: ["PG", "L"] }, ["G"]), true);
+  assert.equal(R.entryMatches({ diets: ["PG"] }, ["G", "M"]), false);
+});
+
+test("suodattimet: nimestä päätelty merkintä on mukana mutta näytetään päätelmänä", () => {
+  const entry = { diets: ["L"], derived: ["K"] };
+  assert.equal(R.entryMatches(entry, ["K"]), true);
+  const badges = R.badgesFor(entry, ["K"]);
+  assert.deepEqual(badges.map((b) => [b.code, b.inferred]), [["L", false], ["K", true]]);
+});
+
+test("suodattimet: päätelty merkki näkyy vain, kun sillä suodatetaan", () => {
+  assert.deepEqual(R.badgesFor({ diets: ["M"] }, []).map((b) => b.code), ["M"]);
+  const withL = R.badgesFor({ diets: ["M"] }, ["L"]);
+  assert.deepEqual(withL.map((b) => [b.code, b.inferred]), [["L", true], ["M", false]]);
+  assert.match(withL[0].reason, /maidoton/);
+});
+
+test("suodattimet: ilman merkintöjä oleva annos ei koskaan osu suodattimeen (ei arvailua)", () => {
+  assert.equal(R.entryMatches({ diets: [] }, ["Veg"]), false);
+  assert.equal(R.entryMatches({ title: "Kasvislounas", diets: [] }, ["K"]), false);
+  assert.equal(R.restaurantHasDietInfo([{ title: "Viikon pasta", diets: [] }]), false);
+  assert.equal(R.restaurantHasDietInfo([{ title: "x", diets: [], parts: [{ title: "y", diets: ["G"] }] }]), true);
+});
+
+test("suodattimet: kokonaisuus näkyy, jos jokin osa sopii; osat merkitään", () => {
+  const item = { title: "Buffet", diets: [], parts: [{ title: "a", diets: ["G"] }, { title: "b", diets: ["M"] }] };
+  const f = R.filterItem(item, ["M"]);
+  assert.deepEqual(f.parts.map((p) => p.match), [false, true]);
+  assert.equal(R.filterItem(item, ["Veg"]), null);
+});
+
+test("suodattimet: lisämyynti, suljettu ja puuttuva lista eivät näy suodatettaessa", () => {
+  for (const kind of ["extra", "closed", "nolist"]) {
+    assert.equal(R.filterItem({ title: "x", diets: [], kind }, ["G"]), null);
+    assert.ok(R.filterItem({ title: "x", diets: [], kind }, []));
+  }
+});
+
+// ---------------------------------------------------------------- päivän tila
+test("päivän tila: lista, suljettu ja puuttuva lista", () => {
+  assert.equal(R.dayStatus([{ title: "Lohi", diets: [] }]), "menu");
+  assert.equal(R.dayStatus([{ title: "Ei lounasta", kind: "closed" }, { title: "Tiramisu", kind: "extra" }]), "closed");
+  assert.equal(R.dayStatus([{ title: "Päivän lista ei ole saatavilla", kind: "nolist" }]), "nolist");
+  assert.equal(R.dayStatus([]), "nolist");
+});
+
+// ---------------------------------------------------------------- kolikko
+test("kolikko: arvontajoukko = näkyvät, listalliset ja kaikille avoimet", () => {
+  const cards = [
+    { id: "a", status: "menu" },
+    { id: "elisa", status: "menu", access: "staff" },
+    { id: "kiinni", status: "closed" },
+    { id: "eilistaa", status: "nolist" },
+    { id: "b", status: "menu" },
+  ];
+  assert.deepEqual(R.coinPool(cards), ["a", "b"]);
+  assert.deepEqual(R.coinPool([]), []);
+});
+
+test("kolikko: Heitä uudelleen valitsee eri ravintolan, kun vaihtoehtoja on", () => {
+  for (let i = 0; i < 50; i++) {
+    assert.notEqual(R.pickCoin(["a", "b", "c"], "a"), "a");
+  }
+  assert.equal(R.pickCoin(["a"], "a"), "a");
+  assert.equal(R.pickCoin([], null), null);
+  assert.equal(R.pickCoin(["a", "b"], null, () => 0.99), "b");
+});
+
+// ---------------------------------------------------------------- päivämäärät
+test("päivämäärät: viikon 2026-W50 päivät ja muotoilu", () => {
+  const dates = R.weekDates("2026-W50");
+  assert.deepEqual(dates.map((d, i) => R.formatDayShort(d, i)), ["Ma 7.12.", "Ti 8.12.", "Ke 9.12.", "To 10.12.", "Pe 11.12."]);
+  assert.equal(R.formatDayLong(dates[0], 0), "Maanantai 7.12.2026");
+  assert.equal(R.formatRange(dates), "7.–11.12.2026");
+});
+
+test("päivämäärät: vuodenvaihde ja ISO-viikot", () => {
+  assert.equal(R.formatDayShort(R.weekDates("2026-W53")[0], 0), "Ma 28.12.");
+  assert.equal(R.formatDayLong(R.weekDates("2027-W01")[4], 4), "Perjantai 8.1.2027");
+  assert.equal(R.isoWeekKey(new Date(2026, 11, 13)), "2026-W50");
+  assert.equal(R.isoWeekKey(new Date(2027, 0, 1)), "2026-W53");
+});
+
+test("päivämäärät: viikonloppuna kuluneen viikon perjantai, ei maanantaita", () => {
+  const sunday = new Date(2026, 11, 13, 12);
+  assert.equal(R.viewMode("2026-W50", sunday), "weekend");
+  assert.equal(R.defaultDay(sunday), 4);
+  assert.equal(R.weekdayIndex(sunday), null);
+  const tuesday = new Date(2026, 11, 15, 9);
+  assert.equal(R.viewMode("2026-W51", tuesday), "live");
+  assert.equal(R.viewMode("2026-W50", tuesday), "stale");
+  assert.equal(R.defaultDay(tuesday), 1);
+});
+
+// ---------------------------------------------------------------- haku
+const hits = (q, text) => R.textMatches(text, R.parseQuery(q));
+
+test("haku: taivutusmuodot ja synonyymit", () => {
+  assert.ok(hits("lohi", "Metsästäjän lohta"));
+  assert.ok(hits("lohta", "Grillattu lohi"));
+  assert.ok(hits("lohi", "Savulohikeitto"));
+  assert.ok(hits("lohi", "Salmon poke"));
+  assert.ok(hits("kana", "Paholaisen broileria"));
+  assert.ok(hits("broileri", "Italialainen kanapata"));
+  assert.ok(hits("keitto", "Kermainen lohikeitto"));
+  assert.ok(hits("kiusaus", "Janssonin kiusaus tai kinkkukiusaus"));
+});
+
+test("haku: sanan alusta, ei osumaa sanan keskeltä", () => {
+  assert.equal(hits("kana", "Paahdettua porkkanaa"), false);
+  assert.equal(hits("kana", "Pinaattikeitto kananmunalla"), false);
+  assert.equal(hits("lohi", "Lohkoperunat"), false);
+});
+
+test("haku: useampi sana = kaikkien osuttava", () => {
+  assert.ok(hits("lohi keitto", "Kermainen lohikeitto"));
+  assert.equal(hits("lohi pizza", "Kermainen lohikeitto"), false);
+});
+
+test("haku: korostus suojaa HTML:n ja merkitsee osuman", () => {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  assert.equal(R.highlight("Lohta & <b>", R.parseQuery("lohi"), esc), "<mark>Lohta</mark> &amp; &lt;b>");
+  assert.equal(R.highlight("Porkkanaa", R.parseQuery("kana"), esc), "Porkkanaa");
+});
+
+// ---------------------------------------------------------------- hinnat ja etäisyys
+test("hinnat: haarukka lasketaan päivän annoksista, lisämyynti ei vaikuta", () => {
+  const items = [{ price: "13,70 €" }, { price: "16,00 €" }, { price: "15,00 €" }, { price: "4,50 €", kind: "extra" }];
+  assert.equal(R.priceRange(items, "13,70–14,00 €"), "13,70–16,00 €");
+  assert.equal(R.priceRange([{ price: "14,00 €" }], null), "14,00 €");
+  assert.equal(R.priceRange([{ title: "x" }], "11,90 €"), "11,90 €");
+  assert.equal(R.priceRange([{ title: "x" }], null), null);
+});
+
+test("etäisyys: alle 50 m ei näy metreinä, muuten pyöristys", () => {
+  assert.equal(R.formatDistance(4), "alle 50 m");
+  assert.equal(R.formatDistance(123), "120 m");
+  assert.equal(R.formatDistance(1234), "1,2 km");
+  assert.equal(R.formatDistance(null), null);
+});
+
+// ---------------------------------------------------------------- URL-tila
+test("URL-tila: päivä, haku, suodattimet, suosikit, retro säilyvät", () => {
+  const search = R.encodeState(
+    { day: 1, query: "lohi", filters: ["G", "M"], favOnly: true, group: "Tullintori", nearest: true, retro: true },
+    "?paikka=vaasa"
+  );
+  const back = R.decodeState(search);
+  assert.equal(back.day, 1);
+  assert.equal(back.query, "lohi");
+  assert.deepEqual(back.filters, ["G", "M"]);
+  assert.equal(back.favOnly, true);
+  assert.equal(back.group, "Tullintori");
+  assert.equal(back.nearest, true);
+  assert.equal(back.retro, true);
+  assert.match(search, /paikka=vaasa/);
+});
+
+test("URL-tila: oletuspäivää ei kirjoiteta, tuntemattomat suodattimet hylätään", () => {
+  assert.equal(R.encodeState({ day: 2, dayIsDefault: true, filters: [] }, ""), "");
+  assert.deepEqual(R.decodeState("?ruoka=g,xx,veg").filters, ["G", "Veg"]);
+  assert.equal(R.decodeState("?retro=0").retro, false);
+  assert.equal(R.decodeState("").retro, null);
+});

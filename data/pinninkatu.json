@@ -1,7 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "12.12.2026 klo 22.27",
+  "updated": "13.12.2026 klo 14.55",
+  "checked": "13.12.2026 klo 15.09",
   "week": "2026-W50",
+  "contentHash": "918a30bec8c40e9b",
   "restaurants": [
     {
       "id": "myllarit",
@@ -330,40 +332,6 @@
             "desc": "Chili con Carne Pocket Tortillataskun sisällä maissiriisiä, rapeaa salaattia, Pico de Galloa, Queso Frescoa ja ruohosipulia."
           },
           {
-            "title": "Savujuusto-pekoniburger",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "10,00 €",
-            "desc": "Ranskalaiset +2 €, dippi +2 €."
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "12,90 €",
-            "desc": "Kana / kasvis (tupla 15,40 €)"
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "13,70 €",
-            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
-          },
-          {
-            "title": "Parilalounas",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "14,90 €",
-            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
-          },
-          {
             "title": "Lounassalaatti",
             "diets": [
               "PG"
@@ -378,40 +346,6 @@
             ],
             "price": "13,70 €",
             "desc": "Wrap Cajun-kanalla Tortillan välissä cajun-maustettua kanaa, chipotlemajoneesia, salaattia, maustekurkkua ja nachomurua."
-          },
-          {
-            "title": "Savujuusto-pekoniburger",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "10,00 €",
-            "desc": "Ranskalaiset +2 €, dippi +2 €."
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "12,90 €",
-            "desc": "Kana / kasvis (tupla 15,40 €)"
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "13,70 €",
-            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
-          },
-          {
-            "title": "Parilalounas",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "14,90 €",
-            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
           },
           {
             "title": "Lounassalaatti",
@@ -431,40 +365,6 @@
             "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa."
           },
           {
-            "title": "Savujuusto-pekoniburger",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "10,00 €",
-            "desc": "Ranskalaiset +2 €, dippi +2 €."
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "12,90 €",
-            "desc": "Kana / kasvis (tupla 15,40 €)"
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "13,70 €",
-            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
-          },
-          {
-            "title": "Parilalounas",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "14,90 €",
-            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
-          },
-          {
             "title": "Lounassalaatti",
             "diets": [
               "PG"
@@ -479,40 +379,6 @@
             ],
             "price": "13,70 €",
             "desc": "Bocadillo porsaankyljellä Rapean leivän päällä salaattia, Salsa Rojaa, Chef’s BBQ -kastiketta, Queso Frescoa ja ruohosipulia."
-          },
-          {
-            "title": "Savujuusto-pekoniburger",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "10,00 €",
-            "desc": "Ranskalaiset +2 €, dippi +2 €."
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "12,90 €",
-            "desc": "Kana / kasvis (tupla 15,40 €)"
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "13,70 €",
-            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
-          },
-          {
-            "title": "Parilalounas",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "14,90 €",
-            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
           },
           {
             "title": "Lounassalaatti",
@@ -581,40 +447,6 @@
             "desc": "Wrap Cajun-kanalla Tortillan välissä cajun-maustettua kanaa, chipotlemajoneesia, salaattia, maustekurkkua ja nachomurua."
           },
           {
-            "title": "Savujuusto-pekoniburger",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "10,00 €",
-            "desc": "Ranskalaiset +2 €, dippi +2 €."
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "12,90 €",
-            "desc": "Kana / kasvis (tupla 15,40 €)"
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "13,70 €",
-            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
-          },
-          {
-            "title": "Parilalounas",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "14,90 €",
-            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
-          },
-          {
             "title": "Lounassalaatti",
             "diets": [
               "PG"
@@ -632,40 +464,6 @@
             "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa."
           },
           {
-            "title": "Savujuusto-pekoniburger",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "10,00 €",
-            "desc": "Ranskalaiset +2 €, dippi +2 €."
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "12,90 €",
-            "desc": "Kana / kasvis (tupla 15,40 €)"
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "13,70 €",
-            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
-          },
-          {
-            "title": "Parilalounas",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "14,90 €",
-            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
-          },
-          {
             "title": "Lounassalaatti",
             "diets": [
               "PG"
@@ -680,40 +478,6 @@
             ],
             "price": "13,70 €",
             "desc": "Bocadillo porsaankyljellä Rapean leivän päällä salaattia, Salsa Rojaa, Chef’s BBQ -kastiketta, Queso Frescoa ja ruohosipulia."
-          },
-          {
-            "title": "Savujuusto-pekoniburger",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "10,00 €",
-            "desc": "Ranskalaiset +2 €, dippi +2 €."
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "12,90 €",
-            "desc": "Kana / kasvis (tupla 15,40 €)"
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "13,70 €",
-            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
-          },
-          {
-            "title": "Parilalounas",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "14,90 €",
-            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
           },
           {
             "title": "Lounassalaatti",
@@ -785,40 +549,6 @@
             "desc": "Halloumi Burrito Tortillan sisällä sipuli-paprikapaistosta, nachomurua, juustokastiketta ja Salsa Rojaa. Päällä Fresh Mexican -kastiketta ja Pico de Galloa."
           },
           {
-            "title": "Savujuusto-pekoniburger",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "10,00 €",
-            "desc": "Ranskalaiset +2 €, dippi +2 €."
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "12,90 €",
-            "desc": "Kana / kasvis (tupla 15,40 €)"
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "13,70 €",
-            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
-          },
-          {
-            "title": "Parilalounas",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "14,90 €",
-            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
-          },
-          {
             "title": "Lounassalaatti",
             "diets": [
               "PG"
@@ -833,40 +563,6 @@
             ],
             "price": "13,70 €",
             "desc": "Bocadillo porsaankyljellä Rapean leivän päällä salaattia, Salsa Rojaa, Chef’s BBQ -kastiketta, Queso Frescoa ja ruohosipulia."
-          },
-          {
-            "title": "Savujuusto-pekoniburger",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "10,00 €",
-            "desc": "Ranskalaiset +2 €, dippi +2 €."
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "12,90 €",
-            "desc": "Kana / kasvis (tupla 15,40 €)"
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "13,70 €",
-            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
-          },
-          {
-            "title": "Parilalounas",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "14,90 €",
-            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
           },
           {
             "title": "Lounassalaatti",
@@ -936,40 +632,6 @@
             ],
             "price": "13,70 €",
             "desc": "Bocadillo porsaankyljellä Rapean leivän päällä salaattia, Salsa Rojaa, Chef’s BBQ -kastiketta, Queso Frescoa ja ruohosipulia."
-          },
-          {
-            "title": "Savujuusto-pekoniburger",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "10,00 €",
-            "desc": "Ranskalaiset +2 €, dippi +2 €."
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "12,90 €",
-            "desc": "Kana / kasvis (tupla 15,40 €)"
-          },
-          {
-            "title": "Lounasburgerit",
-            "diets": [
-              "PG"
-            ],
-            "price": "13,70 €",
-            "desc": "Juusto / pekoni / chili / valkosipuli (tupla 16,50 €)"
-          },
-          {
-            "title": "Parilalounas",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "14,90 €",
-            "desc": "Paneroitu kana / paneroitu porsaan pihvi Grillikasviksia ja aurajuustokastiketta."
           },
           {
             "title": "Lounassalaatti",
@@ -1219,11 +881,16 @@
           {
             "title": "Päivän kasviskeittoa",
             "diets": [],
-            "price": null
+            "price": null,
+            "derived": [
+              "K"
+            ]
           },
           {
-            "title": "L, G",
-            "diets": [],
+            "title": "L",
+            "diets": [
+              "G"
+            ],
             "price": null
           },
           {
@@ -1245,28 +912,12 @@
             "price": null
           },
           {
-            "title": "Päivän kasviskeittoa",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
             "title": "Keskiviikko 9",
             "diets": [],
             "price": null
           },
           {
             "title": "Kermaista lohikeittoa ja tilliä",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Päivän kasviskeittoa",
             "diets": [
               "G",
               "L"
@@ -1299,39 +950,38 @@
             "title": "Porkkana-koskenlaskija",
             "diets": [],
             "price": null
-          },
-          {
-            "title": "keittoa",
-            "diets": [],
-            "price": null
           }
         ],
         "1": [
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "2": [
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "3": [
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "4": [
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ]
       }
@@ -1450,35 +1100,40 @@
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "1": [
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "2": [
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "3": [
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "4": [
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ]
       }
@@ -1752,7 +1407,7 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Täytettyjä paprikoita  (x kpl/ann) , Soijagurtti kastiketta ja perunaa",
+                "title": "Täytettyjä paprikoita (x kpl/ann) , Soijagurtti kastiketta ja perunaa",
                 "diets": [
                   "M"
                 ]
@@ -2043,7 +1698,8 @@
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "1": [
@@ -2370,7 +2026,7 @@
             "diets": [
               "G",
               "L",
-              "Veg"
+              "K"
             ],
             "price": null,
             "desc": "Sieni-tryffelirisottoa, parmesaanijuustoa ja timjamia saatavilla"
@@ -2538,7 +2194,7 @@
             "diets": [
               "G",
               "L",
-              "Veg"
+              "K"
             ],
             "price": null,
             "desc": "Sieni-tryffelirisottoa, parmesaanijuustoa ja timjamia saatavilla"
@@ -2575,7 +2231,11 @@
             "price": null
           }
         ]
-      }
+      },
+      "warnings": [
+        "to: Veg -> K, tekstissä maitoa, munaa tai hunajaa: Tai",
+        "pe: Veg -> K, tekstissä maitoa, munaa tai hunajaa: Tai"
+      ]
     },
     {
       "id": "los-pollos",
@@ -3580,7 +3240,10 @@
             "diets": [
               "L"
             ],
-            "price": null
+            "price": null,
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Jälkiruokana talon juustokakkua ja suklaavanukasta",
@@ -4725,7 +4388,8 @@
             "title": "Lunch combo with dumplings",
             "diets": [],
             "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or vegan"
+            "desc": "Add 3 dumplings // chicken or vegan",
+            "kind": "extra"
           },
           {
             "title": "Salmon poke",
@@ -4759,7 +4423,8 @@
             "title": "Lunch combo with dumplings",
             "diets": [],
             "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie"
+            "desc": "Add 3 dumplings // chicken or veggie",
+            "kind": "extra"
           },
           {
             "title": "Salmon poke salad",
@@ -4786,12 +4451,6 @@
             ],
             "price": "12,90 €",
             "desc": "Fried chicken // katsu sauce // mixed greens // passion vinaigrette // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
-          },
-          {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or vegan"
           }
         ],
         "1": [
@@ -4827,7 +4486,8 @@
             "title": "Lunch combo with dumplings",
             "diets": [],
             "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or vegan"
+            "desc": "Add 3 dumplings // chicken or vegan",
+            "kind": "extra"
           },
           {
             "title": "Salmon poke",
@@ -4861,7 +4521,8 @@
             "title": "Lunch combo with dumplings",
             "diets": [],
             "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie"
+            "desc": "Add 3 dumplings // chicken or veggie",
+            "kind": "extra"
           },
           {
             "title": "Salmon poke salad",
@@ -4888,12 +4549,6 @@
             ],
             "price": "12,90 €",
             "desc": "Fried chicken // katsu sauce // mixed greens // passion vinaigrette // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
-          },
-          {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or vegan"
           }
         ],
         "2": [
@@ -4929,7 +4584,8 @@
             "title": "Lunch combo with dumplings",
             "diets": [],
             "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or vegan"
+            "desc": "Add 3 dumplings // chicken or vegan",
+            "kind": "extra"
           },
           {
             "title": "Salmon poke",
@@ -4963,7 +4619,8 @@
             "title": "Lunch combo with dumplings",
             "diets": [],
             "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie"
+            "desc": "Add 3 dumplings // chicken or veggie",
+            "kind": "extra"
           },
           {
             "title": "Salmon poke salad",
@@ -4990,12 +4647,6 @@
             ],
             "price": "12,90 €",
             "desc": "Fried chicken // katsu sauce // mixed greens // passion vinaigrette // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
-          },
-          {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or vegan"
           }
         ],
         "3": [
@@ -5031,7 +4682,8 @@
             "title": "Lunch combo with dumplings",
             "diets": [],
             "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or vegan"
+            "desc": "Add 3 dumplings // chicken or vegan",
+            "kind": "extra"
           },
           {
             "title": "Salmon poke",
@@ -5065,7 +4717,8 @@
             "title": "Lunch combo with dumplings",
             "diets": [],
             "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie"
+            "desc": "Add 3 dumplings // chicken or veggie",
+            "kind": "extra"
           },
           {
             "title": "Salmon poke salad",
@@ -5092,12 +4745,6 @@
             ],
             "price": "12,90 €",
             "desc": "Fried chicken // katsu sauce // mixed greens // passion vinaigrette // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
-          },
-          {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or vegan"
           }
         ],
         "4": [
@@ -5133,7 +4780,8 @@
             "title": "Lunch combo with dumplings",
             "diets": [],
             "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or vegan"
+            "desc": "Add 3 dumplings // chicken or vegan",
+            "kind": "extra"
           },
           {
             "title": "Salmon poke",
@@ -5167,7 +4815,8 @@
             "title": "Lunch combo with dumplings",
             "diets": [],
             "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or veggie"
+            "desc": "Add 3 dumplings // chicken or veggie",
+            "kind": "extra"
           },
           {
             "title": "Salmon poke salad",
@@ -5194,12 +4843,6 @@
             ],
             "price": "12,90 €",
             "desc": "Fried chicken // katsu sauce // mixed greens // passion vinaigrette // mayo carrot salad // coriander // watermelon radish // pickled cucumber // spring onions // sweet and spicy pineapple"
-          },
-          {
-            "title": "Lunch combo with dumplings",
-            "diets": [],
-            "price": "4,50 €",
-            "desc": "Add 3 dumplings // chicken or vegan"
           }
         ]
       }
@@ -5244,7 +4887,10 @@
               "G",
               "L"
             ],
-            "price": "14,00 €"
+            "price": "14,00 €",
+            "derived": [
+              "Veg"
+            ]
           },
           {
             "title": "Hähnchensalat, Kanasalaatti",
@@ -5282,7 +4928,10 @@
               "G",
               "L"
             ],
-            "price": "14,00 €"
+            "price": "14,00 €",
+            "derived": [
+              "Veg"
+            ]
           },
           {
             "title": "Hähnchensalat, Kanasalaatti",
@@ -5320,7 +4969,10 @@
               "G",
               "L"
             ],
-            "price": "14,00 €"
+            "price": "14,00 €",
+            "derived": [
+              "Veg"
+            ]
           },
           {
             "title": "Hähnchensalat, Kanasalaatti",
@@ -5358,7 +5010,10 @@
               "G",
               "L"
             ],
-            "price": "14,00 €"
+            "price": "14,00 €",
+            "derived": [
+              "Veg"
+            ]
           },
           {
             "title": "Hähnchensalat, Kanasalaatti",
@@ -5396,7 +5051,10 @@
               "G",
               "L"
             ],
-            "price": "14,00 €"
+            "price": "14,00 €",
+            "derived": [
+              "Veg"
+            ]
           },
           {
             "title": "Hähnchensalat, Kanasalaatti",
@@ -5436,15 +5094,22 @@
       "menus": {
         "0": [
           {
-            "title": "Ei lounasta, avaamme kello",
+            "title": "Ei lounasta, avaamme kello 15.00",
             "diets": [],
-            "price": "15,00 €",
-            "desc": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu"
+            "price": null,
+            "kind": "closed"
+          },
+          {
+            "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
+            "diets": [],
+            "price": "5,90 €",
+            "kind": "extra"
           },
           {
             "title": "Lisäksi tarjolla talon puna/valkoviinilasi 12cl",
             "diets": [],
-            "price": "5,90 €"
+            "price": "5,90 €",
+            "kind": "extra"
           }
         ],
         "1": [
@@ -5475,12 +5140,14 @@
           {
             "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
             "diets": [],
-            "price": "5,90 €"
+            "price": "5,90 €",
+            "kind": "extra"
           },
           {
             "title": "Lisäksi tarjolla talon puna/valkoviinilasi 12cl",
             "diets": [],
-            "price": "5,90 €"
+            "price": "5,90 €",
+            "kind": "extra"
           }
         ],
         "2": [
@@ -5511,12 +5178,14 @@
           {
             "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
             "diets": [],
-            "price": "5,90 €"
+            "price": "5,90 €",
+            "kind": "extra"
           },
           {
             "title": "Lisäksi tarjolla talon puna/valkoviinilasi 12cl",
             "diets": [],
-            "price": "5,90 €"
+            "price": "5,90 €",
+            "kind": "extra"
           }
         ],
         "3": [
@@ -5547,12 +5216,14 @@
           {
             "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
             "diets": [],
-            "price": "5,90 €"
+            "price": "5,90 €",
+            "kind": "extra"
           },
           {
             "title": "Lisäksi tarjolla talon puna/valkoviinilasi 12cl",
             "diets": [],
-            "price": "5,90 €"
+            "price": "5,90 €",
+            "kind": "extra"
           }
         ],
         "4": [
@@ -5583,12 +5254,14 @@
           {
             "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
             "diets": [],
-            "price": "5,90 €"
+            "price": "5,90 €",
+            "kind": "extra"
           },
           {
             "title": "Lisäksi tarjolla talon puna/valkoviinilasi 12cl",
             "diets": [],
-            "price": "5,90 €"
+            "price": "5,90 €",
+            "kind": "extra"
           }
         ]
       }
@@ -5630,7 +5303,7 @@
           {
             "title": "Aloo gobi masala",
             "diets": [
-              "Veg"
+              "K"
             ],
             "price": "13,50 €",
             "desc": "Perunaa ja kukkakaalia maustettuna aromikkaalla mausteseoksella"
@@ -5655,7 +5328,7 @@
           {
             "title": "Bhindi do pyaza",
             "diets": [
-              "Veg"
+              "K"
             ],
             "price": "13,50 €",
             "desc": "Okraa paistettuna sipulin, juustokuminan ja mausteiden kanssa"
@@ -5683,7 +5356,7 @@
           {
             "title": "Handi",
             "diets": [
-              "Veg"
+              "K"
             ],
             "price": "13,50 €",
             "desc": "Kausivihanneksia hitaasti haudutettuna tomaatti-sipulikastikkeessa"
@@ -5713,7 +5386,7 @@
             "diets": [
               "G",
               "L",
-              "Veg"
+              "K"
             ],
             "price": "13,50 €",
             "desc": "Perunoita maustettuna juustokuminalla ja korianterilla"

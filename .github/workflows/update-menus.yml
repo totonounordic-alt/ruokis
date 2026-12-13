@@ -44,6 +44,11 @@ jobs:
       - name: Ajetaan ruokalistojen hakuskripti
         run: python scraper/update.py
 
+      # Julkaisun tarkistus: merkinnät, raakatekstin vuodot, aikaleimat ja osoitteet (tests/test_data.py).
+      # Jos tarkistus epäonnistuu, dataa ei tallenneta ja sivu näyttää edellisen ajon listat.
+      - name: Tarkistetaan data ennen julkaisua
+        run: python -m unittest discover -s tests -p "test_data.py" -v
+
       - name: Tallennetaan päivittyneet lounasdatat GitHubiin
         run: |
           git config --global user.name "github-actions[bot]"

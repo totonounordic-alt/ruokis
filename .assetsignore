@@ -12,3 +12,8 @@ README.md
 data/README.md
 assets/fonts/README.md
 assets/fonts/LICENSE-CC-BY-SA-4.0.txt
+tools
+tests
+node_modules
+wrangler.log
+.wrangler

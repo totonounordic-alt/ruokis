@@ -1,7 +1,9 @@
 {
   "site": "kokkola",
-  "updated": "12.12.2026 klo 22.27",
+  "updated": "13.12.2026 klo 14.53",
+  "checked": "13.12.2026 klo 15.09",
   "week": "2026-W50",
+  "contentHash": "0ece6f0e4aee1caf",
   "restaurants": [
     {
       "id": "hilda",
@@ -88,7 +90,10 @@
               "G",
               "L"
             ],
-            "price": null
+            "price": null,
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Jälkkäri",
@@ -1475,14 +1480,16 @@
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "4": [
           {
             "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": null
+            "price": null,
+            "kind": "nolist"
           }
         ]
       }
