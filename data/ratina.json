@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "14.12.2026 klo 09.12",
-  "checked": "14.12.2026 klo 09.12",
+  "updated": "14.12.2026 klo 22.57",
+  "checked": "14.12.2026 klo 22.57",
   "week": "2026-W51",
-  "contentHash": "8b4a9060e104f4d9",
+  "contentHash": "0b3f8553a2086173",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -85,7 +85,7 @@
             "price": "11,90 €",
             "parts": [
               {
-                "title": "Ylikypsää possua omenaisessa kastikkeessa",
+                "title": "Jauhelihapihvit sipuli-kermakastikkeessa",
                 "diets": [
                   "G",
                   "L"
@@ -144,7 +144,7 @@
             "price": "11,90 €",
             "parts": [
               {
-                "title": "Jauhelihapihvit sipuli-kermakastikkeessa",
+                "title": "Ylikypsää possua omenaisessa kastikkeessa",
                 "diets": [
                   "G",
                   "L"
@@ -1041,34 +1041,34 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Dry aged burger & fries",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "14 â¬"
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Bacon dream burger & fries",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "14 â¬"
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Jalapeão burger & fries",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "14 â¬"
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Black gold burger & fries",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "14 â¬"
           }
         ]
       }

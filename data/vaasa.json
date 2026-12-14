@@ -1,9 +1,9 @@
 {
   "site": "vaasa",
-  "updated": "14.12.2026 klo 09.12",
-  "checked": "14.12.2026 klo 09.12",
+  "updated": "14.12.2026 klo 22.57",
+  "checked": "14.12.2026 klo 22.57",
   "week": "2026-W51",
-  "contentHash": "18097fa9ff435b68",
+  "contentHash": "9394345e00c78d30",
   "restaurants": [
     {
       "id": "wasafiika",
@@ -708,7 +708,7 @@
         ],
         "1": [
           {
-            "title": "Jouluinen kalalautanen, mustaherukkasilli, katajanmarjasilakka, graavilohi, miniblini, smetanaa, mätiä ja punasipulia, perunaa sekä saaristoleipä",
+            "title": "Jouluinen kalalautanen, mustaherukkasilli, katajanmarjasilakka, graavilohi, miniblini, smetanaa, mätiä, skaagenröra kanamunalla, ja punasipulia, perunaa sekä saaristoleipä. jälkiruoka, luumurahka",
             "diets": [
               "G",
               "L"
@@ -732,7 +732,7 @@
             "price": null
           },
           {
-            "title": "Uunilohta, kanamunaa, pikkelöity punasipuli salaattia, kurkku, tomaatti sekä rmouladekastike",
+            "title": "Uunilohta, kanamunaa, pikkelöity punasipuli salaattia, kurkku, tomaatti sekä remouladekastike, lisänä viinirypäleitä",
             "diets": [
               "G",
               "L"
@@ -755,7 +755,7 @@
             "price": "14,00 €"
           },
           {
-            "title": "Jouluinen kalalautanen, mustaherukkasilli, katajanmarjasilakka, graavilohi, miniblini, smetanaa, mätiä ja punasipulia, perunaa sekä saaristoleipä",
+            "title": "Jouluinen kalalautanen, mustaherukkasilli, katajanmarjasilakka, graavilohi, miniblini, smetanaa, mätiä, skaagenröra kanamunalla, ja punasipulia, perunaa sekä saaristoleipä. jälkiruoka, luumurahka",
             "diets": [
               "G",
               "L"
@@ -1807,7 +1807,7 @@
       "name": "Ravintola Sunsari",
       "address": "Hietasaarenkatu 18",
       "hours": "11:00–15:00",
-      "price": "10,90 €",
+      "price": null,
       "lat": 63.09795,
       "lon": 21.61467,
       "distance": 353,
@@ -1818,6 +1818,7 @@
       },
       "info": [
         "Lounasbuffet sisältää:",
+        "Main warm dishes: Hinta: 10,90 joulutarjous norm / henkilö",
         "Hinta: 10,90 joulutarjous norm / henkilö",
         "Buffet-lounaan hinta ja sisältö:",
         "Aukioloaika: Ma–Pe klo 11-15",
@@ -1831,10 +1832,156 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "NEPALESE & INDIAN CUISINE",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Marinated chicken wings",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Himalayan Pork Curry",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Nepali Mixed Vegetables in Rich Tomato Sauce",
+            "diets": [
+              "G",
+              "L",
+              "K"
+            ],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Palak Tofu",
+            "diets": [
+              "G",
+              "L",
+              "K"
+            ],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Crispy Aloo Tikki – Potato Patties",
+            "diets": [
+              "G",
+              "L",
+              "K"
+            ],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Vegetable Pakora",
+            "diets": [
+              "G",
+              "L",
+              "K"
+            ],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: ### Sides & Accompaniments",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Freshly Prepared Basmati Rice",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Fresh Tandoori Naan",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Jalebit fresh dessert handmade",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: ### Lunch Buffet Prices",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Adults",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: ###",
+            "diets": [],
+            "price": "14,00 €"
+          },
+          {
+            "title": "Main warm dishes: Pensioners Eläkeläiset",
+            "diets": [],
+            "price": "13,00 €"
+          },
+          {
+            "title": "Main warm dishes: Students Opiskelijat",
+            "diets": [],
+            "price": "13,50 €"
+          },
+          {
+            "title": "Main warm dishes: For contract prices and special arrangements, please contact our staff at the counter",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Welcome to enjoy authentic Nepalese and Indian flavours at Restaurant Sunsari! ️",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Buffet-lounaan hinta ja sisältö:",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Aukioloaika: Ma–Pe klo 11-15",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: La 12-16",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Päivän lämpimät ruoat: 7 eri vaihtoehtoa kanaa, porsasta, kalaa ja vegaanisia ruokia",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Käsintehty Tandoori Naan -leipä: Tuoreena tandoori-uunista",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Basmatiriisi",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Monipuolinen salaattipöytä: Yli 15 eri raikasta salaattivaihtoehtoa, kastikkeita ja pikkelssejä",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Main warm dishes: Ruokajuomat & Jälkiruoka: Mango Lassi sekä kahvi ja tee",
+            "diets": [],
+            "price": null
           }
         ],
         "1": [
@@ -2089,72 +2236,108 @@
       "menus": {
         "0": [
           {
-            "title": "Pasta bolognese",
+            "title": "Pasta ylikypsällä naudan niskalla, aurajuustolla ja herkkusienillä",
             "diets": [
               "L"
             ],
             "price": null,
-            "desc": "Pasta bolognese"
+            "desc": "Pasta på övermör oxnacke, auraost och champinjoner"
           },
           {
-            "title": "Valkosipulimarinoitua broilerin fileetä ja bearnaisekastiketta",
+            "title": "Juustoista uunimakkaraa",
             "diets": [
               "G",
               "L"
             ],
             "price": null,
-            "desc": "Vitlöksmarinerad kycklingfilee med bearnaisesås"
+            "desc": "Ostgratinerad ugnskorv"
           },
           {
-            "title": "Borchkeittoa",
+            "title": "Juuressosekeittoa",
             "diets": [
-              "L",
-              "M"
+              "G",
+              "L"
             ],
             "price": null,
-            "desc": "Borschsoppa"
+            "desc": "Rotfruktssoppa"
           }
         ],
         "1": [
           {
-            "title": "Maman joululounas",
+            "title": "Broileria tikka masala",
             "diets": [
               "G",
               "L"
             ],
-            "price": "20,00 €",
-            "desc": "Mamas jullunch 20e"
+            "price": null,
+            "desc": "Kyckling tikka masala"
+          },
+          {
+            "title": "Maman pinaattilättyjä",
+            "diets": [
+              "L"
+            ],
+            "price": null,
+            "desc": "Mama´s spenatplättar"
+          },
+          {
+            "title": "Savuporokeittoa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null,
+            "desc": "Soppa på rökt ren"
           }
         ],
         "2": [
           {
-            "title": "Maman joululounas",
+            "title": "Jauheliha-pekonimureketta ja punaviinikastiketta",
             "diets": [
               "G",
               "L"
             ],
-            "price": "20,00 €",
-            "desc": "Mamas jullunch 20e"
+            "price": null,
+            "desc": "Baconspäckad köttfärslimpa med rödvinssås"
+          },
+          {
+            "title": "Broileristroganoffia",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null,
+            "desc": "Kycklingstroganoff"
+          },
+          {
+            "title": "Kermaista fenkolikeittoa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null,
+            "desc": "Gräddig fänkålssoppa"
           }
         ],
         "3": [
           {
-            "title": "Intialaista kanakormaa",
+            "title": "Tryffelimarinoitua porsaan niskaa ja paistikastiketta",
             "diets": [
               "G",
-              "L"
+              "L",
+              "M"
             ],
             "price": null,
-            "desc": "Indisk kycklingkorma"
+            "desc": "Tryffelmarinerad grisnacke och skysås"
           },
           {
-            "title": "Makkarastroganoffia",
+            "title": "Kampelaa katkarapukastikkeessa",
             "diets": [
               "G",
               "L"
             ],
             "price": null,
-            "desc": "Korvstroganoff"
+            "desc": "Flundra i räksås"
           },
           {
             "title": "Hernekeitto ja pannukakku",
@@ -2168,31 +2351,32 @@
         ],
         "4": [
           {
-            "title": "Porsaanleikettä ja bearnaisekastiketta",
+            "title": "Broilerileikettä ja kurkkumajoneesia",
             "diets": [
               "G",
               "L"
             ],
             "price": null,
-            "desc": "Grisschnitzel och bearnaisesås"
+            "desc": "Kycklingschnitzel med gurkmajonnäs"
           },
           {
-            "title": "Lohikiusausta",
+            "title": "Jauhemaksapihvejä ja sipulikastiketta",
             "diets": [
               "G",
               "L"
             ],
             "price": null,
-            "desc": "Laxfrestelse"
+            "desc": "Leverbiffar med löksås"
           },
           {
-            "title": "Purjo-perunasosekeittoa",
+            "title": "Lihakeittoa",
             "diets": [
               "G",
-              "L"
+              "L",
+              "M"
             ],
             "price": null,
-            "desc": "Purjolök-potatispurésoppa"
+            "desc": "Köttsoppa"
           }
         ]
       }

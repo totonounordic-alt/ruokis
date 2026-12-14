@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "14.12.2026 klo 09.12",
-  "checked": "14.12.2026 klo 09.12",
+  "updated": "14.12.2026 klo 22.57",
+  "checked": "14.12.2026 klo 22.57",
   "week": "2026-W51",
-  "contentHash": "cab2288ead15d71f",
+  "contentHash": "2b71aff46727add5",
   "restaurants": [
     {
       "id": "myllarit",
@@ -19,45 +19,150 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/myllarit/tampere"
       },
+      "info": [
+        "Lounaalla joka päivä runsas & raikas salaattipöytä. jälkiruokana kahvi tai tee sekä pieni makea",
+        "Pidätämme oikeuden muuttaa lounaan raaka-aineita",
+        "Kasvispääruoat keittiöstä",
+        "Erikseen pyydettäessä",
+        "Alkuun salaattipöytä",
+        "Pääruoka pöytiin tarjoiltuna",
+        "Kahvi / tee ja jälkiruoka"
+      ],
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Jauhelihapihvejä pippurikastikkeessa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Tempurapaneroitua seitä ja sitruuna-tillikermaviiliä",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Valkosipuliperunoita",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
           }
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Possustroganoffia",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Puna-ahventa ja kananmunakastiketta",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Keitinperunoita",
+            "diets": [
+              "G",
+              "M"
+            ],
+            "price": null
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Kaalikääryleet ja puolukkahilloa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Lohi-katkarapu-uunipastaa",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Perunamuusia",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Pulled pork",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Välimeren seitä",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kermaperunoita",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Sweet chili -kanaa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Pinaattikalaa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Riisiä",
+            "diets": [
+              "G",
+              "M"
+            ],
+            "price": null
+          },
+          {
+            "title": "Falafeleja lisukkeineen",
+            "diets": [
+              "G",
+              "Veg"
+            ],
+            "price": null
           }
         ]
       }
@@ -934,7 +1039,7 @@
             "price": "8,50 €",
             "parts": [
               {
-                "title": "Palsternakkasosekeittoa ja Napas",
+                "title": "Juuressosekeittoa ja Napas",
                 "diets": [
                   "G",
                   "M"
@@ -945,30 +1050,13 @@
           {
             "title": "Lounaspatonki",
             "diets": [
-              "L"
+              "M"
             ],
             "price": null,
             "parts": [
               {
                 "title": "Take away Lounaspatonki",
                 "diets": [
-                  "L"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounassalaatti",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Take away Salaatti",
-                "diets": [
-                  "G",
                   "M"
                 ]
               }
@@ -977,16 +1065,14 @@
           {
             "title": "Jälkiruoka",
             "diets": [
-              "G",
-              "L"
+              "G"
             ],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Mansikkarahkaa",
+                "title": "Mariannemousse",
                 "diets": [
-                  "G",
-                  "L"
+                  "G"
                 ]
               }
             ]
@@ -1016,14 +1102,16 @@
           {
             "title": "Lounas",
             "diets": [
-              "G"
+              "G",
+              "L"
             ],
             "price": "9,60 €",
             "parts": [
               {
                 "title": "Smetanaista-lihapataa ja\nKeitettyjä perunoita",
                 "diets": [
-                  "G"
+                  "G",
+                  "L"
                 ]
               }
             ]
@@ -2047,7 +2135,7 @@
                 ]
               },
               {
-                "title": "Tomaattimajoneesia",
+                "title": "Tomaattimajoneesia aurinkokuivatusta tomaatista",
                 "diets": [
                   "G",
                   "L",
@@ -2459,10 +2547,47 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Chili-Nuudelikeitto",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kreikkalainen Jauheliha-Fetamureke & bulgur",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Pulled Pork Tortillat",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kesäkurpitsa-Kasvispaistos",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Monipuolinen pizza- ja hotwings buffet",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": null
+          },
+          {
+            "title": "Jälkiruokana vaniljapannacotta ja kääretorttua",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
           }
         ],
         "2": [
@@ -2575,7 +2700,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Kalamurekepihvejä",
+                "title": "Kalamurekepihvejä 4 kpl / extra",
                 "diets": [
                   "G",
                   "L",
@@ -2749,7 +2874,8 @@
             "title": "Vegaaninen lounas",
             "diets": [
               "L",
-              "M"
+              "M",
+              "Veg"
             ],
             "price": null,
             "parts": [
@@ -2757,7 +2883,8 @@
                 "title": "Kanatonta pinaattikasvispataa",
                 "diets": [
                   "L",
-                  "M"
+                  "M",
+                  "Veg"
                 ]
               },
               {
@@ -2930,10 +3057,7 @@
             ]
           }
         ]
-      },
-      "warnings": [
-        "to: Veg/K poistettu, tekstissä lihaa tai kalaa: Kanatonta pinaattikasvispataa"
-      ]
+      }
     },
     {
       "id": "zarillo-otavalankatu",
