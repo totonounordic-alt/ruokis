@@ -26,7 +26,7 @@ ohjataan uusiin (`legacyHosts`), kun ne on liitetty tähän Workeriin.
 | `index.html` | Sivu. Lukee toimipisteen asetukset `sites.json`-tiedostosta. |
 | `tools/` | Piirrosten lähteet (esim. Rantakadun aukio talvi- ja kesäversiona). |
 | `worker.js` | Cloudflare Worker: valitsee toimipisteen osoitteesta ja kirjoittaa linkin esikatselun tiedot sivuun. |
-| `scheduler.js` | Workerin ajastus: käynnistää päivitysajon arkisin klo 6.17, 8.43, 9.51 ja 11.23 (talviaika), koska GitHubin omat ajastukset myöhästyvät tunteja. Tarvitsee Workerin salaisuuden `GITHUB_TOKEN`. |
+| `scheduler.js` | Workerin ajastus: käynnistää päivitysajot arkiaamuisin (ajat: `wrangler.jsonc`), koska GitHubin omat ajastukset myöhästyvät tunteja. Tarvitsee Workerin salaisuuden `GITHUB_TOKEN`. |
 | `.github/workflows/update-menus.yml` | Päivitysajo; data tarkistetaan ennen tallennusta. GitHubin oma ajastus on varalla. |
 | `.github/workflows/tests.yml` | Testit jokaisesta muutoksesta. |
 

@@ -46,6 +46,20 @@ test("domainit: ruokis.aihio.fyi näyttää vain oman verkostonsa (ei Pinninkatu
   assert.equal((await get(BASE, "/pinninkatu", "ruokis.aihio.fyi")).status, 404);
 });
 
+test("domainit: asetukset ja data vain osoitteen omasta verkostosta", { skip }, async () => {
+  const r = await get(BASE, "/sites.json", "ruokis.aihio.fyi");
+  assert.equal(r.status, 200);
+  const conf = JSON.parse(r.body);
+  assert.deepEqual(Object.keys(conf.sites).sort(), ["kokkola", "ratina", "vaasa"]);
+  assert.doesNotMatch(r.body, /pinninkatu/i);
+  assert.equal((await get(BASE, "/data/pinninkatu.json", "ruokis.aihio.fyi")).status, 404);
+  assert.equal((await get(BASE, "/data/vaasa.json", "ruokis.aihio.fyi")).status, 200);
+  // Pinninkadun omassa osoitteessa näkyy Pinninkatu (ja väliaikaisesti ruokis-polut)
+  const p = JSON.parse((await get(BASE, "/sites.json", "pinninkatu.aihio.fyi")).body);
+  assert.ok(p.sites.pinninkatu);
+  assert.ok(!JSON.stringify(p.networks).includes("fallbackHosts"));
+});
+
 test("domainit: vanhat osoitteet ohjataan pysyvästi kanoniseen osoitteeseen", { skip }, async () => {
   for (const [host, id] of [["ratinanlounas.aihio.fyi", "ratina"], ["rantakadunlounas.aihio.fyi", "kokkola"]]) {
     const r = await get(BASE, "/", host);

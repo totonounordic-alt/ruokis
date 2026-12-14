@@ -6,8 +6,8 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    // Worker ajetaan sivupyynnöille; kuvat, data ja asetukset tarjoillaan suoraan
-    "run_worker_first": ["/*", "!/assets/*", "!/data/*", "!/sites.json"]
+    // Worker ajetaan sivuille, datalle ja asetuksille (rajataan osoitteen verkostoon); kuvat suoraan
+    "run_worker_first": ["/*", "!/assets/*"]
   },
   // Päivitysajon käynnistys arkisin (UTC): talviaikaan klo 6.17, 8.43, 9.51 ja 11.23,
   // kesäaikaan tuntia myöhemmin. Ks. worker.js dispatchUpdate ja salaisuus GITHUB_TOKEN.

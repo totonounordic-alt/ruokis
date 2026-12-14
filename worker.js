@@ -48,6 +48,33 @@ function siteFor(url) {
   return allowed ? null : conf.defaultSite;
 }
 
+function siteAllowedHere(id, url) {
+  const allowed = networksFor(url.hostname);
+  if (!allowed || !conf.sites[id]) return true;
+  return allowed.includes(conf.sites[id].network);
+}
+
+async function filteredSites(request, env, url) {
+  const res = await env.ASSETS.fetch(request);
+  const allowed = networksFor(url.hostname);
+  if (!allowed || !res.ok) return res;
+  const data = await res.json();
+  const sites = Object.fromEntries(Object.entries(data.sites).filter(([, s]) => allowed.includes(s.network)));
+  const nets = Object.fromEntries(
+    Object.entries(data.networks || {})
+      .filter(([id]) => allowed.includes(id))
+      .map(([id, n]) => {
+        const { fallbackHosts, ...rest } = n; // väliaikaiset osoitteet eivät kuulu julkiseen tietoon
+        return [id, rest];
+      })
+  );
+  const out = { ...data, sites, networks: nets };
+  if (!sites[out.defaultSite]) out.defaultSite = Object.keys(sites)[0];
+  return new Response(JSON.stringify(out), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=0, must-revalidate" },
+  });
+}
+
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 // Verkoston juurisivu: lista toimipisteistä
@@ -105,6 +132,11 @@ export default {
     const url = new URL(request.url);
     const redirect = legacyRedirect(url);
     if (redirect) return redirect;
+
+    // Asetukset ja data vain tämän osoitteen verkostoista, jotta verkostot eivät näy toisissaan
+    if (url.pathname === "/sites.json") return filteredSites(request, env, url);
+    const dataId = url.pathname.match(/^\/data\/([a-z0-9-]+)\.json$/);
+    if (dataId && !siteAllowedHere(dataId[1], url)) return new Response("Not found", { status: 404 });
 
     const isPage = url.pathname === "/" || url.pathname === "/index.html" || /^\/[a-z0-9-]+\/?$/.test(url.pathname);
     if (!isPage) return env.ASSETS.fetch(request);
