@@ -68,7 +68,8 @@ async function filteredSites(request, env, url) {
         return [id, rest];
       })
   );
-  const out = { ...data, sites, networks: nets };
+  const { _ohje, ...pub } = data; // sisäinen ohje ei kuulu julkiseen tiedostoon
+  const out = { ...pub, sites, networks: nets };
   if (!sites[out.defaultSite]) out.defaultSite = Object.keys(sites)[0];
   return new Response(JSON.stringify(out), {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=0, must-revalidate" },

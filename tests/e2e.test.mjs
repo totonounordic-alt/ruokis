@@ -57,7 +57,7 @@ test("domainit: asetukset ja data vain osoitteen omasta verkostosta", { skip }, 
   // Pinninkadun omassa osoitteessa näkyy Pinninkatu (ja väliaikaisesti ruokis-polut)
   const p = JSON.parse((await get(BASE, "/sites.json", "pinninkatu.aihio.fyi")).body);
   assert.ok(p.sites.pinninkatu);
-  assert.ok(!JSON.stringify(p.networks).includes("fallbackHosts"));
+  assert.ok(!(await get(BASE, "/sites.json", "pinninkatu.aihio.fyi")).body.includes("fallbackHosts"));
 });
 
 test("domainit: vanhat osoitteet ohjataan pysyvästi kanoniseen osoitteeseen", { skip }, async () => {
