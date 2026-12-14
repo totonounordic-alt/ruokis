@@ -124,7 +124,12 @@ def _text(entry: dict, extra: str = "") -> str:
     return " ".join(filter(None, [entry.get("title"), entry.get("desc"), extra]))
 
 
+# "Kanatonta", "lihaton", "kalaton": ilman lihaa, ei lihaa
+MEAT_FREE_RE = re.compile(r"\b\w*(kana|liha|kala|possu|nauta|lohi|kinkku|pekoni|makkara)t(o|ö)n\w*", re.IGNORECASE)
+
+
 def has_meat(text: str) -> bool:
+    text = MEAT_FREE_RE.sub(" ", text)
     return bool(MEAT_RE.search(text) or MEAT_INSIDE_RE.search(text))
 
 

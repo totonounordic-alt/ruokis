@@ -180,6 +180,14 @@ class Timestamp(unittest.TestCase):
 
 
 class RetestFixes(unittest.TestCase):
+    def test_lihaton_ei_ole_lihaa(self):
+        for title in ["Kanatonta pinaattikasvispataa", "Lihaton lasagne", "Kalaton sushi"]:
+            self.assertFalse(clean.has_meat(title), title)
+        out, w = day([{"title": "Kanatonta pinaattikasvispataa", "diets": ["G", "M", "Veg"]}])
+        self.assertEqual(out[0]["diets"], ["G", "M", "Veg"])
+        self.assertEqual(w, [])
+        self.assertTrue(clean.has_meat("Kanaa ja lihatonta kastiketta"))
+
     def test_suljettu_ilmoitus_muodossa_kuin_tahansa(self):
         for title in ["Ravintolamme on tänään suljettu", "HOLA AMIGOS, TODAY WE ARE CLOSED"]:
             out, _ = day([{"title": title, "diets": [], "price": None, "desc": "BUT HERE IS OUR WEEKLY LUNCH"},
