@@ -1,9 +1,6 @@
 // Selain- ja osoitetestit paikallista Workeria vasten.
 //   npx wrangler@4 dev --port 8787 --ip 127.0.0.1
 //   BASE=http://127.0.0.1:8787 node --test tests/e2e.test.mjs
-// Vanhojen osoitteiden silta (repo kokkola-lounas) testataan, kun BRIDGE on annettu:
-//   npx wrangler@4 dev -c ../kokkola-lounas/wrangler.jsonc -c wrangler.jsonc --port 8788
-//   BRIDGE=http://127.0.0.1:8788 ...
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
@@ -11,7 +8,6 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const BASE = process.env.BASE;
-const BRIDGE = process.env.BRIDGE;
 const skip = !BASE && "BASE puuttuu (käynnistä wrangler dev)";
 
 // HTTP-pyyntö valitulla Host-otsakkeella (selain ei salli Hostin vaihtamista)
@@ -29,13 +25,14 @@ function get(base, path, host) {
 const siteOf = (body) => (body.match(/data-site="([a-z]+)"/) || [])[1];
 
 // ---------------------------------------------------------------- domainit
-test("domainit: pinninkatu.aihio.fyi juuressa Pinninkatu, polkuina ruokis-toimipisteet (väliaikainen)", { skip }, async () => {
+test("domainit: pinninkatu.aihio.fyi näyttää vain Pinninkadun", { skip }, async () => {
   assert.equal(siteOf((await get(BASE, "/", "pinninkatu.aihio.fyi")).body), "pinninkatu");
   for (const id of ["kokkola", "ratina", "vaasa"]) {
-    const r = await get(BASE, "/" + id, "pinninkatu.aihio.fyi");
-    assert.equal(r.status, 200, id);
-    assert.equal(siteOf(r.body), id);
+    assert.equal((await get(BASE, "/" + id, "pinninkatu.aihio.fyi")).status, 404, id);
+    assert.equal((await get(BASE, `/data/${id}.json`, "pinninkatu.aihio.fyi")).status, 404, id);
   }
+  const p = JSON.parse((await get(BASE, "/sites.json", "pinninkatu.aihio.fyi")).body);
+  assert.deepEqual(Object.keys(p.sites), ["pinninkatu"]);
 });
 
 test("domainit: ruokis.aihio.fyi näyttää vain oman verkostonsa (ei Pinninkatua)", { skip }, async () => {
@@ -54,35 +51,24 @@ test("domainit: asetukset ja data vain osoitteen omasta verkostosta", { skip }, 
   assert.doesNotMatch(r.body, /pinninkatu/i);
   assert.equal((await get(BASE, "/data/pinninkatu.json", "ruokis.aihio.fyi")).status, 404);
   assert.equal((await get(BASE, "/data/vaasa.json", "ruokis.aihio.fyi")).status, 200);
-  // Pinninkadun omassa osoitteessa näkyy Pinninkatu (ja väliaikaisesti ruokis-polut)
-  const p = JSON.parse((await get(BASE, "/sites.json", "pinninkatu.aihio.fyi")).body);
-  assert.ok(p.sites.pinninkatu);
-  assert.ok(!(await get(BASE, "/sites.json", "pinninkatu.aihio.fyi")).body.includes("fallbackHosts"));
 });
 
 test("domainit: vanhat osoitteet ohjataan pysyvästi kanoniseen osoitteeseen", { skip }, async () => {
-  for (const [host, id] of [["ratinanlounas.aihio.fyi", "ratina"], ["rantakadunlounas.aihio.fyi", "kokkola"]]) {
-    const r = await get(BASE, "/", host);
-    assert.equal(r.status, 301, host);
-    assert.equal(r.headers.location, `https://ruokis.aihio.fyi/${id}`);
-  }
-});
-
-test("domainit: silta – vanhat osoitteet näyttävät saman sivun ja saman datan kuin ruokis", { skip: !BRIDGE && "BRIDGE puuttuu" }, async () => {
-  for (const [host, id, oldData] of [
-    ["ratinanlounas.aihio.fyi", "ratina", "/lounasdata-tampere.json"],
-    ["rantakadunlounas.aihio.fyi", "kokkola", "/lounasdata.json"],
-  ]) {
-    const page = await get(BRIDGE, "/?retro=1", host);
-    assert.equal(page.status, 200);
-    assert.equal(siteOf(page.body), id);
-    const viaOld = await get(BRIDGE, oldData, host);
-    const viaNew = await get(BRIDGE, `/data/${id}.json`, host);
-    const canonical = await get(BRIDGE, `/data/${id}.json`, "pinninkatu.aihio.fyi");
-    assert.equal(viaOld.body, viaNew.body);
-    assert.equal(JSON.parse(viaNew.body).contentHash, JSON.parse(canonical.body).contentHash);
-    // toimipisteen valitsin toimii vanhassa osoitteessa
-    assert.equal(siteOf((await get(BRIDGE, "/vaasa", host)).body), "vaasa");
+  const cases = [
+    ["rantakadunlounas.aihio.fyi", "/", "/kokkola"],
+    ["rantakadunlounas.aihio.fyi", "/?paiva=ti&retro=1", "/kokkola?paiva=ti&retro=1"],
+    ["rantakadunlounas.aihio.fyi", "/lounasdata.json", "/data/kokkola.json"],
+    ["rantakadunlounas.aihio.fyi", "/vaasa", "/vaasa"],
+    ["rantakadunlounas.aihio.fyi", "/pinninkatu", "/kokkola"],
+    ["ratinanlounas.aihio.fyi", "/", "/ratina"],
+    ["ratinanlounas.aihio.fyi", "/tampere", "/ratina"],
+    ["ratinanlounas.aihio.fyi", "/lounasdata-tampere.json", "/data/ratina.json"],
+    ["ratinanlounas.aihio.fyi", "/data/ratina.json", "/data/ratina.json"],
+  ];
+  for (const [host, path, target] of cases) {
+    const r = await get(BASE, path, host);
+    assert.equal(r.status, 301, host + path);
+    assert.equal(r.headers.location, `https://ruokis.aihio.fyi${target}`, host + path);
   }
 });
 

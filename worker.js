@@ -27,11 +27,21 @@ function networksFor(host) {
   return found.length ? found : null;
 }
 
+// Vanhan osoitteen polku uudessa osoitteessa. Kysely (?paiva=ti ym.) säilyy.
+const LEGACY_DATA = /^\/lounasdata(-[a-z]+)?\.json$/;
+function legacyPath(id, pathname) {
+  if (LEGACY_DATA.test(pathname)) return `/data/${id}.json`; // vanhan sivun data-osoite
+  if (/^\/(data|assets)\//.test(pathname) || pathname === "/sites.json") return pathname;
+  const m = pathname.match(/^\/([a-z0-9-]+)\/?$/);
+  if (m && conf.sites[m[1]] && conf.sites[m[1]].network === conf.sites[id].network) return "/" + m[1];
+  return "/" + id; // juuri, /tampere, /index.html ja muut vanhat polut
+}
+
 function legacyRedirect(url) {
   for (const [id, site] of Object.entries(conf.sites)) {
     if (published(id) && (site.legacyHosts || []).includes(url.hostname)) {
       const home = (networks[site.network] || {}).hosts || [];
-      if (home.length) return Response.redirect(`https://${home[0]}/${id}`, 301);
+      if (home.length) return Response.redirect(`https://${home[0]}${legacyPath(id, url.pathname)}${url.search}`, 301);
     }
   }
   return null;

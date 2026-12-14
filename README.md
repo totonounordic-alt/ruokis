@@ -7,10 +7,11 @@ Yksi koodipohja usean toimipisteen lounassivuille:
   Vaasanpuistikon lounas (`/vaasa`); juuressa valintasivu
 
 Toimipisteet kuuluvat verkostoihin (`sites.json`: `networks`). Yläpalkin valitsin näyttää vain
-saman verkoston toimipisteet, eikä verkostojen välillä linkitetä. Ennen kuin ruokis.aihio.fyi
-on otettu käyttöön, sen polut toimivat väliaikaisesti myös osoitteessa pinninkatu.aihio.fyi
-(`fallbackHosts`). Vanhat osoitteet rantakadunlounas.aihio.fyi ja ratinanlounas.aihio.fyi
-ohjataan uusiin (`legacyHosts`), kun ne on liitetty tähän Workeriin.
+saman verkoston toimipisteet, eikä verkostojen välillä linkitetä; myös `sites.json` ja data
+annetaan vain osoitteen omasta verkostosta. Vanhat osoitteet rantakadunlounas.aihio.fyi ja
+ratinanlounas.aihio.fyi ohjataan pysyvästi (301) ruokis.aihio.fyi:hin (`legacyHosts`); polku ja
+kysely säilyvät, ja vanhat data-osoitteet (`/lounasdata*.json`) ohjataan `/data/<id>.json`:iin.
+`fallbackHosts` (verkoston polut väliaikaisesti toisessa osoitteessa) on tuettu, mutta ei käytössä.
 
 ## Rakenne
 
