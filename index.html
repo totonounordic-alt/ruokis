@@ -2136,15 +2136,16 @@
     let activeFilters = urlState.filters; // ruokavaliot, JA-logiikka
     let favOnly = urlState.favOnly;
     let activeGroup = urlState.group || null; // null = muistettu valinta
-    // Muistetut asetukset (retro, alue) näkyvät osoitteessa vain, jos ne tulivat osoitteesta tai valittiin nyt
+    // Muistettu alue näkyy osoitteessa vain, jos se tuli osoitteesta tai valittiin nyt (retro: osoite kertoo aina tilan)
     let groupChosen = Boolean(urlState.group);
-    const retroChosen = urlState.retro !== null;
     let searchQuery = urlState.query;
     let favorites = [];
     let nearest = urlState.nearest;
     let coinPickId = null;
     let toastTimer = null;
     let lastVisibleIds = [];
+    let lastDirRows = []; // DOS-konsolin DIR: näkyvät kortit järjestyksessä
+    let siteConf = null;
 
     function loadSavedFavorites() {
       try {
@@ -2175,8 +2176,8 @@
           favOnly,
           group: groupChosen ? activeGroup : null,
           nearest,
-          // Retrotilassa oleva jakaa retroversion; tavallisessa tilassa retroa ei kirjoiteta (paitsi retro=0 osoitteesta)
-          retro: document.documentElement.dataset.retro === "1" ? true : retroChosen ? false : null,
+          // Osoite kertoo aina tilan: retrotilassa retro=1, tavallisessa tilassa ei parametria
+          retro: document.documentElement.dataset.retro === "1" ? true : null,
         },
         location.search
       ).replace(/%2C/g, ",");
@@ -2285,6 +2286,7 @@
       const res = await fetch("/sites.json", { cache: "no-cache" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const conf = await res.json();
+      siteConf = conf;
       let id = document.documentElement.dataset.site;
       const ok = (key) => conf.sites[key] && conf.sites[key].published !== false;
       if (!ok(id)) id = conf.defaultSite;
@@ -2745,6 +2747,7 @@
       container.innerHTML = "";
       countEl.textContent = "";
       lastVisibleIds = [];
+      lastDirRows = [];
 
       if (loadState === "loading") {
         container.innerHTML = `
@@ -2838,6 +2841,12 @@
         visibleCards++;
         dishCount += items.reduce((n, it) => n + R.matchCount(it), 0);
         lastVisibleIds.push({ id: rest.id, status: rest.status, access: rest.access });
+        lastDirRows.push({
+          name: rest.name,
+          status: rest.status,
+          count: items.reduce((n, it) => n + R.matchCount(it), 0),
+          price: rest.status === "menu" ? R.priceRange(items, rest.price) : null,
+        });
         container.appendChild(renderCard(rest, { items, extras, status: rest.status, viewingPastWeek }));
       });
 
@@ -3018,6 +3027,32 @@
     }
     document.getElementById("coinBtn").addEventListener("click", throwCoin);
 
+    // DOS-konsolin tietolähde (assets/dos-prompt.js): vain sivulla jo oleva data, ei palvelinkutsuja
+    window.RuokisDos = {
+      place: () => (SITE_ID || "").toUpperCase(),
+      dayLabel: () => R.formatDayShort(currentWeekDates()[selectedDay], selectedDay),
+      dir: () => lastDirRows.map((r) => ({ ...r })),
+      sites: () =>
+        siteConf
+          ? Object.entries(siteConf.sites)
+              .filter(([, s]) => s.published !== false)
+              .map(([id, s]) => ({ id, name: `${s.brandMain} lounas`, href: siteHref(siteConf, id), current: id === SITE_ID }))
+          : [],
+      restaurants: () => appData.restaurants.map((r) => ({ id: r.id, name: r.name })),
+      type: (id) => {
+        const rest = appData.restaurants.find((r) => r.id === id);
+        if (!rest) return null;
+        const card = document.getElementById("card-" + id);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        return { name: rest.name, items: getItemsForDay(rest), price: rest.price, hours: rest.hours };
+      },
+      coin: () => {
+        throwCoin();
+        const r = appData.restaurants.find((x) => x.id === coinPickId);
+        return r ? r.name : null;
+      },
+    };
+
     window.addEventListener("resize", () => {
       renderDayButtons();
       updateHeaderStatus();
@@ -3137,8 +3172,9 @@
         } catch (e) {}
         document.documentElement.dataset.retro = "0";
         const p = new URLSearchParams(location.search);
-        p.set("retro", "0");
-        location.href = location.pathname + "?" + p.toString();
+        p.delete("retro");
+        const q = p.toString();
+        location.href = location.pathname + (q ? "?" + q : "");
       } else return false;
       return true;
     }

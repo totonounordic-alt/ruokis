@@ -11,10 +11,10 @@ const BASE = process.env.BASE;
 const skip = !BASE && "BASE puuttuu (käynnistä wrangler dev)";
 
 // HTTP-pyyntö valitulla Host-otsakkeella (selain ei salli Hostin vaihtamista)
-function get(base, path, host) {
+function get(base, path, host, headers = {}) {
   return new Promise((resolve, reject) => {
     const u = new URL(path, base);
-    const req = http.get({ hostname: u.hostname, port: u.port, path: u.pathname + u.search, headers: { host } }, (res) => {
+    const req = http.get({ hostname: u.hostname, port: u.port, path: u.pathname + u.search, headers: { host, ...headers } }, (res) => {
       let body = "";
       res.on("data", (c) => (body += c));
       res.on("end", () => resolve({ status: res.statusCode, headers: res.headers, body }));
@@ -58,6 +58,33 @@ test("domainit: valintasivulla sama DOS-kehote", { skip }, async () => {
   assert.match(home.body, /data-dos-prompt/);
   assert.match(home.body, /\/assets\/dos-prompt\.js/);
   assert.equal((await get(BASE, "/assets/dos-prompt.js", "ruokis.aihio.fyi")).status, 200);
+});
+
+test("404: oma sivu oikealla statuksella, vain oman verkoston toimipisteet", { skip }, async () => {
+  const html = { accept: "text/html" };
+  const r = await get(BASE, "/ei/ole/olemassa", "ruokis.aihio.fyi", html);
+  assert.equal(r.status, 404);
+  assert.match(r.body, /Tätä sivua ei löydy/);
+  assert.match(r.body, /Bad command or file name/);
+  for (const id of ["kokkola", "ratina", "vaasa"]) assert.match(r.body, new RegExp(`href="/${id}"`));
+  assert.doesNotMatch(r.body, /pinninkatu/i);
+  assert.match(r.body, /data-dos-prompt/);
+  // Toisen verkoston toimipiste ruokis-osoitteessa: sama 404
+  const other = await get(BASE, "/pinninkatu", "ruokis.aihio.fyi", html);
+  assert.equal(other.status, 404);
+  assert.doesNotMatch(other.body, /pinninkatu"/i);
+  // Pinninkadun 404 ei mainitse ruokis-sivuja
+  const p = await get(BASE, "/kokkola", "pinninkatu.aihio.fyi", html);
+  assert.equal(p.status, 404);
+  assert.match(p.body, /href="\/"/);
+  assert.doesNotMatch(p.body, /kokkola"|ratina|vaasa|ruokis\.aihio/i);
+  // Data: koneluettava virhe
+  for (const [host, path] of [["ruokis.aihio.fyi", "/data/pinninkatu.json"], ["ruokis.aihio.fyi", "/data/eiole.json"]]) {
+    const d = await get(BASE, path, host);
+    assert.equal(d.status, 404, path);
+    assert.match(d.headers["content-type"], /application\/json/);
+    assert.equal(JSON.parse(d.body).error, "not_found");
+  }
 });
 
 test("domainit: vanhat osoitteet ohjataan pysyvästi kanoniseen osoitteeseen", { skip }, async () => {
@@ -295,31 +322,34 @@ test("selain: suljetut ja listattomat ovat aina listan lopussa", { skip }, async
   }
 });
 
-test("selain: retrotilassa oleva jakaa retrolinkin; DOS-kehote vaihtaa tilaa", { skip }, async () => {
+test("selain: osoite kertoo aina retrotilan; DOS-kehote vaihtaa tilaa", { skip }, async () => {
   await open("/kokkola?retro=0");
-  assert.equal(new URL(page.url()).searchParams.get("retro"), "0");
+  assert.equal(new URL(page.url()).searchParams.get("retro"), null, "tavallinen tila: ei retro-parametria");
   await open("/kokkola?paiva=ti");
-  assert.equal(new URL(page.url()).searchParams.get("retro"), null, "tavallinen tila ei kirjoita retroa");
-  // Kehote: C:\RUOKIS>_ alalaidassa, painamalla käynnistysruutu ja retrotila
+  assert.equal(new URL(page.url()).searchParams.get("retro"), null);
+  // Kehote avaa konsolin, jossa RETRO valmiina; Enter vaihtaa retroon käynnistysanimaation kera
   const prompt = page.locator(".dos-prompt");
   assert.equal((await prompt.textContent()).trim(), "C:\\RUOKIS>_");
-  assert.equal(await prompt.getAttribute("aria-label"), "Vaihda retrotilaan");
-  await Promise.all([page.waitForURL(/retro=1/), prompt.click()]);
+  await prompt.click();
+  assert.equal(await page.inputValue(".dos-in"), "RETRO");
+  await Promise.all([page.waitForURL(/retro=1/), page.press(".dos-in", "Enter")]);
   await page.waitForSelector(".restaurant-card");
   assert.equal(await page.getAttribute("html", "data-retro"), "1");
   // Muistettu retro näkyy osoitteessa, jotta jaettu linkki on retroversio
   await open("/kokkola?paiva=ti");
   assert.equal(new URL(page.url()).searchParams.get("retro"), "1");
-  assert.equal(await page.getAttribute(".dos-prompt", "aria-label"), "Palaa tavalliseen tilaan");
   // Mobiilissa kuvitus näkyy kokonaan tekstipaneelin yläpuolella
   const [photo, text] = await page.$$eval(".hero-photo, .hero-text", (els) => els.map((e) => e.getBoundingClientRect().toJSON()));
   assert.ok(photo.height >= 120, `kuva ${photo.height}px`);
   assert.ok(photo.bottom <= text.top + 1, `kuva ${photo.bottom} / teksti ${text.top}`);
-  // Sama kehote vie takaisin (vähennetty liike: suoraan ilman animaatiota)
+  // Sama kehote vie takaisin (EXIT valmiina; vähennetty liike: suoraan ilman animaatiota)
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await Promise.all([page.waitForURL(/retro=0/), page.click(".dos-prompt")]);
+  await page.click(".dos-prompt");
+  assert.equal(await page.inputValue(".dos-in"), "EXIT");
+  await Promise.all([page.waitForURL((u) => !u.searchParams.has("retro")), page.press(".dos-in", "Enter")]);
   await page.waitForSelector(".restaurant-card");
   assert.equal(await page.getAttribute("html", "data-retro"), null);
+  assert.equal(new URL(page.url()).searchParams.get("retro"), null);
   await page.emulateMedia({ reducedMotion: "no-preference" });
 });
 
@@ -331,6 +361,42 @@ test("selain: ravintolan lisätiedot kortin levyisenä, eivät otsikkosarakkeess
     assert.equal(inTop, false);
     assert.ok(w > cw * 0.7, `${w} / ${cw}`);
   }
+});
+
+test("selain: DOS-konsolin komennot", { skip }, async () => {
+  await open("/kokkola?paiva=ma");
+  await page.click(".dos-prompt");
+  const run = async (cmd) => {
+    const before = await page.$$eval(".dos-out > div", (d) => d.length);
+    await page.fill(".dos-in", cmd);
+    await page.press(".dos-in", "Enter");
+    return (await page.$$eval(".dos-out > div", (d) => d.map((x) => x.textContent))).slice(before).join("\n");
+  };
+  assert.match(await run("help"), /DIR[\s\S]*TYPE[\s\S]*KOLIKKO/);
+  const dir = await run("dir");
+  assert.match(dir, /Hakemisto C:\\RUOKIS\\KOKKOLA/);
+  assert.match(dir, /\d+ ravintola/);
+  const cards = await page.$$eval(".restaurant-card", (c) => c.length);
+  assert.match(dir, new RegExp(`${cards} ravintola`));
+  assert.match(await run("type hilda"), /HILDA/i);
+  assert.match(await run("type eiolemassa"), /File not found/);
+  assert.match(await run("del *.*"), /Access denied\. Lounaslistat ovat turvassa\./);
+  assert.match(await run("abc"), /Bad command or file name/);
+  assert.match(await run("ver"), /RUOKIS versio/);
+  assert.match(await run("kolikko"), /Kolikko valitsi: /);
+  await run("cls");
+  assert.equal(await page.$$eval(".dos-out > div", (d) => d.length), 0);
+  // Historia nuolella ja Esc sulkee
+  await page.press(".dos-in", "ArrowUp");
+  assert.equal(await page.inputValue(".dos-in"), "cls");
+  await page.press(".dos-in", "ArrowUp");
+  assert.equal(await page.inputValue(".dos-in"), "kolikko");
+  await page.press(".dos-in", "Escape");
+  assert.equal(await page.isHidden(".dos-console"), true);
+  // CD vain saman verkoston sisällä
+  await page.click(".dos-prompt");
+  await page.fill(".dos-in", "cd vaasa");
+  await Promise.all([page.waitForURL(/\/vaasa/), page.press(".dos-in", "Enter")]);
 });
 
 test("selain: ei JavaScript-virheitä", { skip }, () => {

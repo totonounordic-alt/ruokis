@@ -88,21 +88,34 @@ async function filteredSites(request, env, url) {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-// Verkoston juurisivu: lista toimipisteistä
-function networkHome(networkId) {
-  const n = networks[networkId];
-  const sites = Object.entries(conf.sites).filter(([id, s]) => published(id) && s.network === networkId);
-  const cards = sites
-    .map(
-      ([id, s]) => `<a class="card" href="/${id}"><img src="/${esc(s.icons.svg)}" alt="" width="48" height="48">
-      <span><b>${esc(s.brandMain)} lounas</b><small>${esc(s.kicker)}</small></span></a>`
-    )
-    .join("");
+// Toimipisteet, joihin tästä osoitteesta saa linkittää (vain oman verkoston). Tuntematon osoite: kaikki.
+function sitesHere(url) {
+  const allowed = networksFor(url.hostname);
+  return Object.entries(conf.sites)
+    .filter(([id, s]) => published(id) && (!allowed || allowed.includes(s.network)))
+    .map(([id, s]) => ({
+      id,
+      name: `${s.brandMain} lounas`,
+      kicker: s.kicker || "",
+      icon: s.icons.svg,
+      href: (s.hosts || []).includes(url.hostname) ? "/" : `/${id}`,
+    }));
+}
+
+// Retrotila ennen piirtoa; osoite kertoo aina tilan (retro=1 tai ei parametria)
+const RETRO_BOOT = `<script>try{var u=new URL(location.href),q=u.searchParams.get("retro");if(q==="1"||q==="0")localStorage.setItem("ruokis_retro",q);var on=localStorage.getItem("ruokis_retro")==="1";if(on)document.documentElement.dataset.retro="1";if(on)u.searchParams.set("retro","1");else u.searchParams.delete("retro");if(u.href!==location.href)history.replaceState(null,"",u.pathname+u.search+u.hash)}catch(e){}</script>`;
+
+const FONT_CREDIT = `<small class="credit">Kirjasin: IBM VGA 8×16, <a href="https://int10h.org/oldschool-pc-fonts/">The Ultimate Oldschool PC Font Pack</a> (VileR), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi">CC BY-SA 4.0</a>.</small>`;
+
+// Yhteinen pohja valintasivulle ja 404-sivulle: tavallinen ja retroulkoasu, DOS-kehote ja -konsoli
+function pageShell({ title, description = "", body, status = 200, sites }) {
+  const dosSites = JSON.stringify(sites.map(({ id, name, href }) => ({ id, name, href }))).replace(/</g, "\\u003c");
   return new Response(
     `<!DOCTYPE html><html lang="fi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(n.title || "Lounaslistat")}</title><meta name="description" content="${esc(n.description || "")}">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <meta name="color-scheme" content="light dark">
-<script>try{var q=new URLSearchParams(location.search).get("retro");if(q==="1"||q==="0")localStorage.setItem("ruokis_retro",q);if(localStorage.getItem("ruokis_retro")==="1")document.documentElement.dataset.retro="1"}catch(e){}</script>
+${RETRO_BOOT}
+<script type="application/json" id="dosSites">${dosSites}</script>
 <script src="/assets/dos-prompt.js" defer></script><style>
 :root{--bg:#f2f6fc;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--text:#e2e8f0;--muted:#8a99b0;--line:#2a3852}}
@@ -110,15 +123,81 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-appl
 main{max-width:560px;margin:0 auto;padding:2.5rem 1rem}h1{font-size:1.7rem;margin:0 0 .3rem}p{color:var(--muted);margin:0 0 1.6rem}
 .card{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;margin-bottom:.8rem;color:inherit;text-decoration:none}
 .card:hover{border-color:#93c5fd}.card img{border-radius:12px}.card b{display:block;font-size:1.1rem}.card small{color:var(--muted)}
+pre{font:14px/1.35 ui-monospace,Consolas,"Courier New",monospace;margin:0 0 1rem;white-space:pre;overflow-x:auto}
+.err{color:var(--muted)}.dir{list-style:none;padding:0;margin:0 0 1rem;font:15px/1.5 ui-monospace,Consolas,"Courier New",monospace}
+.dir a{display:flex;gap:.6rem;padding:.35rem .5rem;color:inherit;text-decoration:none;border-radius:8px}
+.dir span{flex:none}.dir .k{color:var(--muted);width:3ch}.dir .i{width:8ch}.dir .d{color:var(--muted);width:5ch}.dir .n{flex:1;min-width:0}
+.dir a:hover,.dir a:focus-visible{background:var(--card);outline:1px solid var(--line)}
 footer{color:var(--muted);margin-top:2rem}footer a{color:inherit}.credit{display:none}:root[data-retro="1"] .credit{display:block}
 :root[data-retro="1"]{--bg:#0000aa;--card:#000;--text:#ffff55;--muted:#aaaaaa;--line:#fff}
-:root[data-retro="1"] body{font-family:"IBM VGA",ui-monospace,monospace}
+:root[data-retro="1"] body,:root[data-retro="1"] pre,:root[data-retro="1"] .dir{font-family:"IBM VGA",ui-monospace,monospace}
 :root[data-retro="1"] h1{font-weight:normal;color:#fff}:root[data-retro="1"] .card{border-radius:0;border:2px solid #fff;box-shadow:6px 6px 0 #000}
 :root[data-retro="1"] .card b{font-weight:normal}:root[data-retro="1"] .card small{color:#55ffff}:root[data-retro="1"] .card img{border-radius:0;image-rendering:pixelated}
-</style></head><body><main><h1>${esc(n.title || "Lounaslistat")}</h1><p>${esc(n.description || "")}</p>${cards}<footer><small class="credit">Kirjasin: IBM VGA 8×16, <a href="https://int10h.org/oldschool-pc-fonts/">The Ultimate Oldschool PC Font Pack</a> (VileR), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi">CC BY-SA 4.0</a>.</small><div data-dos-prompt></div></footer></main></body></html>`,
-    { headers: { "content-type": "text/html; charset=utf-8" } }
+:root[data-retro="1"] pre{color:#fff}:root[data-retro="1"] .dir a{border-radius:0}:root[data-retro="1"] .dir a:hover,:root[data-retro="1"] .dir a:focus-visible{background:#aaaaaa;color:#000;outline:0}
+</style></head><body><main>${body}<footer>${FONT_CREDIT}<div data-dos-prompt></div></footer></main></body></html>`,
+    { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } }
   );
 }
+
+// Verkoston juurisivu: lista toimipisteistä
+function networkHome(networkId, url) {
+  const n = networks[networkId];
+  const sites = sitesHere(url).filter((s) => conf.sites[s.id].network === networkId);
+  const cards = sites
+    .map(
+      (s) => `<a class="card" href="${esc(s.href)}"><img src="/${esc(s.icon)}" alt="" width="48" height="48">
+      <span><b>${esc(s.name)}</b><small>${esc(s.kicker)}</small></span></a>`
+    )
+    .join("");
+  const title = n.title || "Lounaslistat";
+  return pageShell({
+    title,
+    description: n.description || "",
+    sites,
+    body: `<h1>${esc(title)}</h1><p>${esc(n.description || "")}</p>${cards}`,
+  });
+}
+
+// Tyhjä tarjoilukupu: mahtuu mobiiliin (alle 30 merkkiä leveä)
+const CLOCHE = String.raw`         _
+      .-' '-.
+     /       \
+    |    ?    |
+ ___|_________|___
+ \_______________/`;
+
+// 404: oikea status, saman verkoston toimipisteet DIR-listauksena (numerot 1–9 näppäiminä)
+function notFoundPage(url) {
+  const sites = sitesHere(url);
+  const rows = sites
+    .map(
+      (s, i) =>
+        `<li><a href="${esc(s.href)}"${i < 9 ? ` data-key="${i + 1}"` : ""}><span class="k">${i < 9 ? `[${i + 1}]` : ""}</span><span class="i">${esc(s.id.toUpperCase().slice(0, 8))}</span><span class="d">&lt;DIR&gt;</span><span class="n">${esc(s.name)}</span></a></li>`
+    )
+    .join("");
+  return pageShell({
+    title: "Sivua ei löydy",
+    status: 404,
+    sites,
+    body: `<pre aria-hidden="true">${esc(CLOCHE)}</pre>
+<p class="err">C:\\RUOKIS&gt;${esc(url.pathname.slice(1, 40).toUpperCase())}<br>Bad command or file name</p>
+<h1>Tätä sivua ei löydy</h1>
+<p>Lounas on ehkä jo syöty. Valitse toimipiste:</p>
+<p class="err">Hakemisto C:\\RUOKIS</p>
+<ul class="dir">${rows}</ul>
+<p class="err">${sites.length} ${sites.length === 1 ? "hakemisto" : "hakemistoa"}</p>
+<script>document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("input,textarea"))return;var a=document.querySelector('.dir a[data-key="'+e.key+'"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.altKey)location.href=a.getAttribute("href")});</script>`,
+  });
+}
+
+// Puuttuva data: koneluettava virhe
+const dataNotFound = () =>
+  new Response(JSON.stringify({ error: "not_found", message: "Tätä dataa ei löydy." }), {
+    status: 404,
+    headers: { "content-type": "application/json; charset=utf-8" },
+  });
+
+const wantsHtml = (request) => (request.headers.get("accept") || "").includes("text/html");
 
 const abs = (origin, p) => (/^https?:\/\//.test(p) ? p : origin + "/" + p.replace(/^\//, ""));
 
@@ -154,17 +233,23 @@ export default {
     // Asetukset ja data vain tämän osoitteen verkostoista, jotta verkostot eivät näy toisissaan
     if (url.pathname === "/sites.json") return filteredSites(request, env, url);
     const dataId = url.pathname.match(/^\/data\/([a-z0-9-]+)\.json$/);
-    if (dataId && !siteAllowedHere(dataId[1], url)) return new Response("Not found", { status: 404 });
+    if (dataId && !siteAllowedHere(dataId[1], url)) return dataNotFound();
 
     const isPage = url.pathname === "/" || url.pathname === "/index.html" || /^\/[a-z0-9-]+\/?$/.test(url.pathname);
-    if (!isPage) return env.ASSETS.fetch(request);
+    if (!isPage) {
+      const res = await env.ASSETS.fetch(request);
+      if (res.status !== 404) return res;
+      if (url.pathname.startsWith("/data/")) return dataNotFound();
+      return wantsHtml(request) ? notFoundPage(url) : res;
+    }
 
     const siteId = siteFor(url);
     if (!siteId) {
       const allowed = networksFor(url.hostname) || [];
       const home = allowed.find((n) => (networks[n].hosts || []).includes(url.hostname));
-      if ((url.pathname === "/" || url.pathname === "/index.html") && home) return networkHome(home);
-      return env.ASSETS.fetch(request); // tavallinen tiedosto tai 404
+      if ((url.pathname === "/" || url.pathname === "/index.html") && home) return networkHome(home, url);
+      const res = await env.ASSETS.fetch(request); // tavallinen tiedosto (esim. /robots.txt) tai 404
+      return res.status === 404 ? notFoundPage(url) : res;
     }
 
     const site = conf.sites[siteId];
