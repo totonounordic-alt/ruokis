@@ -2,7 +2,7 @@
 // Ajastettu päivitys: GitHubin omat ajastukset myöhästyvät tunteja, joten Worker käynnistää
 // päivitysajon (update-menus.yml) täsmällisesti Cloudflaren Cron Triggereillä (wrangler.jsonc).
 // Tarvitsee salaisuuden GITHUB_TOKEN: fine-grained token vain tähän repoon, oikeus Actions: read and write.
-// Ilman tokenia ajastus vain kirjaa varoituksen, eikä mitään muuta tapahdu.
+// Ilman tokenia ajastus epäonnistuu näkyvästi (Past Events), eikä mitään muuta tapahdu.
 // --------------------------------------------------------------------------
 export const DISPATCH = {
   repo: "totonounordic-alt/ruokis",
@@ -12,8 +12,10 @@ export const DISPATCH = {
 
 export async function dispatchUpdate(env, fetchImpl = fetch) {
   if (!env.GITHUB_TOKEN) {
-    console.warn("Ajastus: GITHUB_TOKEN puuttuu, päivitysajoa ei käynnistetty");
-    return { ok: false, reason: "no-token" };
+    // Virhe, jotta Cloudflaren Past Events näyttää ajon epäonnistuneena eikä Success-tilassa.
+    // Huom: salaisuus kuuluu Workerin ajonaikaisiin salaisuuksiin (Settings → Variables and Secrets),
+    // ei Builds-osan muuttujiin, joita ajastus ei näe.
+    throw new Error("Ajastus: GITHUB_TOKEN puuttuu ajonaikaisista salaisuuksista, päivitysajoa ei käynnistetty");
   }
   const res = await fetchImpl(
     `https://api.github.com/repos/${DISPATCH.repo}/actions/workflows/${DISPATCH.workflow}/dispatches`,

@@ -18,12 +18,14 @@ test("ajastus käynnistää päivitysajon oikealla pyynnöllä", async () => {
   assert.deepEqual(JSON.parse(call.init.body), { ref: "main" });
 });
 
-test("ilman tokenia ei tehdä pyyntöä", async () => {
+test("ilman tokenia ei tehdä pyyntöä ja ajo näkyy epäonnistuneena", async () => {
   let called = false;
-  const out = await dispatchUpdate({}, async () => {
-    called = true;
-  });
-  assert.equal(out.reason, "no-token");
+  await assert.rejects(
+    dispatchUpdate({}, async () => {
+      called = true;
+    }),
+    /GITHUB_TOKEN puuttuu/
+  );
   assert.equal(called, false);
 });
 

@@ -37,12 +37,14 @@ GitHubin päivitysajon (`update-menus.yml`). Käyttöönotto kerran:
 
 1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token:
    vain repo `ruokis`, Repository permissions → Actions: Read and write. Muita oikeuksia ei tarvita.
-2. Cloudflare → Workers & Pages → `ruokis` → Settings → Variables and Secrets → Add →
-   tyyppi Secret, nimi `GITHUB_TOKEN`, arvo = token.
+2. Cloudflare → Workers & Pages → `ruokis` → Settings → **Variables and Secrets** (ajonaikaiset,
+   Production) → Add → tyyppi Secret, nimi `GITHUB_TOKEN`, arvo = token.
+   Ei Builds-osan "Variables and secrets" -kohtaan: build-muuttujat näkyvät vain julkaisun
+   rakentamisessa, eivät ajastukselle.
 3. Tarkistus: Cloudflare → `ruokis` → Settings → Trigger Events näyttää neljä ajastusta, ja
    seuraavan ajastuksen jälkeen GitHubin Actions-listassa näkyy `workflow_dispatch`-ajo.
 
-Ilman tokenia ajastus vain kirjaa varoituksen lokiin. Tokenin vanhetessa ajot epäonnistuvat (näkyy
+Ilman tokenia ajastus epäonnistuu ja näkyy virheenä (Past Events, lokit). Tokenin vanhetessa ajot epäonnistuvat (näkyy
 Cloudflaren Cron-tapahtumissa); uusi token vaihdetaan samaan salaisuuteen.
 
 ## Osoitteet
