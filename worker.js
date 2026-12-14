@@ -13,6 +13,7 @@
 // Samalla <html>-elementti saa data-site- ja data-theme-attribuutit ja vuodenajan mukaisen
 // kuvituksen, jolloin oikea teema näkyy heti ilman välähdystä.
 import conf from "./sites.json";
+import { dispatchUpdate } from "./scheduler.js";
 
 const published = (id) => Boolean(conf.sites[id]) && conf.sites[id].published !== false;
 const networks = conf.networks || {};
@@ -96,6 +97,10 @@ class SetText {
 }
 
 export default {
+  async scheduled(controller, env) {
+    await dispatchUpdate(env);
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
     const redirect = legacyRedirect(url);

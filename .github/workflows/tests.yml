@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4 pypdf
       - name: Sivun logiikka
-        run: node --test tests/logic.test.mjs
+        run: node --test tests/logic.test.mjs tests/scheduler.test.mjs
       - name: Datan siivous ja julkaisun tarkistus
         run: python -m unittest discover -s tests -v
 

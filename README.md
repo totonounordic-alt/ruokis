@@ -26,8 +26,24 @@ ohjataan uusiin (`legacyHosts`), kun ne on liitetty tähän Workeriin.
 | `index.html` | Sivu. Lukee toimipisteen asetukset `sites.json`-tiedostosta. |
 | `tools/` | Piirrosten lähteet (esim. Rantakadun aukio talvi- ja kesäversiona). |
 | `worker.js` | Cloudflare Worker: valitsee toimipisteen osoitteesta ja kirjoittaa linkin esikatselun tiedot sivuun. |
-| `.github/workflows/update-menus.yml` | Päivitysajot arkisin neljä kertaa aamupäivän aikana; data tarkistetaan ennen tallennusta. |
+| `scheduler.js` | Workerin ajastus: käynnistää päivitysajon arkisin klo 6.17, 8.43, 9.51 ja 11.23 (talviaika), koska GitHubin omat ajastukset myöhästyvät tunteja. Tarvitsee Workerin salaisuuden `GITHUB_TOKEN`. |
+| `.github/workflows/update-menus.yml` | Päivitysajo; data tarkistetaan ennen tallennusta. GitHubin oma ajastus on varalla. |
 | `.github/workflows/tests.yml` | Testit jokaisesta muutoksesta. |
+
+## Ajastettu päivitys
+
+Cloudflaren Cron Triggerit (`wrangler.jsonc` → `triggers`) kutsuvat `scheduler.js`:ää, joka käynnistää
+GitHubin päivitysajon (`update-menus.yml`). Käyttöönotto kerran:
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token:
+   vain repo `ruokis`, Repository permissions → Actions: Read and write. Muita oikeuksia ei tarvita.
+2. Cloudflare → Workers & Pages → `ruokis` → Settings → Variables and Secrets → Add →
+   tyyppi Secret, nimi `GITHUB_TOKEN`, arvo = token.
+3. Tarkistus: Cloudflare → `ruokis` → Settings → Trigger Events näyttää neljä ajastusta, ja
+   seuraavan ajastuksen jälkeen GitHubin Actions-listassa näkyy `workflow_dispatch`-ajo.
+
+Ilman tokenia ajastus vain kirjaa varoituksen lokiin. Tokenin vanhetessa ajot epäonnistuvat (näkyy
+Cloudflaren Cron-tapahtumissa); uusi token vaihdetaan samaan salaisuuteen.
 
 ## Osoitteet
 
