@@ -23,6 +23,7 @@ kysely säilyvät, ja vanhat data-osoitteet (`/lounasdata*.json`) ohjataan `/dat
 | `scraper/update.py` | Hakee kunkin ravintolan kerran ja kirjoittaa tiedostot `data/<toimipiste>.json`. |
 | `scraper/clean.py` | Siivous ja merkintöjen tarkistus ennen julkaisua (ks. alla). |
 | `assets/logic.js` | Sivun logiikka ilman DOMia: suodattimet, haku, päivämäärät, kolikko, hinnat, URL-tila. |
+| `assets/dos-prompt.js` | Alalaidan DOS-kehote `C:\RUOKIS>_`: vaihtaa retrotilaan ja takaisin (kaikki sivut ja verkoston valintasivu). |
 | `tests/` | Hyväksymistestit (ks. Testit). |
 | `index.html` | Sivu. Lukee toimipisteen asetukset `sites.json`-tiedostosta. |
 | `tools/` | Piirrosten lähteet (esim. Rantakadun aukio talvi- ja kesäversiona). |

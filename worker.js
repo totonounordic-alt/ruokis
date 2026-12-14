@@ -101,14 +101,21 @@ function networkHome(networkId) {
   return new Response(
     `<!DOCTYPE html><html lang="fi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(n.title || "Lounaslistat")}</title><meta name="description" content="${esc(n.description || "")}">
-<meta name="color-scheme" content="light dark"><style>
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get("retro");if(q==="1"||q==="0")localStorage.setItem("ruokis_retro",q);if(localStorage.getItem("ruokis_retro")==="1")document.documentElement.dataset.retro="1"}catch(e){}</script>
+<script src="/assets/dos-prompt.js" defer></script><style>
 :root{--bg:#f2f6fc;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--text:#e2e8f0;--muted:#8a99b0;--line:#2a3852}}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:560px;margin:0 auto;padding:2.5rem 1rem}h1{font-size:1.7rem;margin:0 0 .3rem}p{color:var(--muted);margin:0 0 1.6rem}
 .card{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;margin-bottom:.8rem;color:inherit;text-decoration:none}
 .card:hover{border-color:#93c5fd}.card img{border-radius:12px}.card b{display:block;font-size:1.1rem}.card small{color:var(--muted)}
-</style></head><body><main><h1>${esc(n.title || "Lounaslistat")}</h1><p>${esc(n.description || "")}</p>${cards}</main></body></html>`,
+footer{color:var(--muted);margin-top:2rem}footer a{color:inherit}.credit{display:none}:root[data-retro="1"] .credit{display:block}
+:root[data-retro="1"]{--bg:#0000aa;--card:#000;--text:#ffff55;--muted:#aaaaaa;--line:#fff}
+:root[data-retro="1"] body{font-family:"IBM VGA",ui-monospace,monospace}
+:root[data-retro="1"] h1{font-weight:normal;color:#fff}:root[data-retro="1"] .card{border-radius:0;border:2px solid #fff;box-shadow:6px 6px 0 #000}
+:root[data-retro="1"] .card b{font-weight:normal}:root[data-retro="1"] .card small{color:#55ffff}:root[data-retro="1"] .card img{border-radius:0;image-rendering:pixelated}
+</style></head><body><main><h1>${esc(n.title || "Lounaslistat")}</h1><p>${esc(n.description || "")}</p>${cards}<footer><small class="credit">Kirjasin: IBM VGA 8×16, <a href="https://int10h.org/oldschool-pc-fonts/">The Ultimate Oldschool PC Font Pack</a> (VileR), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi">CC BY-SA 4.0</a>.</small><div data-dos-prompt></div></footer></main></body></html>`,
     { headers: { "content-type": "text/html; charset=utf-8" } }
   );
 }

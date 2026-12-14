@@ -2070,8 +2070,10 @@
           <span>Anna palautetta</span>
         </button>
       </div>
+      <div data-dos-prompt></div>
     </div>
   </footer>
+  <script src="/assets/dos-prompt.js" defer></script>
 
   <!-- Palautelomake: lähettää palautteen palaute.aihio.fyi-palveluun -->
   <dialog class="feedback-dialog" id="feedbackDialog" aria-labelledby="feedbackTitle">
@@ -2173,7 +2175,8 @@
           favOnly,
           group: groupChosen ? activeGroup : null,
           nearest,
-          retro: retroChosen ? document.documentElement.dataset.retro === "1" : null,
+          // Retrotilassa oleva jakaa retroversion; tavallisessa tilassa retroa ei kirjoiteta (paitsi retro=0 osoitteesta)
+          retro: document.documentElement.dataset.retro === "1" ? true : retroChosen ? false : null,
         },
         location.search
       ).replace(/%2C/g, ",");
@@ -2217,7 +2220,7 @@
     // Toimipisteen osoite: oma osoite (hosts) juuressa, verkoston toimipisteet polkuina (/kokkola).
     // Retrotila säilyy vaihdettaessa. Paikallisessa testauksessa ilman Workeria käytetään ?paikka=-parametria.
     function siteHref(conf, id) {
-      const retro = retroChosen && document.documentElement.dataset.retro === "1" ? "retro=1" : "";
+      const retro = document.documentElement.dataset.retro === "1" ? "retro=1" : "";
       if ((conf.sites[id].hosts || []).includes(location.hostname)) return "/" + (retro ? "?" + retro : "");
       if (/^\/[a-z0-9-]*\/?$/.test(location.pathname) && !location.search.includes("paikka=")) {
         return `/${id}` + (retro ? "?" + retro : "");

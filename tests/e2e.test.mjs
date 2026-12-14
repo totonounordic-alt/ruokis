@@ -53,6 +53,13 @@ test("domainit: asetukset ja data vain osoitteen omasta verkostosta", { skip }, 
   assert.equal((await get(BASE, "/data/vaasa.json", "ruokis.aihio.fyi")).status, 200);
 });
 
+test("domainit: valintasivulla sama DOS-kehote", { skip }, async () => {
+  const home = await get(BASE, "/", "ruokis.aihio.fyi");
+  assert.match(home.body, /data-dos-prompt/);
+  assert.match(home.body, /\/assets\/dos-prompt\.js/);
+  assert.equal((await get(BASE, "/assets/dos-prompt.js", "ruokis.aihio.fyi")).status, 200);
+});
+
 test("domainit: vanhat osoitteet ohjataan pysyvästi kanoniseen osoitteeseen", { skip }, async () => {
   const cases = [
     ["rantakadunlounas.aihio.fyi", "/", "/kokkola"],
@@ -288,16 +295,32 @@ test("selain: suljetut ja listattomat ovat aina listan lopussa", { skip }, async
   }
 });
 
-test("selain: muistettu retrotila ei kirjoita retro=1 suoraan linkkiin", { skip }, async () => {
-  await open("/kokkola?retro=1");
+test("selain: retrotilassa oleva jakaa retrolinkin; DOS-kehote vaihtaa tilaa", { skip }, async () => {
+  await open("/kokkola?retro=0");
+  assert.equal(new URL(page.url()).searchParams.get("retro"), "0");
   await open("/kokkola?paiva=ti");
+  assert.equal(new URL(page.url()).searchParams.get("retro"), null, "tavallinen tila ei kirjoita retroa");
+  // Kehote: C:\RUOKIS>_ alalaidassa, painamalla käynnistysruutu ja retrotila
+  const prompt = page.locator(".dos-prompt");
+  assert.equal((await prompt.textContent()).trim(), "C:\\RUOKIS>_");
+  assert.equal(await prompt.getAttribute("aria-label"), "Vaihda retrotilaan");
+  await Promise.all([page.waitForURL(/retro=1/), prompt.click()]);
+  await page.waitForSelector(".restaurant-card");
   assert.equal(await page.getAttribute("html", "data-retro"), "1");
-  assert.equal(new URL(page.url()).searchParams.get("retro"), null);
+  // Muistettu retro näkyy osoitteessa, jotta jaettu linkki on retroversio
+  await open("/kokkola?paiva=ti");
+  assert.equal(new URL(page.url()).searchParams.get("retro"), "1");
+  assert.equal(await page.getAttribute(".dos-prompt", "aria-label"), "Palaa tavalliseen tilaan");
   // Mobiilissa kuvitus näkyy kokonaan tekstipaneelin yläpuolella
   const [photo, text] = await page.$$eval(".hero-photo, .hero-text", (els) => els.map((e) => e.getBoundingClientRect().toJSON()));
   assert.ok(photo.height >= 120, `kuva ${photo.height}px`);
   assert.ok(photo.bottom <= text.top + 1, `kuva ${photo.bottom} / teksti ${text.top}`);
-  await page.goto(BASE + "/kokkola?retro=0");
+  // Sama kehote vie takaisin (vähennetty liike: suoraan ilman animaatiota)
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await Promise.all([page.waitForURL(/retro=0/), page.click(".dos-prompt")]);
+  await page.waitForSelector(".restaurant-card");
+  assert.equal(await page.getAttribute("html", "data-retro"), null);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
 });
 
 test("selain: ravintolan lisätiedot kortin levyisenä, eivät otsikkosarakkeessa", { skip }, async () => {
