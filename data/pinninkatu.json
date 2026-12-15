@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "14.12.2026 klo 22.57",
-  "checked": "15.12.2026 klo 06.17",
+  "updated": "15.12.2026 klo 08.43",
+  "checked": "15.12.2026 klo 08.43",
   "week": "2026-W51",
-  "contentHash": "2b71aff46727add5",
+  "contentHash": "c064ae3acd9962a9",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1119,13 +1119,15 @@
           {
             "title": "Lounas",
             "diets": [
+              "G",
               "M"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Broileri nuudeli Wok Seoul",
+                "title": "Broileri wok ja riisiä",
                 "diets": [
+                  "G",
                   "M"
                 ]
               }
@@ -1164,34 +1166,15 @@
             ]
           },
           {
-            "title": "Lounassalaatti",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Take away Salaatti",
-                "diets": [
-                  "G",
-                  "M"
-                ]
-              }
-            ]
-          },
-          {
             "title": "Jälkiruoka",
             "diets": [
-              "G",
               "L"
             ],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Persikkajogurttia",
+                "title": "Puolukkarahkapiirakka",
                 "diets": [
-                  "G",
                   "L"
                 ]
               }
