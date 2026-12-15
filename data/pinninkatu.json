@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "15.12.2026 klo 08.43",
-  "checked": "15.12.2026 klo 08.51",
+  "updated": "15.12.2026 klo 09.51",
+  "checked": "15.12.2026 klo 09.51",
   "week": "2026-W51",
-  "contentHash": "c064ae3acd9962a9",
+  "contentHash": "cf2f9d519c716a8e",
   "restaurants": [
     {
       "id": "myllarit",
@@ -2766,7 +2766,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Pekoni-juustokuorrutettua uunimakkaraa",
+                "title": "Pekoni-juustokuorrutettua uunimakkaraa 1 kpl annos/ extra kpl",
                 "diets": [
                   "G",
                   "L"
