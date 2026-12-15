@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "15.12.2026 klo 09.51",
-  "checked": "15.12.2026 klo 09.51",
+  "updated": "15.12.2026 klo 11.23",
+  "checked": "15.12.2026 klo 11.23",
   "week": "2026-W51",
-  "contentHash": "cf2f9d519c716a8e",
+  "contentHash": "1c6a3b44037cd230",
   "restaurants": [
     {
       "id": "myllarit",
@@ -2197,6 +2197,7 @@
               {
                 "title": "Broileri Nacho platter",
                 "diets": [
+                  "G",
                   "L"
                 ]
               },
