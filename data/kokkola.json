@@ -1,9 +1,9 @@
 {
   "site": "kokkola",
-  "updated": "14.12.2026 klo 09.12",
-  "checked": "14.12.2026 klo 22.57",
+  "updated": "15.12.2026 klo 04.42",
+  "checked": "15.12.2026 klo 04.42",
   "week": "2026-W51",
-  "contentHash": "1c3dee5b5ae21f69",
+  "contentHash": "9b1c63b98acd8321",
   "restaurants": [
     {
       "id": "hilda",
@@ -999,42 +999,147 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Kalapuikot ja kermaviilikastike",
+            "diets": [
+              "L"
+            ],
+            "price": "13,40 €"
+          },
+          {
+            "title": "Juustoinen uunimakkara",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Tomaattinen jauhelihakeitto",
+            "diets": [
+              "L",
+              "M"
+            ],
+            "price": "11,00 €"
           }
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Pippurinen possupata",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "13,40 €"
+          },
+          {
+            "title": "Salami-pekonipasta",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kermainen lohikeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "12,00 €"
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Pannupihvit kastikkeessa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "13,40 €"
+          },
+          {
+            "title": "Broileri-vuohenjuustokastike",
+            "diets": [
+              "G",
+              "VL"
+            ],
+            "price": null
+          },
+          {
+            "title": "Täyteläinen sienikeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "11,00 €"
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Makkarakastike",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "13,40 €"
+          },
+          {
+            "title": "Paneroidut silakkapihvit ja kurkkumajoneesi",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Pannukakku hillo ja kermavaahto",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Hernekeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "11,00 €"
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Possun ribsit",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,00 €"
+          },
+          {
+            "title": "Ranskalaiset ja majoneesi",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": null
+          },
+          {
+            "title": "Sipulirenkaita",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Cheddar-kasvisgratiini",
+            "diets": [
+              "G",
+              "VL"
+            ],
+            "price": null
+          },
+          {
+            "title": "Koskenlaskija-juuressosekeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "11,00 €"
           }
         ]
       }
@@ -1057,7 +1162,6 @@
         "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€",
         "Panchon poke (L,G) 14,50 €",
         "Lounaspihvi – Broilerin rintafilee / Porsaan lehtipihvi 14,50 €",
-        "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€",
         "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€",
         "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€",
         "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€"
@@ -1230,10 +1334,51 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "parts": [
+              {
+                "title": "Madezin kana schnitzel",
+                "diets": []
+              },
+              {
+                "title": "Vihreä papu tomaattikastikkeessa",
+                "diets": []
+              },
+              {
+                "title": "Norm&Pannu pizzat",
+                "diets": []
+              },
+              {
+                "title": "Bernais kastike",
+                "diets": []
+              },
+              {
+                "title": "Maalaisranskalaiset",
+                "diets": []
+              },
+              {
+                "title": "Riisi",
+                "diets": []
+              },
+              {
+                "title": "Salaatti pöytä",
+                "diets": []
+              },
+              {
+                "title": "0.33Limsa",
+                "diets": []
+              },
+              {
+                "title": "Jälkiruoka",
+                "diets": []
+              },
+              {
+                "title": "Kahvi/Tee",
+                "diets": []
+              }
+            ]
           }
         ],
         "2": [

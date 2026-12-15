@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "14.12.2026 klo 22.57",
-  "checked": "14.12.2026 klo 22.57",
+  "updated": "15.12.2026 klo 04.42",
+  "checked": "15.12.2026 klo 04.42",
   "week": "2026-W51",
-  "contentHash": "0b3f8553a2086173",
+  "contentHash": "55f36b42e0cd1eeb",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -1033,10 +1033,10 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Double smash burger & fries",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "14 â¬"
           }
         ],
         "1": [
@@ -2543,10 +2543,47 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "13,90 €",
+            "parts": [
+              {
+                "title": "Kylmäsavulohikeitto",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Kaura-härkäpapupyöryköitä ja pestoa",
+                "diets": []
+              },
+              {
+                "title": "Kermaista nautapataa ja paahdettuja perunoita",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Broileria hollandaisekastikkeessa ja riisiä",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Lämmin kasvislisäke",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Omenakiisseli ja kermavaahtoa",
+                "diets": [
+                  "G"
+                ]
+              }
+            ]
           }
         ],
         "2": [
