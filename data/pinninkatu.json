@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "16.12.2026 klo 17.26",
-  "checked": "16.12.2026 klo 19.34",
+  "updated": "16.12.2026 klo 20.28",
+  "checked": "16.12.2026 klo 20.28",
   "week": "2026-W51",
-  "contentHash": "6dbea69931b2b356",
+  "contentHash": "24927f338a1f93e9",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1766,10 +1766,10 @@
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Pariloidun penttilän potturieskan kera salaattia, kanaa ja kermaista metsäsienimuhennosta."
+            "desc": "Pariloidun potturieskan kera salaattia, kotimaista kananpoikaa ja kermaista metsäsienimuhennosta."
           },
           {
-            "title": "Pyttipannu peuramakkarasta parilla munalla",
+            "title": "Pyttipannu paikallisesta peuramakkarasta parilla munalla",
             "diets": [
               "G",
               "L"
@@ -1784,7 +1784,7 @@
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Täytettyä uuniperunaa, tomaattia & mozzarellaa ja paahdettu lintuliemi"
+            "desc": "Tuore buffalo-mozzarellaa & tomaatti-sipulisalaattia, uuniperunaa voikastikkeella ja paahdettu lintuliemi"
           }
         ],
         "4": [
