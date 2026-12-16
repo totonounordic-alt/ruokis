@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "16.12.2026 klo 11.23",
-  "checked": "16.12.2026 klo 11.23",
+  "updated": "16.12.2026 klo 17.26",
+  "checked": "16.12.2026 klo 17.26",
   "week": "2026-W51",
-  "contentHash": "dbcaaa6249ba2ee3",
+  "contentHash": "6dbea69931b2b356",
   "restaurants": [
     {
       "id": "myllarit",
@@ -2824,7 +2824,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Kalamurekepihvejä 4 kpl / extra",
+                "title": "Kalamurekepihvejä",
                 "diets": [
                   "G",
                   "L",
@@ -2907,7 +2907,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Pekoni-juustokuorrutettua uunimakkaraa 1 kpl annos/ extra kpl",
+                "title": "Pekoni-juustokuorrutettua uunimakkaraa",
                 "diets": [
                   "G",
                   "L"
@@ -2952,7 +2952,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Kylmäsavukirjolohikiusausta",
+                "title": "Kylmäsavulohikiusausta",
                 "diets": [
                   "G",
                   "L"
@@ -2968,7 +2968,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Jauhelihakebakoita 3kpl annos/ extra kpl",
+                "title": "Jauhelihakebakoita",
                 "diets": [
                   "L",
                   "M"
@@ -3046,16 +3046,6 @@
                   "M",
                   "Veg"
                 ]
-              },
-              {
-                "title": "Perunamuusia",
-                "diets": [
-                  "G",
-                  "L"
-                ],
-                "derived": [
-                  "K"
-                ]
               }
             ]
           },
@@ -3079,13 +3069,6 @@
                   "G",
                   "L"
                 ]
-              },
-              {
-                "title": "Perunamuusia",
-                "diets": [
-                  "G",
-                  "L"
-                ]
               }
             ]
           }
@@ -3102,7 +3085,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Currylla maustettuja kukkakaalipyöryköitä - Aloo Gobi",
+                "title": "Punajuurikroketteja",
                 "diets": [
                   "G",
                   "L",
