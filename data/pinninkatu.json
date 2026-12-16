@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "16.12.2026 klo 09.51",
-  "checked": "16.12.2026 klo 09.51",
+  "updated": "16.12.2026 klo 11.23",
+  "checked": "16.12.2026 klo 11.23",
   "week": "2026-W51",
-  "contentHash": "f1aa6edc2128101c",
+  "contentHash": "dbcaaa6249ba2ee3",
   "restaurants": [
     {
       "id": "myllarit",
@@ -2090,6 +2090,17 @@
       "menus": {
         "0": [
           {
+            "title": "So warm kasviskeitto",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
+                "diets": []
+              }
+            ]
+          },
+          {
             "title": "So good buffet",
             "diets": [],
             "price": null,
@@ -2158,6 +2169,17 @@
         ],
         "1": [
           {
+            "title": "So warm kasviskeitto",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
+                "diets": []
+              }
+            ]
+          },
+          {
             "title": "So good buffet",
             "diets": [
               "L"
@@ -2213,6 +2235,21 @@
           }
         ],
         "2": [
+          {
+            "title": "So warm kasviskeitto",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
+                "diets": []
+              },
+              {
+                "title": "Punajuuri-rosmariinikeitto G,L,VS",
+                "diets": []
+              }
+            ]
+          },
           {
             "title": "So good buffet",
             "diets": [
@@ -2294,6 +2331,21 @@
         ],
         "3": [
           {
+            "title": "So warm kasviskeitto",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
+                "diets": []
+              },
+              {
+                "title": "Punajuuri-rosmariinikeitto G,L,VS",
+                "diets": []
+              }
+            ]
+          },
+          {
             "title": "So good buffet",
             "diets": [
               "L"
@@ -2374,6 +2426,17 @@
           }
         ],
         "4": [
+          {
+            "title": "So warm kasviskeitto",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
+                "diets": []
+              }
+            ]
+          },
           {
             "title": "So good buffet",
             "diets": [
