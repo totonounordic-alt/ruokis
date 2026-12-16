@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "15.12.2026 klo 04.42",
-  "checked": "15.12.2026 klo 11.23",
+  "updated": "16.12.2026 klo 02.25",
+  "checked": "16.12.2026 klo 02.25",
   "week": "2026-W51",
-  "contentHash": "55f36b42e0cd1eeb",
+  "contentHash": "13dac5e7c27519aa",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -1132,7 +1132,7 @@
         ],
         "2": [
           {
-            "title": "Tofua BBQ kastikkeessa",
+            "title": "Tofua Sweet Chili kastikkeessa",
             "diets": [
               "G",
               "Veg"
@@ -2588,10 +2588,55 @@
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "13,90 €",
+            "parts": [
+              {
+                "title": "Nakkikeitto",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Halloumi-juurespaistos",
+                "diets": [
+                  "G",
+                  "L"
+                ],
+                "derived": [
+                  "K"
+                ]
+              },
+              {
+                "title": "Jauhelihalasagnette",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Maustetut broilerin siivet, BBQ- majoneesi ja harissa-paahdettua perunaa",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Lämmin kasvislisäke",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Mustikka-valkosuklaamousse",
+                "diets": [
+                  "G",
+                  "VL"
+                ]
+              }
+            ]
           }
         ],
         "3": [

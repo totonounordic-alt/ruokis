@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "15.12.2026 klo 11.23",
-  "checked": "15.12.2026 klo 11.23",
+  "updated": "16.12.2026 klo 02.25",
+  "checked": "16.12.2026 klo 02.25",
   "week": "2026-W51",
-  "contentHash": "1c6a3b44037cd230",
+  "contentHash": "e26b30d05445c3d7",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1753,15 +1753,16 @@
               "L"
             ],
             "price": "13,90 €",
-            "desc": "."
+            "desc": "Kurpitsa-perunasosetta, salaattimix ja suolakurkkua sekä paahdettu lintuliemi."
           },
           {
-            "title": "Pippuri-kanatasku",
+            "title": "Vuohenjuusto-kanatasku",
             "diets": [
               "PG",
               "L"
             ],
-            "price": "13,90 €"
+            "price": "13,90 €",
+            "desc": "Pariloitu penttilän potturieska täytettynä salaatilla ja kanalla, lisäksi gratinoitua vuohenjuustoa ja yrttimajoneesia."
           },
           {
             "title": "Pippuripossua",
@@ -1775,13 +1776,13 @@
         ],
         "3": [
           {
-            "title": "Rieskatasku mausteisella kananrinnalla",
+            "title": "Metsäsieni-kanarieskatasku",
             "diets": [
               "PG",
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Sipulia, paprikaa, salsaa & aiolia sekä raikas salaattimix"
+            "desc": "Pariloidun penttilän potturieskan kera salaattia, kanaa ja kermaista metsäsienimuhennosta."
           },
           {
             "title": "Pyttipannu peuramakkarasta parilla munalla",
@@ -1810,16 +1811,16 @@
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Savuchilikastike ja cajun-ranskalaisia"
+            "desc": "Valkosipulilla ja oreganolla maustetut perunat, salaattimix, pikkelöityä sipulia, tzatzikia ja paahdettu lintuliemi."
           },
           {
-            "title": "Tandoori kanatasku",
+            "title": "Keittiömestarin kanatasku",
             "diets": [
               "PG",
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Pariloidun ohutrieskan kera salaattia ja tandoori marinoitua kanaa, sekä tandoorikastiketta & lime-jogurttidressing"
+            "desc": "Pariloidun ohutrieskan kera salaattia ja kotimaista kananpoikaa, salaattia, aiolia, sinihomejuustoa ja paistettua pekonia."
           }
         ]
       }
@@ -2480,7 +2481,8 @@
         "url": "https://www.lounaat.info/lounas/semafori/tampere"
       },
       "info": [
-        "Lounasbuffetin hinta 13,80 €."
+        "Lounasbuffetin hinta 13,80 €.",
+        "Monipuolinen pizza- ja hotwings buffet"
       ],
       "menus": {
         "0": [
@@ -2513,11 +2515,6 @@
               "G",
               "L"
             ],
-            "price": null
-          },
-          {
-            "title": "Monipuolinen pizza- ja hotwings buffet",
-            "diets": [],
             "price": null
           },
           {
@@ -2561,11 +2558,6 @@
             "price": null
           },
           {
-            "title": "Monipuolinen pizza- ja hotwings buffet",
-            "diets": [],
-            "price": null
-          },
-          {
             "title": "Jälkiruokana vaniljapannacotta ja kääretorttua",
             "diets": [
               "G",
@@ -2576,26 +2568,127 @@
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Pinaattikeitto ja keitetty kanamuna",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Savulohi-Riisinuudeliwokki",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Uuniperunat tulisella jauhelihatäytteellä",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kauden kasvikset",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Jälkiruokana banaanikakkua ja suklaavanukasta",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Hernekeitto ja pannari",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Perinteinen Maalaispaisti",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Pasta Di Pollo",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Sipulirenkaat ja chilimajoneesi",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Jälkiruokana pannari ja kermavaahto&hillo",
+            "diets": [
+              "L"
+            ],
+            "price": null
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
+            "title": "Kirkas Lohikeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Talon Lehtipihvi kolmenpippurinkastikkeella ja muusi",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Igorinkana ja riisi",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Talon Kasvispihvit ja minttujogurttia",
+            "diets": [
+              "L"
+            ],
             "price": null,
-            "kind": "nolist"
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Jälkiruokana vaniljapannacotta",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
           }
         ]
       }
