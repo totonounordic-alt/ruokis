@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "16.12.2026 klo 08.43",
-  "checked": "16.12.2026 klo 08.43",
+  "updated": "16.12.2026 klo 09.51",
+  "checked": "16.12.2026 klo 09.51",
   "week": "2026-W51",
-  "contentHash": "d1ccb509d3ecaa52",
+  "contentHash": "f1aa6edc2128101c",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1022,11 +1022,12 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Broileri-chorizopaellaa ja Valkosipulimajoneesia",
+                "title": "Yrttipaahdettua broileria 1kpl/annos, EXTRA",
                 "diets": [
                   "G",
                   "M"
-                ]
+                ],
+                "price": "2,50 €"
               }
             ]
           },
@@ -1267,15 +1268,13 @@
           {
             "title": "Jälkiruoka",
             "diets": [
-              "G",
               "L"
             ],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Cappuccinomoussea",
+                "title": "Puolukkarahkapiirakka",
                 "diets": [
-                  "G",
                   "L"
                 ]
               }
@@ -2236,7 +2235,7 @@
                 ]
               },
               {
-                "title": "Perunamuusia",
+                "title": "Muhennettua tilliperunaa",
                 "diets": [
                   "G",
                   "L"
