@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "16.12.2026 klo 02.25",
-  "checked": "16.12.2026 klo 06.26",
+  "updated": "16.12.2026 klo 08.43",
+  "checked": "16.12.2026 klo 08.43",
   "week": "2026-W51",
-  "contentHash": "e26b30d05445c3d7",
+  "contentHash": "d1ccb509d3ecaa52",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1203,14 +1203,16 @@
           {
             "title": "Lounas",
             "diets": [
-              "M"
+              "G",
+              "L"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Jauheliha Bolognesekastiketta ja Pennepastaa",
+                "title": "Broileri Wok Seoul ja riisiä",
                 "diets": [
-                  "M"
+                  "G",
+                  "L"
                 ]
               }
             ]
@@ -1223,7 +1225,7 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Kinkku-Rucola-pizza",
+                "title": "Day by Chief",
                 "diets": [
                   "L"
                 ]
@@ -1258,23 +1260,6 @@
                 "title": "Take away Lounaspatonki",
                 "diets": [
                   "L"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounassalaatti",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Take away Salaatti",
-                "diets": [
-                  "G",
-                  "M"
                 ]
               }
             ]
@@ -2921,7 +2906,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Jauhelihakebakoita",
+                "title": "Jauhelihakebakoita 3kpl annos/ extra kpl",
                 "diets": [
                   "L",
                   "M"
