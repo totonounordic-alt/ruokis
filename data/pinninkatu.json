@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "17.12.2026 klo 08.43",
-  "checked": "17.12.2026 klo 08.43",
+  "updated": "17.12.2026 klo 09.51",
+  "checked": "17.12.2026 klo 09.51",
   "week": "2026-W51",
-  "contentHash": "3ad89bf690822e8b",
+  "contentHash": "5c5f7d506cec736d",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1305,26 +1305,34 @@
           {
             "title": "Lounas",
             "diets": [
-              "G"
+              "G",
+              "L"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Pestokuorrutettua seitä (1kpl/ann) Kermaviilikastiketta ja Perunaa",
+                "title": "Lohipyörykät 6kpl/annos, tartar-kastiketta ja perunaa",
                 "diets": [
-                  "G"
+                  "G",
+                  "L"
                 ]
               }
             ]
           },
           {
             "title": "Lounas",
-            "diets": [],
+            "diets": [
+              "G",
+              "L"
+            ],
             "price": "9,60 €",
             "parts": [
               {
                 "title": "Kebabkiusausta\njalopenoja",
-                "diets": []
+                "diets": [
+                  "G",
+                  "L"
+                ]
               }
             ]
           },
@@ -1362,30 +1370,17 @@
             ]
           },
           {
-            "title": "Lounassalaatti",
-            "diets": [
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Take away Salaatti",
-                "diets": [
-                  "L"
-                ]
-              }
-            ]
-          },
-          {
             "title": "Jälkiruoka",
             "diets": [
+              "G",
               "L"
             ],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Mustikkapiirakka",
+                "title": "Vadelmarahka",
                 "diets": [
+                  "G",
                   "L"
                 ]
               }
