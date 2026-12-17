@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "16.12.2026 klo 20.28",
-  "checked": "17.12.2026 klo 06.17",
+  "updated": "17.12.2026 klo 08.43",
+  "checked": "17.12.2026 klo 08.43",
   "week": "2026-W51",
-  "contentHash": "24927f338a1f93e9",
+  "contentHash": "3ad89bf690822e8b",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1348,12 +1348,16 @@
           },
           {
             "title": "Lounaspatonki",
-            "diets": [],
+            "diets": [
+              "M"
+            ],
             "price": null,
             "parts": [
               {
                 "title": "Take away Lounaspatonki",
-                "diets": []
+                "diets": [
+                  "M"
+                ]
               }
             ]
           },
@@ -3030,7 +3034,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Pinaattiohukaisia",
+                "title": "Pinaattiohukaisia 3 kpl annos/ extra kpl",
                 "diets": [
                   "L"
                 ],
@@ -3057,7 +3061,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Rapeita kalapuikkoja",
+                "title": "Rapeita kalapuikkoja 5 kpl annos/ extra kpl",
                 "diets": [
                   "L",
                   "M"

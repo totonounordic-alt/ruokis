@@ -1,9 +1,9 @@
 {
   "site": "vaasa",
-  "updated": "14.12.2026 klo 22.57",
-  "checked": "17.12.2026 klo 06.17",
+  "updated": "17.12.2026 klo 08.43",
+  "checked": "17.12.2026 klo 08.43",
   "week": "2026-W51",
-  "contentHash": "9394345e00c78d30",
+  "contentHash": "2aa5afde0402fad0",
   "restaurants": [
     {
       "id": "wasafiika",
@@ -781,13 +781,6 @@
             "price": "11,00 €"
           },
           {
-            "title": "Crispy chicken salaatti, itsetehty mangoaioli, viinirypäleitä romainesalaatti, kurkku, tomaatti sekä versot",
-            "diets": [
-              "L"
-            ],
-            "price": "14,00 €"
-          },
-          {
             "title": "Talon riisipuuroa, kinuskia, karpaloita sekä ihanaa joulugranolaa",
             "diets": [
               "G",
@@ -802,6 +795,13 @@
               "L"
             ],
             "price": "19,90 €"
+          },
+          {
+            "title": "Kanasalaatti, fetajuustoa, persimoa, salaattia, kurkku, tomaatti",
+            "diets": [
+              "G"
+            ],
+            "price": "14,00 €"
           }
         ],
         "4": [
