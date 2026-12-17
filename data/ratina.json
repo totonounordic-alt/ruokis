@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "16.12.2026 klo 20.28",
-  "checked": "16.12.2026 klo 21.31",
+  "updated": "17.12.2026 klo 06.17",
+  "checked": "17.12.2026 klo 06.17",
   "week": "2026-W51",
-  "contentHash": "13dac5e7c27519aa",
+  "contentHash": "2587f6b91e7b2a94",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -2641,10 +2641,56 @@
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "13,90 €",
+            "parts": [
+              {
+                "title": "Porkkanalaatikko, Lanttulaatikko, Imelletty perunalaatikko",
+                "diets": []
+              },
+              {
+                "title": "Punajuurigratiini, Joulukinkku, Savustettu kalkkunafilee, Kastike",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Karjalanpaisti, Keitetyt perunat, Herneitä, Vihreä salaatti",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Rosolli, Rosollin kastike, Metsäsienisalaatti, Maksapasteija",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Katajanmarjasilakka, Sinappisilli, G Sipulisilli, Kylmäsavustettu kirjolohi",
+                "diets": [
+                  "M"
+                ]
+              },
+              {
+                "title": "Mätimousse, Keitetty kananmuna, Joululeipä, Saaristolaisleipä",
+                "diets": []
+              },
+              {
+                "title": "Riisipiirakoita, Vaahdotettu voi, Valkosipulituorejuusto",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Jogurttipannacotta ja glögisiirappi, Briejuustoa, hunajaa ja saksanpähkinöitä",
+                "diets": [
+                  "G"
+                ]
+              }
+            ]
           }
         ],
         "4": [
