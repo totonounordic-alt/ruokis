@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "17.12.2026 klo 09.51",
-  "checked": "17.12.2026 klo 12.59",
+  "updated": "17.12.2026 klo 15.46",
+  "checked": "17.12.2026 klo 15.46",
   "week": "2026-W51",
-  "contentHash": "5c5f7d506cec736d",
+  "contentHash": "e0f15de58d4a3523",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1795,6 +1795,14 @@
             ],
             "price": "13,90 €",
             "desc": "Valkosipulilla ja oreganolla maustetut perunat, salaattimix, pikkelöityä sipulia, tzatzikia ja paahdettu lintuliemi."
+          },
+          {
+            "title": "Suppilovahvero-kanapasta",
+            "diets": [
+              "L"
+            ],
+            "price": "13,90 €",
+            "desc": "Pastaa ja grillikanaa kermaisen suppilovahverokastikkeen ja rucolan kera"
           },
           {
             "title": "Keittiömestarin kanatasku",
