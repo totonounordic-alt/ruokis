@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "17.12.2026 klo 06.17",
-  "checked": "17.12.2026 klo 17.54",
+  "updated": "18.12.2026 klo 06.18",
+  "checked": "18.12.2026 klo 06.18",
   "week": "2026-W51",
-  "contentHash": "2587f6b91e7b2a94",
+  "contentHash": "d44bc7d21b88ddb2",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -2695,10 +2695,54 @@
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "13,90 €",
+            "parts": [
+              {
+                "title": "Jauhelihakeitto",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Kasvislasagnettea",
+                "diets": [
+                  "L"
+                ],
+                "derived": [
+                  "K"
+                ]
+              },
+              {
+                "title": "Rapeaa Hot Honey -leikettä, chilimajoneesia ja riisiä",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Kinkkukiusausta",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Lämmin kasvislisäke",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Mangojogurttipannacotta",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              }
+            ]
           }
         ]
       }

@@ -1,9 +1,9 @@
 {
   "site": "kokkola",
-  "updated": "17.12.2026 klo 06.17",
-  "checked": "17.12.2026 klo 17.54",
+  "updated": "18.12.2026 klo 06.18",
+  "checked": "18.12.2026 klo 06.18",
   "week": "2026-W51",
-  "contentHash": "c982b811af991246",
+  "contentHash": "252ef1b610809597",
   "restaurants": [
     {
       "id": "hilda",
@@ -1161,8 +1161,7 @@
       "staticNote": [
         "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€",
         "Panchon poke (L,G) 14,50 €",
-        "Lounaspihvi – Broilerin rintafilee / Porsaan lehtipihvi 14,50 €",
-        "Lounasburgerit (gluteeniton ja laktoositon pyydettäessä) norm. 13€ / Tupla 17€"
+        "Lounaspihvi – Broilerin rintafilee / Porsaan lehtipihvi 14,50 €"
       ],
       "menus": {
         "0": [
@@ -1397,10 +1396,67 @@
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "parts": [
+              {
+                "title": "Madezin iskender buffet",
+                "diets": []
+              },
+              {
+                "title": "Kebabliha",
+                "diets": []
+              },
+              {
+                "title": "Kebab burritos",
+                "diets": []
+              },
+              {
+                "title": "Kebab rulla",
+                "diets": []
+              },
+              {
+                "title": "Norm&Pannu pizzat",
+                "diets": []
+              },
+              {
+                "title": "Voilla keitetty riisi",
+                "diets": []
+              },
+              {
+                "title": "Kebab kastike punainen",
+                "diets": []
+              },
+              {
+                "title": "Maalaisranskalaiset",
+                "diets": []
+              },
+              {
+                "title": "Lohkoperunat",
+                "diets": []
+              },
+              {
+                "title": "Madezin majoneesit",
+                "diets": []
+              },
+              {
+                "title": "Salaatti pöytä",
+                "diets": []
+              },
+              {
+                "title": "0.33Limsa",
+                "diets": []
+              },
+              {
+                "title": "Jälkiruoka",
+                "diets": []
+              },
+              {
+                "title": "Kahvi/Tee",
+                "diets": []
+              }
+            ]
           }
         ]
       }
