@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "18.12.2026 klo 11.23",
-  "checked": "18.12.2026 klo 11.23",
+  "updated": "18.12.2026 klo 12.36",
+  "checked": "18.12.2026 klo 12.36",
   "week": "2026-W51",
-  "contentHash": "f57f527fbe5d6643",
+  "contentHash": "8bec53c82899b930",
   "restaurants": [
     {
       "id": "myllarit",
@@ -2095,7 +2095,7 @@
           {
             "title": "So good buffet",
             "diets": [],
-            "price": null,
+            "price": "13,50 €",
             "parts": [
               {
                 "title": "Rapeaa kanaa - Crispy chicken",
@@ -2176,7 +2176,7 @@
             "diets": [
               "L"
             ],
-            "price": null,
+            "price": "13,50 €",
             "parts": [
               {
                 "title": "Lihapullia BBQ ja cheddarkastikkeessa",
@@ -2247,7 +2247,7 @@
             "diets": [
               "L"
             ],
-            "price": null,
+            "price": "13,50 €",
             "parts": [
               {
                 "title": "Parmesan paneroitua puna-ahventa",
@@ -2342,7 +2342,7 @@
             "diets": [
               "L"
             ],
-            "price": null,
+            "price": "13,50 €",
             "parts": [
               {
                 "title": "Tuorejuustotäytteisiä kirjolohipihvejä",
@@ -2443,7 +2443,7 @@
             "diets": [
               "G"
             ],
-            "price": null,
+            "price": "13,50 €",
             "parts": [
               {
                 "title": "Paahdettua broilerin fileetä",
