@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "18.12.2026 klo 08.43",
-  "checked": "18.12.2026 klo 08.43",
+  "updated": "18.12.2026 klo 09.51",
+  "checked": "18.12.2026 klo 09.51",
   "week": "2026-W51",
-  "contentHash": "34f04f115da0fed9",
+  "contentHash": "36cb132f46038807",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1426,14 +1426,14 @@
           {
             "title": "Lounas",
             "diets": [
-              "M"
+              "L"
             ],
             "price": "9,60 €",
             "parts": [
               {
                 "title": "Jauhelihapihvejä (2kpl ann)\nBbq-kastiketta ja\nKeitettyjä perunoita",
                 "diets": [
-                  "M"
+                  "L"
                 ]
               }
             ]
@@ -1489,15 +1489,15 @@
             "title": "Jälkiruoka",
             "diets": [
               "G",
-              "L"
+              "VL"
             ],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Banaani-marjasmoothieta",
+                "title": "Mustaherukka-valkosuklaamousse",
                 "diets": [
                   "G",
-                  "L"
+                  "VL"
                 ]
               }
             ]
@@ -2441,6 +2441,15 @@
               {
                 "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
                 "diets": []
+              },
+              {
+                "title": "Peruna-purjokeitto",
+                "diets": [
+                  "G",
+                  "L",
+                  "M",
+                  "Veg"
+                ]
               }
             ]
           },
