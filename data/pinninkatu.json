@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "17.12.2026 klo 15.46",
-  "checked": "18.12.2026 klo 06.18",
+  "updated": "18.12.2026 klo 08.43",
+  "checked": "18.12.2026 klo 08.43",
   "week": "2026-W51",
-  "contentHash": "e0f15de58d4a3523",
+  "contentHash": "34f04f115da0fed9",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1473,14 +1473,14 @@
           {
             "title": "Lounassalaatti",
             "diets": [
-              "L"
+              "G"
             ],
             "price": null,
             "parts": [
               {
-                "title": "Take away Salaatti",
+                "title": "Mozzarella Take away Salaatti",
                 "diets": [
-                  "L"
+                  "G"
                 ]
               }
             ]
@@ -3092,7 +3092,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Punajuurikroketteja",
+                "title": "Punajuurikroketteja 6 kpl annos / extra kpl",
                 "diets": [
                   "G",
                   "L",
@@ -3148,17 +3148,9 @@
           },
           {
             "title": "Lounas",
-            "diets": [
-              "L"
-            ],
+            "diets": [],
             "price": null,
             "parts": [
-              {
-                "title": "Juustogratinoitua seitiä",
-                "diets": [
-                  "L"
-                ]
-              },
               {
                 "title": "Keitettyjä perunoita",
                 "diets": [
@@ -3167,6 +3159,10 @@
                   "M",
                   "Veg"
                 ]
+              },
+              {
+                "title": "Kalapuikkoja 5 kpl annos/ extra kpl",
+                "diets": []
               }
             ]
           }
