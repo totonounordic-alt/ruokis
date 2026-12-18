@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "18.12.2026 klo 12.36",
-  "checked": "18.12.2026 klo 12.36",
+  "updated": "18.12.2026 klo 15.22",
+  "checked": "18.12.2026 klo 15.22",
   "week": "2026-W51",
-  "contentHash": "8bec53c82899b930",
+  "contentHash": "9f261bc3b965b498",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1663,16 +1663,7 @@
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Paahdettuja kuoriperunoita & romesco-kastiketta sekä paahdettu lintuliemi"
-          },
-          {
-            "title": "Pippuripossua metsärannan tilan kokonaisena palvatusta possusta",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "13,90 €",
-            "desc": "Pippurikermakastiketta suussa sulavaa possua ja ranskalaisia sekä pikkeleitä & salaattia"
+            "desc": "Ranskalaiset & salaattimix ja kasviksia sekä paahdettua lintulientä"
           },
           {
             "title": "Päivän kanatasku kananrinta-gorgonzola-ananas",
@@ -1682,17 +1673,25 @@
             ],
             "price": "13,90 €",
             "desc": "Kevyesti currylla maustettu kermainen kastike pariloidun ohutrieskan kera, sekäsalaattimix"
+          },
+          {
+            "title": "Suppispasta",
+            "diets": [
+              "L"
+            ],
+            "price": "13,90 €",
+            "desc": "Kermainen pasta suppilovahveroista sekä grillatusta kananpojasta"
           }
         ],
         "1": [
           {
-            "title": "Kana-katkarapu rieskatasku salsa rosa-kastikkeen kera & salaattimix",
+            "title": "Tandoori kanatasku",
             "diets": [
               "PG",
               "L"
             ],
             "price": "13,90 €",
-            "desc": "."
+            "desc": "Pariloituun ohutrieskaan valmistettu tandoorimarinoidulla kanalla & salaatilla ja paprikalla täytetty tasku. lisåksi keittiömme valmistamaa labneh-jogurttia."
           },
           {
             "title": "Suomen parasta grillikanaa avotuligrillistä",
@@ -1701,16 +1700,7 @@
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Valkosipulikermaperunat, lämpimiä kasviksia ja timjamikastike"
-          },
-          {
-            "title": "Miedosti savustettua possua",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "13,90 €",
-            "desc": "Metsärannan tilan suussa sulavaa leppäsavustettua possua paistetun munan & ranskalaisten kera. sipulikastiketta, suolakurkkua & punajuurta"
+            "desc": "Valkosipulikermaperunoita ja härkäpapuja & paahdettua lintulientä"
           }
         ],
         "2": [
