@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "18.12.2026 klo 09.51",
-  "checked": "18.12.2026 klo 09.51",
+  "updated": "18.12.2026 klo 11.23",
+  "checked": "18.12.2026 klo 11.23",
   "week": "2026-W51",
-  "contentHash": "36cb132f46038807",
+  "contentHash": "f57f527fbe5d6643",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1466,21 +1466,6 @@
                 "title": "Take away Lounaspatonki",
                 "diets": [
                   "M"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounassalaatti",
-            "diets": [
-              "G"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Mozzarella Take away Salaatti",
-                "diets": [
-                  "G"
                 ]
               }
             ]
