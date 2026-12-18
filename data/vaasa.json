@@ -1,9 +1,9 @@
 {
   "site": "vaasa",
-  "updated": "17.12.2026 klo 08.43",
-  "checked": "18.12.2026 klo 16.27",
+  "updated": "18.12.2026 klo 17.52",
+  "checked": "18.12.2026 klo 17.52",
   "week": "2026-W51",
-  "contentHash": "2aa5afde0402fad0",
+  "contentHash": "822d6f038f6f9d89",
   "restaurants": [
     {
       "id": "wasafiika",
@@ -340,6 +340,11 @@
           }
         ],
         "4": [
+          {
+            "title": "Op",
+            "diets": [],
+            "price": null
+          },
           {
             "title": "Kasvispyörykkä, Paahdettua perunaa",
             "diets": [
