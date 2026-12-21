@@ -423,7 +423,8 @@ async function openAt(iso, path, opts = {}) {
   });
   if (opts.retro) await p.addInitScript(() => localStorage.setItem("ruokis_retro", "1"));
   await p.goto(BASE + path);
-  await p.waitForSelector(".restaurant-card, .notice-box h2, h1", { timeout: 15000 });
+  // Sivun h1 on valmiina heti; odotetaan, että listat on piirretty (404-sivulla h1)
+  await p.waitForSelector(opts.wait || ".restaurant-card, .notice-box h2", { timeout: 15000 });
   return { p, ctx };
 }
 const heroOf = (p) => p.textContent("#heroSub");
@@ -513,7 +514,7 @@ test("teema: retro ja DOS – JOULU, VER, EXIT, 404 kuusi", { skip }, async () =
   assert.match(p.url(), /retro=1/);
   await Promise.all([p.waitForURL((u) => !/retro=/.test(u.href)), run("exit")]);
   await ctx.close();
-  const n = await openAt("2026-12-24T10:00:00+02:00", "/ei-ole");
+  const n = await openAt("2026-12-24T10:00:00+02:00", "/ei-ole", { wait: "pre.season-tree" });
   assert.equal(await n.p.$$eval("pre.season-tree, pre.cloche", (e) => e.length), 2);
   await n.ctx.close();
   // Teeman ulkopuolella JOULU ei ole komento
