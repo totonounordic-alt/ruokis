@@ -130,7 +130,7 @@ async function open(path) {
 test("selain: päivänapeissa päivämäärät ja otsikossa koko päivämäärä", { skip }, async () => {
   await open("/ratina?paiva=ti");
   const days = await page.$$eval(".day-btn", (bs) => bs.map((b) => b.textContent.replace(/\s+/g, " ").trim()));
-  days.forEach((d) => assert.match(d, /^(Ma|Ti|Ke|To|Pe) \d{1,2}\.\d{1,2}\.$/));
+  days.forEach((d) => assert.match(d, /^(Ma|Ti|Ke|To|Pe) \d{1,2}\.\d{1,2}\.( aatto| pyhä)?$/));
   assert.match(await page.textContent("#heroSub"), /^Tiistai \d{1,2}\.\d{1,2}\.\d{4}/);
   assert.match(await page.textContent("#lastUpdatedStatus"), /\d{2}\.\d{2}\.\d{4} klo/);
 });
@@ -397,6 +397,140 @@ test("selain: DOS-konsolin komennot", { skip }, async () => {
   await page.click(".dos-prompt");
   await page.fill(".dos-in", "cd vaasa");
   await Promise.all([page.waitForURL(/\/vaasa/), page.press(".dos-in", "Enter")]);
+});
+
+// ---------------------------------------------------------------- pyhäpäivät ja jouluteema
+// Päivämäärä mockataan selaimen kellolla; datan viikko asetetaan samaksi, jotta listat ovat "tämän viikon".
+function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  const n = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - n);
+  const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return `${t.getUTCFullYear()}-W${String(Math.ceil(((t - y) / 864e5 + 1) / 7)).padStart(2, "0")}`;
+}
+async function openAt(iso, path, opts = {}) {
+  const { devices } = require("playwright");
+  const ctx = await browser.newContext({ ...devices["Pixel 7"], reducedMotion: opts.reduce ? "reduce" : "no-preference" });
+  const p = await ctx.newPage();
+  p.on("pageerror", (e) => errors.push(e.message));
+  await p.clock.setFixedTime(new Date(iso));
+  const wk = isoWeek(new Date(iso));
+  await p.route(/\/data\/[a-z0-9-]+\.json/, async (route) => {
+    const r = await route.fetch();
+    const j = await r.json();
+    j.week = wk;
+    await route.fulfill({ response: r, json: j });
+  });
+  if (opts.retro) await p.addInitScript(() => localStorage.setItem("ruokis_retro", "1"));
+  await p.goto(BASE + path);
+  await p.waitForSelector(".restaurant-card, .notice-box h2, h1", { timeout: 15000 });
+  return { p, ctx };
+}
+const heroOf = (p) => p.textContent("#heroSub");
+
+test("pyhät: jouluaatto merkitty päivänappiin, otsikkoon ja ilmoitukseen", { skip }, async () => {
+  const { p, ctx } = await openAt("2026-12-24T10:00:00+02:00", "/ratina");
+  assert.match(await heroOf(p), /Torstai 24\.12\.2026 · Jouluaatto/);
+  assert.match(await p.getAttribute('.day-btn[data-day="3"]', "aria-label"), /Jouluaatto/);
+  assert.match(await p.textContent(".holiday-banner"), /Jouluaatto – monet lounaspaikat sulkevat aikaisin tai ovat kiinni/);
+  // Listattomasta ei väitetä suljettua
+  const nolist = await p.$$eval(".restaurant-card .status-line", (els) => els.map((e) => e.textContent));
+  assert.ok(nolist.some((t) => /^Pyhäpäivän listaa ei saatu/.test(t)));
+  assert.ok(nolist.every((t) => !/suljettu/i.test(t) || /Ei lounasta/.test(t)));
+  // Viikkomenu saa huomautuksen, jos datassa on viikkomenu
+  const weekly = await p.$$eval(".holiday-note", (els) => els.map((e) => e.textContent));
+  weekly.forEach((t) => assert.match(t, /aukiolo pyhäpäivänä ei ole varmistettu/));
+  // Teema päällä: koristeet piilossa ruudunlukijalta, tervehdys tekstinä
+  assert.equal(await p.getAttribute("html", "data-season"), "joulu");
+  assert.equal(await p.getAttribute(".season-snow", "aria-hidden"), "true");
+  assert.equal(await p.getAttribute(".season-garland", "aria-hidden"), "true");
+  assert.match(await p.textContent(".season-greeting"), /Hyvää joulua/);
+  assert.equal(await p.$eval(".season-snow", (c) => getComputedStyle(c).pointerEvents), "none");
+  // Kolikko huomauttaa aukiolosta
+  await p.click("#coinBtn");
+  assert.match(await p.textContent(".coin-winner-badge"), /tarkista aukiolo/);
+  await ctx.close();
+});
+
+test("pyhät: otsikon luku vastaa kortteja, myös pelkän tervehdyksen ravintola näkyy", { skip }, async () => {
+  const { p, ctx } = await openAt("2026-12-25T10:00:00+02:00", "/ratina");
+  for (const path of ["/kokkola", "/ratina", "/vaasa", "/pinninkatu"]) {
+    for (const day of ["ma", "ke", "pe"]) {
+      await p.goto(`${BASE}${path}?paiva=${day}`);
+      await p.waitForSelector(".restaurant-card");
+      const cards = await p.$$eval(".restaurant-card", (c) => c.length);
+      const n = Number(((await heroOf(p)).match(/(\d+) lounaspaikan/) || [])[1]);
+      assert.equal(n, cards, `${path} ${day}`);
+    }
+  }
+  await ctx.close();
+});
+
+test("pyhät: uusivuosi ja loppiainen merkitty, 7.1. ei pyhää eikä teemaa", { skip }, async () => {
+  for (const [iso, re] of [
+    ["2026-12-31T10:00:00+02:00", /Uudenvuodenaatto/],
+    ["2027-01-01T10:00:00+02:00", /Uudenvuodenpäivä/],
+    ["2027-01-06T10:00:00+02:00", /Loppiainen/],
+  ]) {
+    const { p, ctx } = await openAt(iso, "/kokkola");
+    assert.match(await heroOf(p), re);
+    assert.match(await p.textContent(".holiday-banner"), re);
+    assert.equal(await p.getAttribute("html", "data-season"), "joulu");
+    await ctx.close();
+  }
+  const { p, ctx } = await openAt("2027-01-07T10:00:00+02:00", "/kokkola");
+  assert.doesNotMatch(await heroOf(p), /·/);
+  const has = (sel) => p.$$eval(sel, (els) => els.length);
+  assert.equal(await has(".holiday-banner"), 0);
+  assert.equal(await p.getAttribute("html", "data-season"), null);
+  assert.equal(await has(".season-snow, .season-garland, .season-greeting"), 0);
+  // Saman viikon loppiainen (ke 6.1.) näkyy yhä päivänapissa, torstaissa ei merkintää
+  assert.equal(await has('.day-btn[data-day="2"] .day-holiday'), 1);
+  assert.equal(await has('.day-btn[data-day="3"] .day-holiday'), 0);
+  await ctx.close();
+});
+
+test("pyhät: tavallinen arkipäivä ilman pyhämerkintää", { skip }, async () => {
+  const { p, ctx } = await openAt("2026-12-21T10:00:00+02:00", "/ratina");
+  assert.equal(await p.$$eval(".holiday-banner, .holiday-note", (e) => e.length), 0);
+  assert.equal(await p.$$eval('.day-btn[data-day="0"] .day-holiday', (e) => e.length), 0);
+  assert.match(await heroOf(p), /^Maanantai 21\.12\.2026 \(tänään\)/);
+  await ctx.close();
+});
+
+test("teema: retro ja DOS – JOULU, VER, EXIT, 404 kuusi", { skip }, async () => {
+  const { p, ctx } = await openAt("2026-12-24T10:00:00+02:00", "/vaasa", { retro: true });
+  assert.equal(await p.getAttribute("html", "data-retro"), "1");
+  await p.click(".dos-prompt");
+  const run = async (c) => {
+    await p.fill(".dos-in", c);
+    await p.press(".dos-in", "Enter");
+    return p.textContent(".dos-out");
+  };
+  assert.match(await run("dir"), /Hakemisto C:\\RUOKIS\\VAASA {3}To 24\.12\. · Jouluaatto/);
+  assert.match(await run("ver"), /versio 1\.1 \+ Jouluteema/);
+  assert.match(await run("joulu"), /\^\^\^\[_\]\^\^\^[\s\S]*Hyvää joulua/);
+  assert.match(p.url(), /retro=1/);
+  await Promise.all([p.waitForURL((u) => !/retro=/.test(u.href)), run("exit")]);
+  await ctx.close();
+  const n = await openAt("2026-12-24T10:00:00+02:00", "/ei-ole");
+  assert.equal(await n.p.$$eval("pre.season-tree, pre.cloche", (e) => e.length), 2);
+  await n.ctx.close();
+  // Teeman ulkopuolella JOULU ei ole komento
+  const o = await openAt("2027-01-07T10:00:00+02:00", "/vaasa");
+  await o.p.click(".dos-prompt");
+  await o.p.fill(".dos-in", "joulu");
+  await o.p.press(".dos-in", "Enter");
+  assert.match(await o.p.textContent(".dos-out"), /Bad command or file name/);
+  await o.ctx.close();
+});
+
+test("teema: vähennetty liike – ei lumisadetta eikä vilkkumista", { skip }, async () => {
+  const { p, ctx } = await openAt("2026-12-24T10:00:00+02:00", "/ratina", { reduce: true });
+  assert.equal(await p.$$eval(".season-snow", (e) => e.length), 0);
+  assert.equal(await p.$$eval(".season-garland", (e) => e.length), 1);
+  assert.equal(await p.$eval(".dos-cursor", (e) => getComputedStyle(e).animationName), "none");
+  await ctx.close();
 });
 
 test("selain: ei JavaScript-virheitä", { skip }, () => {

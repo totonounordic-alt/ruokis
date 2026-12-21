@@ -87,10 +87,11 @@
     return out;
   }
 
-  // Päivän rivien tila: menu | closed | nolist
+  // Päivän rivien tila: menu | closed | nolist | notice
+  // notice = pelkkiä ravintolan omia viestejä ilman annoksia (esim. "Hyvää joulua!")
   function dayStatus(items) {
     const real = (items || []).filter((it) => it.kind !== "extra");
-    if (!real.length) return (items || []).length ? "menu" : "nolist";
+    if (!real.length) return (items || []).length ? "notice" : "nolist";
     if (real.every((it) => it.kind === "nolist")) return "nolist";
     // Suljettu-ilmoitus koskee koko päivää, vaikka sen perässä olisi viikon lista ("TODAY WE ARE CLOSED")
     if (real.some((it) => it.kind === "closed")) return "closed";
@@ -210,6 +211,94 @@
   function defaultDay(now) {
     const idx = weekdayIndex(now);
     return idx === null ? 4 : idx;
+  }
+
+  // ------------------------------------------------------------------------
+  // Pyhäpäivät (paikallinen kalenteri, ei palvelinkutsuja)
+  // ------------------------------------------------------------------------
+  // kind: "holiday" = pyhäpäivä, "eve" = aatto (monet sulkevat aikaisin tai ovat kiinni).
+  // Uuden pyhän voi lisätä taulukkoon: kiinteä päivä (kk, pv) tai siirtyvä (päiviä pääsiäisestä).
+  const FIXED_HOLIDAYS = [
+    { m: 1, d: 1, name: "Uudenvuodenpäivä", kind: "holiday" },
+    { m: 1, d: 6, name: "Loppiainen", kind: "holiday" },
+    { m: 5, d: 1, name: "Vappu", kind: "holiday" },
+    { m: 12, d: 6, name: "Itsenäisyyspäivä", kind: "holiday" },
+    { m: 12, d: 24, name: "Jouluaatto", kind: "eve" },
+    { m: 12, d: 25, name: "Joulupäivä", kind: "holiday" },
+    { m: 12, d: 26, name: "Tapaninpäivä", kind: "holiday" },
+    { m: 12, d: 31, name: "Uudenvuodenaatto", kind: "eve" },
+  ];
+  const EASTER_HOLIDAYS = [
+    { offset: -2, name: "Pitkäperjantai", kind: "holiday" },
+    { offset: 0, name: "Pääsiäispäivä", kind: "holiday" },
+    { offset: 1, name: "Toinen pääsiäispäivä", kind: "holiday" },
+    { offset: 39, name: "Helatorstai", kind: "holiday" },
+  ];
+
+  // Pääsiäispäivä (gregoriaaninen kalenteri, Meeus/Jones/Butcher)
+  function easterSunday(year) {
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, month - 1, day, 12);
+  }
+
+  // Päivän pyhä tai aatto: { name, kind } tai null
+  function holidayFor(date) {
+    if (!date) return null;
+    const y = date.getFullYear();
+    const m = date.getMonth() + 1;
+    const d = date.getDate();
+    const fixed = FIXED_HOLIDAYS.find((h) => h.m === m && h.d === d);
+    if (fixed) return { name: fixed.name, kind: fixed.kind };
+    const easter = easterSunday(y);
+    const diff = Math.round((new Date(y, m - 1, d, 12) - easter) / 86400000);
+    const moving = EASTER_HOLIDAYS.find((h) => h.offset === diff);
+    if (moving) return { name: moving.name, kind: moving.kind };
+    // Juhannusaatto: perjantai 19.–25.6., juhannuspäivä: lauantai 20.–26.6.
+    if (m === 6 && date.getDay() === 5 && d >= 19 && d <= 25) return { name: "Juhannusaatto", kind: "eve" };
+    if (m === 6 && date.getDay() === 6 && d >= 20 && d <= 26) return { name: "Juhannuspäivä", kind: "holiday" };
+    // Pyhäinpäivä: lauantai 31.10.–6.11.
+    if (date.getDay() === 6 && ((m === 10 && d === 31) || (m === 11 && d <= 6))) return { name: "Pyhäinpäivä", kind: "holiday" };
+    return null;
+  }
+
+  // Pyhäpäivän ilmoitus listojen yläpuolelle. Ei väitetä yksittäistä paikkaa kiinni.
+  function holidayNotice(holiday) {
+    if (!holiday) return null;
+    const lead =
+      holiday.kind === "eve"
+        ? `${holiday.name} – monet lounaspaikat sulkevat aikaisin tai ovat kiinni.`
+        : `${holiday.name} – useimmat lounaspaikat ovat kiinni.`;
+    return `${lead} Listat perustuvat ravintoloiden omiin tietoihin, tarkista aukiolo ravintolan sivuilta.`;
+  }
+
+  // Viikkomenu: sama lista vähintään kolmena arkipäivänä eikä yhtään poikkeavaa listapäivää
+  function isWeeklyMenu(menus) {
+    const days = [0, 1, 2, 3, 4].map((i) => (menus && menus[i]) || []);
+    const sigs = days
+      .filter((items) => dayStatus(items) === "menu")
+      .map((items) =>
+        JSON.stringify(items.filter((it) => !it.kind).map((it) => [it.title, it.desc || "", it.price || "", (it.parts || []).map((p) => p.title)]))
+      );
+    return sigs.length >= 3 && sigs.every((s) => s === sigs[0]);
+  }
+
+  // Päiväotsikko pyhän nimellä: "To 24.12. · Jouluaatto"
+  function withHoliday(label, date) {
+    const h = holidayFor(date);
+    return h ? `${label} · ${h.name}` : label;
   }
 
   // ------------------------------------------------------------------------
@@ -424,6 +513,11 @@
     weekdayIndex,
     viewMode,
     defaultDay,
+    easterSunday,
+    holidayFor,
+    holidayNotice,
+    isWeeklyMenu,
+    withHoliday,
     normalize,
     stem,
     parseQuery,

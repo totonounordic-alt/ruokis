@@ -1603,6 +1603,31 @@
     }
     .day-btn { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; gap: 0.05rem; }
     .day-btn .day-date { font-size: 0.72em; font-weight: 500; opacity: 0.75; }
+    /* Pyhäpäivät: nimi päivänapissa, ilmoitus listojen yläpuolella, huomautus viikkomenun kortissa */
+    .day-btn .day-holiday { font-size: 0.66em; font-weight: 700; letter-spacing: 0.02em; color: #7a5400; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .day-btn.active .day-holiday { color: inherit; opacity: 0.9; }
+    .holiday-banner {
+      grid-column: 1 / -1;
+      display: flex; gap: 0.6rem; align-items: flex-start;
+      background: #fdf6e3; color: #4a3600;
+      border: 1px solid #e6cf8f; border-left: 4px solid #c9a23a;
+      border-radius: var(--radius-control);
+      padding: 0.7rem 0.95rem; font-size: 0.9rem; font-weight: 600; line-height: 1.45;
+    }
+    .holiday-star { color: #b8860b; font-weight: 800; }
+    .holiday-note {
+      font-size: 0.8rem; font-weight: 600; color: #7a5200;
+      background: #fdf6e3; border-radius: 8px; padding: 0.35rem 0.6rem; margin: 0.15rem 0 0.6rem;
+    }
+    .notice-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.4rem; }
+    .notice-list li { display: flex; justify-content: space-between; gap: 0.75rem; }
+    .notice-list li:first-child { font-weight: 700; color: var(--text-strong); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-retro="1"]) .holiday-banner { background: #2a2210; color: #f3e2b3; border-color: #5c4a1c; border-left-color: #c9a23a; }
+      :root:not([data-retro="1"]) .holiday-note { background: #2a2210; color: #f3e2b3; }
+      :root:not([data-retro="1"]) .day-btn .day-holiday { color: #e6c46a; }
+      :root:not([data-retro="1"]) .day-btn.active .day-holiday { color: inherit; }
+    }
     /* Suodattimet rivittyvät, jotta kaikki ovat näkyvissä (ei piilossa olevaa vaakavieritystä) */
     .diet-pills-row { flex-wrap: wrap; overflow-x: visible; }
     @media (max-width: 559px) { .pill-long { display: none; } }
@@ -1830,6 +1855,12 @@
 
     :root[data-retro="1"] .past-week-banner { background: #aa0000; color: #ffffff; border: 0; box-shadow: 8px 8px 0 #000000; }
     :root[data-retro="1"] .past-week-banner button { color: #ffff55; }
+    :root[data-retro="1"] .holiday-banner { background: #aa0000; color: #ffffff; border: 0; border-radius: 0; box-shadow: 8px 8px 0 #000000; font-weight: normal; }
+    :root[data-retro="1"] .holiday-star { color: #ffff55; }
+    :root[data-retro="1"] .holiday-note { background: #000000; color: #ffff55; border-radius: 0; font-weight: normal; }
+    :root[data-retro="1"] .day-btn .day-holiday { color: #aa0000; font-weight: normal; }
+    :root[data-retro="1"] .day-btn.active .day-holiday { color: #ffff55; }
+    :root[data-retro="1"] .notice-list li:first-child { font-weight: normal; }
     :root[data-retro="1"] .site-footer { color: #aaaaaa; padding-bottom: 3.2rem; }
     :root[data-retro="1"] .footer-sources a,
     :root[data-retro="1"] .footer-card a { color: #0000aa; }
@@ -2073,6 +2104,7 @@
       <div data-dos-prompt></div>
     </div>
   </footer>
+  <script src="/assets/season.js" defer></script>
   <script src="/assets/dos-prompt.js" defer></script>
 
   <!-- Palautelomake: lähettää palautteen palaute.aihio.fyi-palveluun -->
@@ -2428,12 +2460,18 @@
         btn.setAttribute("aria-selected", String(isCurrent));
         const name = isMobile ? R.DAY_SHORT[idx] : R.DAY_LONG[idx];
         const date = dates[idx];
+        const holiday = R.holidayFor(date);
+        // Kapealla näytöllä pyhän nimi ei mahdu: lyhyt merkintä, koko nimi otsikossa ja ruudunlukijalle
+        const holidayText = holiday ? (isMobile ? (holiday.kind === "eve" ? "aatto" : "pyhä") : holiday.name) : "";
+        btn.classList.toggle("is-holiday", Boolean(holiday));
+        btn.title = holiday ? holiday.name : "";
         btn.innerHTML = `
           <span class="day-name">${name}</span>
           <span class="day-date">${date.getDate()}.${date.getMonth() + 1}.</span>
+          ${holiday ? `<span class="day-holiday" aria-hidden="true">${esc(holidayText)}</span>` : ""}
           ${isToday ? '<span class="today-indicator" title="Tänään"></span>' : ""}
         `;
-        btn.setAttribute("aria-label", R.formatDayLong(date, idx) + (isToday ? " (tänään)" : ""));
+        btn.setAttribute("aria-label", R.withHoliday(R.formatDayLong(date, idx), date) + (isToday ? " (tänään)" : ""));
       });
     }
 
@@ -2570,10 +2608,11 @@
       });
     }
 
-    function renderHero() {
+    // shownCount = näkyvien korttien määrä (otsikon luku vastaa aina kortteja)
+    function renderHero(shownCount) {
       const sub = document.getElementById("heroSub");
       const chips = document.getElementById("heroChips");
-      const count = appData.restaurants.length;
+      const count = typeof shownCount === "number" ? shownCount : appData.restaurants.length;
 
       if (loadState !== "ok" || !count) {
         sub.textContent = `${SITE.placeGenitive} lounaslistat yhdellä silmäyksellä.`;
@@ -2582,7 +2621,7 @@
       }
       const dates = currentWeekDates();
       const mode = R.viewMode(appData.week, new Date());
-      const dayText = R.formatDayLong(dates[selectedDay], selectedDay);
+      const dayText = R.withHoliday(R.formatDayLong(dates[selectedDay], selectedDay), dates[selectedDay]);
       if (mode === "stale" && !showPastWeek) {
         sub.textContent = "Tämän viikon listat päivittyvät aamupäivän aikana.";
       } else if (mode !== "live") {
@@ -2592,7 +2631,7 @@
       }
       // Pikalinkit vain, kun ravintoloita on kohtuullinen määrä; muuten ne veisivät koko näkymän
       chips.innerHTML =
-        count > 12
+        appData.restaurants.length > 12
           ? ""
           : appData.restaurants
               .map((r) => `<a class="hero-chip" href="#card-${esc(r.id)}">${esc(r.name)}</a>`)
@@ -2611,6 +2650,19 @@
       geo.setAttribute("aria-pressed", String(nearest));
     }
 
+    // Valitun päivän pyhä tai aatto ({ name, kind }) tai null
+    function selectedHoliday() {
+      return R.holidayFor(currentWeekDates()[selectedDay]);
+    }
+
+    // Pyhäpäivänä viikkomenu tai vakiolounaat eivät kerro, onko paikka auki juuri tänä päivänä
+    function holidayMenuNote(rest) {
+      if (!selectedHoliday()) return "";
+      if (R.isWeeklyMenu(rest.menus)) return "Viikkomenu – aukiolo pyhäpäivänä ei ole varmistettu.";
+      if (rest.staticNote && rest.staticNote.length) return "Vakiolounaat – aukiolo pyhäpäivänä ei ole varmistettu.";
+      return "";
+    }
+
     // Päivän tilaa kuvaava teksti kortille (päiväsidonnainen, ei "tänään" menneelle päivälle)
     function statusLine(rest, status) {
       const idx = selectedDay;
@@ -2618,6 +2670,7 @@
         const note = getItemsForDay(rest).find((it) => it.kind === "closed");
         return `Ei lounasta ${R.DAY_ESSIVE[idx]}${note && note.title.length > 14 ? ` – ${note.title.replace(/^ei lounasta,?\s*/i, "")}` : ""}.`;
       }
+      if (selectedHoliday()) return "Pyhäpäivän listaa ei saatu ravintolan sivuilta. Tarkista aukiolo ravintolan omilta sivuilta.";
       return `${R.DAY_GENITIVE[idx][0].toUpperCase() + R.DAY_GENITIVE[idx].slice(1)} listaa ei saatu ravintolan sivuilta. Katso lista ravintolan omilta sivuilta.`;
     }
 
@@ -2625,12 +2678,12 @@
       const { items, extras, status, viewingPastWeek } = ctx;
       const card = document.createElement("article");
       const isWinner = coinPickId === rest.id;
-      const muted = status !== "menu" || rest.access === "staff";
-      card.className = "restaurant-card" + (isWinner ? " coin-winner" : "") + (status !== "menu" ? " card-muted" : "");
+      card.className = "restaurant-card" + (isWinner ? " coin-winner" : "") + (status !== "menu" && status !== "notice" ? " card-muted" : "");
       card.id = "card-" + rest.id;
 
+      const holiday = selectedHoliday();
       const winnerBadgeHtml = isWinner
-        ? `<div class="coin-winner-badge"><span>Kolikko: ${esc(R.DAY_GENITIVE[selectedDay])} valinta</span><button type="button" class="coin-again">Heitä uudelleen</button></div>`
+        ? `<div class="coin-winner-badge"><span>Kolikko: ${esc(R.DAY_GENITIVE[selectedDay])} valinta${holiday ? ` (${esc(holiday.name.toLowerCase())}: tarkista aukiolo)` : ""}</span><button type="button" class="coin-again">Heitä uudelleen</button></div>`
         : "";
       const openState = status === "menu" && viewingToday() && !viewingPastWeek ? getOpenState(rest) : null;
       const openPillHtml = openState ? `<span class="open-pill ${openState.cls}">${openState.text}</span>` : "";
@@ -2639,6 +2692,8 @@
         ? `<span class="distance-pill" title="Linnuntie ${esc(SITE.centerName)}">${distanceText}</span>`
         : "";
       const price = status === "menu" ? R.priceRange(items, rest.price) : null;
+      const holidayNote = status === "menu" ? holidayMenuNote(rest) : "";
+      const holidayNoteHtml = holidayNote ? `<p class="holiday-note">${esc(holidayNote)}</p>` : "";
       const priceHtml =
         status !== "menu" ? "" : price ? `<span class="price-badge">${esc(price)}</span>` : `<span class="price-badge unknown">hinta ei tiedossa</span>`;
       const mapUrl = rest.lat && rest.lon ? `https://www.google.com/maps/search/?api=1&query=${rest.lat},${rest.lon}` : null;
@@ -2649,9 +2704,15 @@
 
       const hasDimmed = items.some((it) => Array.isArray(it.parts) && it.parts.some((p) => !p.match));
       const filterNoteHtml = hasDimmed ? `<p class="filter-note">Himmennetyt osat eivät sovi ${searchTerms.length && activeFilters.length ? "hakuun tai valittuihin ruokavalioihin" : searchTerms.length ? "hakuun" : "valittuihin ruokavalioihin"}.</p>` : "";
+      // notice: ravintolan oma viesti ilman annoksia (esim. "Hyvää joulua!") näytetään sellaisenaan
+      const noticeHtml = `<ul class="notice-list">${extras
+        .map((it) => `<li><span>${hl(it.title)}${it.desc ? ` – ${hl(it.desc)}` : ""}</span>${it.price ? `<span class="extra-price">${esc(it.price)}</span>` : ""}</li>`)
+        .join("")}</ul>`;
       const bodyHtml =
         status === "menu"
-          ? `<ul class="menu-list">${items.map(renderMenuItem).join("")}</ul>${filterNoteHtml}${renderExtras(extras)}`
+          ? `${holidayNoteHtml}<ul class="menu-list">${items.map(renderMenuItem).join("")}</ul>${filterNoteHtml}${renderExtras(extras)}`
+          : status === "notice"
+          ? noticeHtml
           : `<p class="status-line">${esc(statusLine(rest, status))}</p>`;
 
       const staticBoxHtml =
@@ -2797,9 +2858,19 @@
         return;
       }
 
+      const holiday = selectedHoliday();
+      if (holiday) {
+        const hb = document.createElement("div");
+        hb.className = "holiday-banner holiday-" + holiday.kind;
+        hb.setAttribute("role", "note");
+        hb.innerHTML = `<span class="holiday-star" aria-hidden="true">*</span><span>${esc(R.holidayNotice(holiday))}</span>`;
+        container.appendChild(hb);
+      }
+
       const groupsShown = !document.getElementById("groupTabs").hidden;
       const filtering = activeFilters.length > 0;
-      const rank = (r) => (r.status === "menu" ? (r.access === "staff" ? 1 : 0) : r.status === "closed" ? 2 : 3);
+      const rankOf = { menu: 0, notice: 2, closed: 3, nolist: 4 };
+      const rank = (r) => (r.status === "menu" && r.access === "staff" ? 1 : rankOf[r.status] ?? 4);
 
       let list = appData.restaurants
         .map((r) => {
@@ -2837,6 +2908,8 @@
           if (!items.length) return;
         } else if (filtering || searchTerms.length) {
           return; // suodatettaessa näytetään vain ravintolat, joilla on sopivia annoksia
+        } else if (rest.status === "notice") {
+          extras = rest.dayItems.filter((it) => it.kind === "extra");
         }
         visibleCards++;
         dishCount += items.reduce((n, it) => n + R.matchCount(it), 0);
@@ -2860,6 +2933,9 @@
           </div>`
         );
       }
+
+      // Otsikon luku = näkyvät kortit (ilman hakua ja suodattimia)
+      if (!(searchTerms.length || filtering || favOnly)) renderHero(visibleCards);
 
       countEl.title = "Kokonaisuuksista (esim. buffet) lasketaan hakuun ja ruokavalioihin sopivat osat";
       if (searchTerms.length || filtering || favOnly) {
@@ -3021,7 +3097,9 @@
       coinPickId = pick;
       renderAll();
       const pickedRest = appData.restaurants.find((r) => r.id === pick);
-      if (pickedRest) showToast(`Kolikko valitsi ${R.DAY_ESSIVE[selectedDay]}: ${pickedRest.name}`);
+      const holiday = selectedHoliday();
+      if (pickedRest)
+        showToast(`Kolikko valitsi ${R.DAY_ESSIVE[selectedDay]}: ${pickedRest.name}${holiday ? ` – ${holiday.name.toLowerCase()}, tarkista aukiolo ravintolan sivuilta` : ""}`);
       const target = document.getElementById("card-" + pick);
       if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -3030,7 +3108,8 @@
     // DOS-konsolin tietolähde (assets/dos-prompt.js): vain sivulla jo oleva data, ei palvelinkutsuja
     window.RuokisDos = {
       place: () => (SITE_ID || "").toUpperCase(),
-      dayLabel: () => R.formatDayShort(currentWeekDates()[selectedDay], selectedDay),
+      dayLabel: () => R.withHoliday(R.formatDayShort(currentWeekDates()[selectedDay], selectedDay), currentWeekDates()[selectedDay]),
+      holiday: () => selectedHoliday(),
       dir: () => lastDirRows.map((r) => ({ ...r })),
       sites: () =>
         siteConf

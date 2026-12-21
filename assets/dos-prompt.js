@@ -1,11 +1,18 @@
 // DOS-kehote ja -konsoli alalaidassa: C:\RUOKIS>_ (vilkkuva kohdistin).
 // Kehote avaa konsolin, jossa on valmiina RETRO (tai retrotilassa EXIT): Enter vaihtaa tilan
-// käynnistysanimaation kera. Muut komennot: HELP, DIR, TYPE, CD, KOLIKKO, CLS, VER.
+// käynnistysanimaation kera. Muut komennot: HELP, DIR, TYPE, CD, KOLIKKO, CLS, VER
+// (ja jouluteeman aikana JOULU).
 // Rajat: vain sivulla jo oleva data (window.RuokisDos tai #dosSites), ei palvelinkutsuja.
 // Sama kaikilla ruokis-sivuilla, valintasivulla ja 404-sivulla: elementti [data-dos-prompt].
 // Vähennetty liike: ei vilkkumista eikä animaatiota.
 (function () {
-  var VERSION = "RUOKIS versio 1.0 (12/2026)";
+  // Teema (assets/season.js) näkyy versiossa ja tuo JOULU-komennon teeman ajaksi
+  var season = function () {
+    return window.RuokisSeason || null;
+  };
+  var version = function () {
+    return "RUOKIS versio 1.1" + (season() ? " + " + season().version : " (12/2026)");
+  };
   // IBM VGA -kirjasin vain retrotilassa (siellä näkyy kirjasimen CC BY-SA -maininta)
   var MONO = 'ui-monospace,Consolas,"Courier New",monospace';
   var CSS =
@@ -140,6 +147,7 @@
     "CLS            tyhjennä ruutu",
     "VER            versio",
   ];
+  var HELP_JOULU = "JOULU          joulutervehdys";
 
   function cmdDir(out) {
     var p = provider();
@@ -152,6 +160,7 @@
         var info =
           r.status === "closed" ? "suljettu"
           : r.status === "nolist" ? "ei listaa"
+          : r.status === "notice" ? "tiedote"
           : pad(r.count + " ann.", 8) + (r.price ? r.price : "");
         out(pad(r.name, 20) + " " + info);
       });
@@ -218,7 +227,8 @@
     var p = provider();
     if (!p || !p.coin) return err("Valitse ensin toimipiste: CD <nimi>");
     var name = p.coin();
-    if (name) out("Kolikko valitsi: " + name);
+    var holiday = p.holiday ? p.holiday() : null;
+    if (name) out("Kolikko valitsi: " + name + (holiday ? "   (" + holiday.name.toLowerCase() + ": tarkista aukiolo)" : ""));
     else err("Ei arvottavaa tälle päivälle.");
   }
 
@@ -229,13 +239,21 @@
     var arg = parts.join(" ");
     if (!cmd) return;
     switch (cmd) {
-      case "HELP": case "?": case "/?": return HELP.forEach(function (l) { out(l); });
+      case "HELP": case "?": case "/?":
+        HELP.forEach(function (l) { out(l); });
+        if (season()) out(HELP_JOULU);
+        return;
       case "DIR": case "LS": return cmdDir(out);
       case "TYPE": case "CAT": return cmdType(arg, out, err);
       case "CD": case "CHDIR": case "CD..": return cmdCd(cmd === "CD.." ? ".." : arg, out, err);
       case "KOLIKKO": case "COIN": return cmdCoin(out, err);
       case "CLS": case "CLEAR": return ui.clear();
-      case "VER": return out(VERSION);
+      case "VER": return out(version());
+      case "JOULU":
+        if (!season()) return err("Bad command or file name");
+        season().tree.split("\n").forEach(function (l) { out(l); });
+        out("");
+        return out(season().greeting);
       case "RETRO":
         if (isRetro()) return out("Retrotila on jo päällä. EXIT palaa tavalliseen tilaan.");
         return switchMode(true);
@@ -319,7 +337,7 @@
       open: function () {
         place();
         if (!outEl.childNodes.length) {
-          write(VERSION);
+          write(version());
           write("HELP näyttää komennot. " + (isRetro() ? "EXIT palaa tavalliseen tilaan." : "Enter: RETRO."));
           write("");
         }

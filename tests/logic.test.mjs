@@ -242,3 +242,72 @@ test("muistettu retro tai alue ei ilmesty osoitteeseen itsestään", () => {
   assert.equal(R.encodeState({ retro: false }, ""), "?retro=0");
   assert.equal(R.encodeState({ retro: null }, "?retro=1"), "");
 });
+
+// ---------------------------------------------------------------- pyhäpäivät
+const day = (y, m, d) => new Date(y, m - 1, d, 12);
+
+test("pyhäpäivät: joulu, uusivuosi ja loppiainen yleisellä säännöllä", () => {
+  assert.deepEqual(R.holidayFor(day(2026, 12, 24)), { name: "Jouluaatto", kind: "eve" });
+  assert.deepEqual(R.holidayFor(day(2026, 12, 25)), { name: "Joulupäivä", kind: "holiday" });
+  assert.deepEqual(R.holidayFor(day(2026, 12, 26)), { name: "Tapaninpäivä", kind: "holiday" });
+  assert.deepEqual(R.holidayFor(day(2026, 12, 31)), { name: "Uudenvuodenaatto", kind: "eve" });
+  assert.deepEqual(R.holidayFor(day(2027, 1, 1)), { name: "Uudenvuodenpäivä", kind: "holiday" });
+  assert.deepEqual(R.holidayFor(day(2027, 1, 6)), { name: "Loppiainen", kind: "holiday" });
+  assert.deepEqual(R.holidayFor(day(2030, 12, 24)), { name: "Jouluaatto", kind: "eve" });
+  assert.equal(R.holidayFor(day(2026, 12, 21)), null);
+  assert.equal(R.holidayFor(day(2027, 1, 7)), null);
+  assert.equal(R.holidayFor(day(2026, 12, 23)), null);
+});
+
+test("pyhäpäivät: pääsiäiseen sidotut ja juhannus lasketaan vuoden mukaan", () => {
+  assert.equal(R.easterSunday(2026).toDateString(), day(2026, 4, 5).toDateString());
+  assert.equal(R.easterSunday(2027).toDateString(), day(2027, 3, 28).toDateString());
+  assert.equal(R.holidayFor(day(2027, 3, 26)).name, "Pitkäperjantai");
+  assert.equal(R.holidayFor(day(2027, 3, 29)).name, "Toinen pääsiäispäivä");
+  assert.equal(R.holidayFor(day(2027, 5, 6)).name, "Helatorstai");
+  assert.deepEqual(R.holidayFor(day(2027, 6, 25)), { name: "Juhannusaatto", kind: "eve" });
+  assert.equal(R.holidayFor(day(2027, 6, 24)), null);
+  assert.equal(R.holidayFor(day(2027, 5, 1)).name, "Vappu");
+  assert.equal(R.holidayFor(day(2027, 12, 6)).name, "Itsenäisyyspäivä");
+});
+
+test("pyhäpäivät: otsikko ja ilmoitus eivät väitä yksittäistä paikkaa kiinni", () => {
+  assert.equal(R.withHoliday("To 24.12.", day(2026, 12, 24)), "To 24.12. · Jouluaatto");
+  assert.equal(R.withHoliday("Ma 21.12.", day(2026, 12, 21)), "Ma 21.12.");
+  assert.match(R.holidayNotice({ name: "Joulupäivä", kind: "holiday" }), /^Joulupäivä – useimmat lounaspaikat ovat kiinni\. .*tarkista aukiolo/);
+  assert.match(R.holidayNotice({ name: "Jouluaatto", kind: "eve" }), /sulkevat aikaisin tai ovat kiinni/);
+  assert.equal(R.holidayNotice(null), null);
+});
+
+test("viikkomenu tunnistetaan, päiväkohtainen lista ei", () => {
+  const week = [{ title: "Possua talon tapaan", price: "13,90 €" }, { title: "Lehtipihvi" }];
+  const same = { 0: week, 1: week, 2: week, 3: week, 4: week };
+  assert.equal(R.isWeeklyMenu(same), true);
+  assert.equal(R.isWeeklyMenu({ ...same, 2: [{ title: "Lohikeitto" }] }), false);
+  assert.equal(R.isWeeklyMenu({ 0: week, 1: week, 2: [{ title: "Ei listaa", kind: "nolist" }], 3: [], 4: [] }), false);
+  assert.equal(R.isWeeklyMenu({ 0: [{ title: "A" }], 1: [{ title: "B" }], 2: [{ title: "C" }], 3: [{ title: "D" }], 4: [{ title: "E" }] }), false);
+});
+
+test("pelkät ravintolan viestit (tervehdys) ovat oma tilansa eivätkä mene kolikkoon", () => {
+  assert.equal(R.dayStatus([{ title: "Hyvää joulua!", kind: "extra" }, { title: "Lisäksi glögi", kind: "extra" }]), "notice");
+  assert.deepEqual(R.coinPool([{ id: "a", status: "notice" }, { id: "b", status: "menu" }]), ["b"]);
+});
+
+// ---------------------------------------------------------------- jouluteema
+const S = require("../assets/season.js");
+const hki = (iso) => new Date(iso);
+
+test("jouluteema: voimassa 21.12.–6.1. Suomen aikaa ja toistuu vuosittain", () => {
+  assert.equal(S.activeTheme(hki("2026-12-20T21:59:00Z")), null); // 20.12. klo 23.59 Helsinki
+  assert.equal(S.activeTheme(hki("2026-12-20T22:00:00Z")).id, "joulu"); // 21.12. klo 0.00
+  assert.equal(S.activeTheme(hki("2026-12-24T10:00:00Z")).id, "joulu");
+  assert.equal(S.activeTheme(hki("2027-01-01T10:00:00Z")).id, "joulu");
+  assert.equal(S.activeTheme(hki("2027-01-06T21:59:00Z")).id, "joulu"); // 6.1. klo 23.59
+  assert.equal(S.activeTheme(hki("2027-01-06T22:00:00Z")), null); // 7.1. klo 0.00
+  assert.equal(S.activeTheme(hki("2027-06-15T10:00:00Z")), null);
+  assert.equal(S.activeTheme(hki("2027-12-22T10:00:00Z")).id, "joulu");
+});
+
+test("jouluteema: ASCII-kuusi mahtuu kapeaan näkymään", () => {
+  S.TREE.split("\n").forEach((l) => assert.ok(l.length <= 12, l));
+});
