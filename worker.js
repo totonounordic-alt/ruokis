@@ -116,6 +116,7 @@ function pageShell({ title, description = "", body, status = 200, sites }) {
 <meta name="color-scheme" content="light dark">
 ${RETRO_BOOT}
 <script type="application/json" id="dosSites">${dosSites}</script>
+<script src="/assets/season.js" defer></script>
 <script src="/assets/dos-prompt.js" defer></script><style>
 :root{--bg:#f2f6fc;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--text:#e2e8f0;--muted:#8a99b0;--line:#2a3852}}
@@ -154,7 +155,7 @@ function networkHome(networkId, url) {
     title,
     description: n.description || "",
     sites,
-    body: `<h1>${esc(title)}</h1><p>${esc(n.description || "")}</p>${cards}`,
+    body: `<div data-season-home><h1>${esc(title)}</h1><p>${esc(n.description || "")}</p>${cards}</div>`,
   });
 }
 
@@ -179,7 +180,7 @@ function notFoundPage(url) {
     title: "Sivua ei löydy",
     status: 404,
     sites,
-    body: `<pre aria-hidden="true">${esc(CLOCHE)}</pre>
+    body: `<pre class="cloche" aria-hidden="true">${esc(CLOCHE)}</pre>
 <p class="err">C:\\RUOKIS&gt;${esc(url.pathname.slice(1, 40).toUpperCase())}<br>Bad command or file name</p>
 <h1>Tätä sivua ei löydy</h1>
 <p>Lounas on ehkä jo syöty. Valitse toimipiste:</p>

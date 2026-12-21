@@ -23,7 +23,8 @@ kysely säilyvät, ja vanhat data-osoitteet (`/lounasdata*.json`) ohjataan `/dat
 | `scraper/update.py` | Hakee kunkin ravintolan kerran ja kirjoittaa tiedostot `data/<toimipiste>.json`. |
 | `scraper/clean.py` | Siivous ja merkintöjen tarkistus ennen julkaisua (ks. alla). |
 | `assets/logic.js` | Sivun logiikka ilman DOMia: suodattimet, haku, päivämäärät, kolikko, hinnat, URL-tila. |
-| `assets/dos-prompt.js` | Alalaidan DOS-kehote `C:\RUOKIS>_` ja konsoli (HELP, DIR, TYPE, CD, KOLIKKO, RETRO/EXIT, CLS, VER): vain sivulla jo oleva data. Kaikilla sivuilla, valintasivulla ja 404-sivulla. |
+| `assets/dos-prompt.js` | Alalaidan DOS-kehote `C:\RUOKIS>_` ja konsoli (HELP, DIR, TYPE, CD, KOLIKKO, RETRO/EXIT, CLS, VER, teeman aikana JOULU): vain sivulla jo oleva data. Kaikilla sivuilla, valintasivulla ja 404-sivulla. |
+| `assets/season.js` | Vuodenaikateema kaikille sivuille: joulu 21.12.–6.1. Suomen aikaa joka vuosi (lumisade, köynnös, tervehdys, 404-kuusi). Ei lumisadetta, jos käyttäjä on pyytänyt vähennettyä liikettä; retrossa ASCII-koristeet. Uusi teema lisätään `THEMES`-taulukkoon. |
 | `tests/` | Hyväksymistestit (ks. Testit). |
 | `index.html` | Sivu. Lukee toimipisteen asetukset `sites.json`-tiedostosta. |
 | `tools/` | Piirrosten lähteet (esim. Rantakadun aukio talvi- ja kesäversiona). |
@@ -140,3 +141,12 @@ Kuvitusten pikseliversiot (`assets/*-ega.png`) tehdään komennolla
   Compass Group, Sodexo), ja ne kuuluvat ravintoloille ja kyseisille palveluille. Jokaisen
   ravintolan lähde näkyy sivulla ja datan `source`-kentässä. Ks. [`data/README.md`](data/README.md).
 - Projekti ei ole minkään ravintolan, kauppakeskuksen tai yrityksen virallinen palvelu.
+
+## Pyhäpäivät
+
+`assets/logic.js` (`holidayFor`) tuntee Suomen pyhät ja aatot yleisellä säännöllä: kiinteät päivät
+(uusivuosi, loppiainen, vappu, itsenäisyyspäivä, jouluaatto, joulu- ja tapaninpäivä, uudenvuodenaatto),
+pääsiäiseen sidotut (pitkäperjantai, 2. pääsiäispäivä, helatorstai) sekä juhannus ja pyhäinpäivä.
+Pyhä lisätään taulukkoon `FIXED_HOLIDAYS` tai `EASTER_HOLIDAYS`. Pyhäpäivänä sivu näyttää nimen
+päivänapissa ja otsikossa, ilmoituksen listojen yläpuolella ja viikkomenun tai vakiolounaiden kortissa
+huomautuksen, ettei aukioloa ole varmistettu. Yksittäistä paikkaa ei väitetä kiinni ilman lähdettä.
