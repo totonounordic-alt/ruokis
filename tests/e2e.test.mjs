@@ -113,7 +113,9 @@ const errors = [];
 before(async () => {
   if (skip) return;
   const { chromium, devices } = require("playwright");
-  browser = await chromium.launch();
+  // ruokis.aihio.fyi paikalliseen Workeriin, jotta valintasivu (verkoston juuri) on testattavissa
+  const u = new URL(BASE);
+  browser = await chromium.launch({ args: [`--host-resolver-rules=MAP ruokis.aihio.fyi ${u.hostname}:${u.port}`] });
   const ctx = await browser.newContext({ ...devices["Pixel 7"] });
   page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
@@ -545,7 +547,7 @@ test("teema: valintasivun tervehdys ei osu otsikkoon; pyhämerkintä erottuu val
       assert.notEqual(l.color, l.bg, JSON.stringify(l));
     });
     assert.match(await p.getAttribute('.day-btn[data-day="3"]', "aria-label"), /Jouluaatto/);
-    await p.goto(BASE + "/");
+    await p.goto(`http://ruokis.aihio.fyi:${new URL(BASE).port}/`);
     await p.waitForSelector(".season-home-greeting");
     const gap = await p.evaluate(() => document.querySelector(".season-home-greeting").getBoundingClientRect().top - document.querySelector("[data-season-home] h1").getBoundingClientRect().bottom);
     assert.ok(gap >= 4, `väli ${gap}px (retro ${retro})`);
