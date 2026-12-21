@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "21.12.2026 klo 11.23",
-  "checked": "21.12.2026 klo 13.52",
+  "updated": "21.12.2026 klo 18.12",
+  "checked": "21.12.2026 klo 18.12",
   "week": "2026-W52",
-  "contentHash": "c2b7d7334a25cc70",
+  "contentHash": "4343331a0ccd62fb",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -1571,16 +1571,16 @@
           {
             "title": "Dessert",
             "diets": [
-              "G",
-              "L"
+              "M",
+              "Veg"
             ],
             "price": null,
             "parts": [
               {
-                "title": "Lime-vaniljaposset",
+                "title": "Tähtitorttu",
                 "diets": [
-                  "G",
-                  "L"
+                  "M",
+                  "Veg"
                 ]
               }
             ]

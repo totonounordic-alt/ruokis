@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "21.12.2026 klo 13.52",
-  "checked": "21.12.2026 klo 13.52",
+  "updated": "21.12.2026 klo 18.12",
+  "checked": "21.12.2026 klo 18.12",
   "week": "2026-W52",
-  "contentHash": "a5343f70c8b6b018",
+  "contentHash": "23282c88497d8a07",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1968,42 +1968,62 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Klassikkoburgerateriat",
+            "diets": [],
+            "price": "12,80 €"
+          },
+          {
+            "title": "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "Porsaan ulkofilee 12,80 € Kanan rintafilee 12,80 € Lohi 15,70 € Naudan ulkofilee 16,70 €"
+          },
+          {
+            "title": "Salaatit: Päivän lounasannos Kanaburrito sekä ranskalaiset",
+            "diets": [],
+            "price": "12,80 €"
           }
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Burgertiistai!",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "8,20 €",
+            "desc": "Kaikki Klassikkoburgerateriat € koko päivän"
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Klassikkoburgerateriat",
+            "diets": [],
+            "price": "12,80 €"
+          },
+          {
+            "title": "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "Porsaan ulkofilee 12,80 € Kanan rintafilee 12,80 € Lohi 15,70 € Naudan ulkofilee 16,70 €"
+          },
+          {
+            "title": "Salaatit: Päivän lounasannos Possun lehtipihvi maustevoilla sekä lämpimillä kasviksilla sekä cajun -ranskalaisilla",
+            "diets": [],
+            "price": "12,80 €"
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "KIINNI!",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "kind": "closed"
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "KIINNI!",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "kind": "closed"
           }
         ]
       }
