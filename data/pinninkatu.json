@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "21.12.2026 klo 09.51",
-  "checked": "21.12.2026 klo 11.23",
+  "updated": "21.12.2026 klo 13.52",
+  "checked": "21.12.2026 klo 13.52",
   "week": "2026-W52",
-  "contentHash": "ab83d35132370e8c",
+  "contentHash": "a5343f70c8b6b018",
   "restaurants": [
     {
       "id": "myllarit",
@@ -20,7 +20,7 @@
         "url": "https://www.lounaat.info/lounas/myllarit/tampere"
       },
       "info": [
-        "Klo 11-14"
+        "Klo 11-14 hintaan 49,90 € per hlö"
       ],
       "menus": {
         "0": [
@@ -1788,10 +1788,51 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
+            "title": "Samettinen Tomaattikeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Grillattu Lohi ja riisi",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Haudutettua Possua tummalla kastikkeella ja muusi",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kasvisgratiini",
+            "diets": [
+              "L"
+            ],
             "price": null,
-            "kind": "nolist"
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Monipuolinen pizza- ja hotwings buffet",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Jälkiruokana talon juustokakkua ja vaniljarahkaa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
           }
         ],
         "2": [
@@ -1804,18 +1845,48 @@
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Jouluaatto",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Ei lounasta!",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "kind": "closed"
+          },
+          {
+            "title": "Keittiö avoinna klo: 10.30- 17",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "A`la Carte-lista",
+            "diets": [],
+            "price": null
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Joulupäivä",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Ei lounasta!",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "kind": "closed"
+          },
+          {
+            "title": "Keittiö avoinna klo: 11.00-23.30",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "A´la Carte-lista",
+            "diets": [],
+            "price": null
           }
         ]
       }
