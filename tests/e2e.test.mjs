@@ -526,6 +526,33 @@ test("teema: retro ja DOS – JOULU, VER, EXIT, 404 kuusi", { skip }, async () =
   await o.ctx.close();
 });
 
+test("teema: valintasivun tervehdys ei osu otsikkoon; pyhämerkintä erottuu valitussa napissa", { skip }, async () => {
+  for (const retro of [false, true]) {
+    const { p, ctx } = await openAt("2026-12-24T10:00:00+02:00", "/ratina?paiva=to", { retro });
+    // Valittu ja valitsematon pyhämerkintä: näkyvä, väri eri kuin oma tausta
+    const labels = await p.$$eval(".day-btn .day-holiday", (els) =>
+      els.map((s) => {
+        let e = s.parentElement;
+        while (e && /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(e).backgroundColor)) e = e.parentElement;
+        const r = s.getBoundingClientRect();
+        return { color: getComputedStyle(s).color, bg: e ? getComputedStyle(e).backgroundColor : "", w: r.width, active: s.parentElement.classList.contains("active") };
+      })
+    );
+    assert.equal(labels.length, 2);
+    assert.ok(labels.some((l) => l.active));
+    labels.forEach((l) => {
+      assert.ok(l.w > 0, JSON.stringify(l));
+      assert.notEqual(l.color, l.bg, JSON.stringify(l));
+    });
+    assert.match(await p.getAttribute('.day-btn[data-day="3"]', "aria-label"), /Jouluaatto/);
+    await p.goto(BASE + "/");
+    await p.waitForSelector(".season-home-greeting");
+    const gap = await p.evaluate(() => document.querySelector(".season-home-greeting").getBoundingClientRect().top - document.querySelector("[data-season-home] h1").getBoundingClientRect().bottom);
+    assert.ok(gap >= 4, `väli ${gap}px (retro ${retro})`);
+    await ctx.close();
+  }
+});
+
 test("teema: vähennetty liike – ei lumisadetta eikä vilkkumista", { skip }, async () => {
   const { p, ctx } = await openAt("2026-12-24T10:00:00+02:00", "/ratina", { reduce: true });
   assert.equal(await p.$$eval(".season-snow", (e) => e.length), 0);

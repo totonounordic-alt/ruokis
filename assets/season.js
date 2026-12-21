@@ -75,7 +75,8 @@
     ".season-snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}" +
     ".season-greeting{margin:.9rem 0 0;font-weight:600;text-align:center}" +
     ".season-greeting .s-star{color:#b8860b;margin:0 .35rem}" +
-    ".season-home-greeting{font-weight:600;margin:-.8rem 0 1.4rem}" +
+    // Valintasivu: oma rivi otsikon alla, selvä väli (sivun p-tyyli ei saa vetää sitä otsikon päälle)
+    ".season-home-greeting{font-weight:600;line-height:1.45;margin:.55rem 0 1.4rem}" +
     ".season-art{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 1.5rem}" +
     ".season-art pre{margin-bottom:1rem}.season-tree{color:#2f7d4f}" +
     // Kortit ennallaan, vain ohut kultareunus yläreunassa
