@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "18.12.2026 klo 15.22",
-  "checked": "18.12.2026 klo 17.52",
-  "week": "2026-W51",
-  "contentHash": "9f261bc3b965b498",
+  "updated": "21.12.2026 klo 06.18",
+  "checked": "21.12.2026 klo 06.18",
+  "week": "2026-W52",
+  "contentHash": "8ae6f33d3db8ccee",
   "restaurants": [
     {
       "id": "myllarit",
@@ -19,150 +19,45 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/myllarit/tampere"
       },
-      "info": [
-        "Lounaalla joka päivä runsas & raikas salaattipöytä. jälkiruokana kahvi tai tee sekä pieni makea",
-        "Pidätämme oikeuden muuttaa lounaan raaka-aineita",
-        "Kasvispääruoat keittiöstä",
-        "Erikseen pyydettäessä",
-        "Alkuun salaattipöytä",
-        "Pääruoka pöytiin tarjoiltuna",
-        "Kahvi / tee ja jälkiruoka"
-      ],
       "menus": {
         "0": [
           {
-            "title": "Jauhelihapihvejä pippurikastikkeessa",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Tempurapaneroitua seitä ja sitruuna-tillikermaviiliä",
-            "diets": [
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Valkosipuliperunoita",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "1": [
           {
-            "title": "Possustroganoffia",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Puna-ahventa ja kananmunakastiketta",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Keitinperunoita",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": null
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "2": [
           {
-            "title": "Kaalikääryleet ja puolukkahilloa",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Lohi-katkarapu-uunipastaa",
-            "diets": [
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Perunamuusia",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "3": [
           {
-            "title": "Pulled pork",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Välimeren seitä",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Kermaperunoita",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "4": [
           {
-            "title": "Sweet chili -kanaa",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Pinaattikalaa",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Riisiä",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": null
-          },
-          {
-            "title": "Falafeleja lisukkeineen",
-            "diets": [
-              "G",
-              "Veg"
-            ],
-            "price": null
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
           }
         ]
       }
@@ -275,10 +170,11 @@
           {
             "title": "Meksikolounas",
             "diets": [
+              "PG",
               "L"
             ],
             "price": "13,70 €",
-            "desc": "Tortillatasku ylikypsällä porsaankyljellä. Tortillataskun sisällä salaattia, burgermajoneesia, Chef’s BBQ -kastiketta, Pico de Galloa ja ruohosipulia."
+            "desc": "Chili con Carne Calzone. Rapean tortillaletun välissä Salsa Rojaa, Port Salut -juustoa, salaattia, Pico de Galloa ja Fresh Mexican -kastiketta."
           },
           {
             "title": "Savujuusto-pekoniburger",
@@ -312,27 +208,25 @@
               "L"
             ],
             "price": "14,90 €",
-            "desc": "Broilerin rintafilee / porsaan lehtipihvi. Kermainen pippurikastike ja grillikasvikset."
+            "desc": "Paneroitu kana / paneroitu porsaan pihvi. Grillikasviksia ja bearnaisekastiketta."
           },
           {
-            "title": "Panchon poke",
+            "title": "Lounassalaatti",
             "diets": [
-              "PG",
-              "L"
+              "PG"
             ],
             "price": "14,50 €",
-            "desc": "Ylikypsä porsaankylki / paneroitu kana / chevre / lohi (+2,50 €). Salaattisekoitusta, yrttiöljyä, Pico de Galloa, maissiriisiä, kurkkua, marinoitua punasipulia, Chef’s Bbq, nachoja ja ruohosipulia."
+            "desc": "Kana / halloumi / lohi (+2,50 €). Salaattisekoitusta, yrttiöljyä, Pico de Galloa, kurkkua, marinoitua punasipulia, paahdettuja kurpitsansiemeniä, nachomurua ja Queso Frescoa."
           }
         ],
         "1": [
           {
             "title": "Meksikolounas",
             "diets": [
-              "PG",
               "L"
             ],
             "price": "13,70 €",
-            "desc": "Aurajuusto-pekoni Quesadilla. Rapean tortillan välissä tomaattikastiketta, Pico de Galloa, pekonimurua, Port Salut -juustoa ja aurajuustoa."
+            "desc": "Nachokana Pocket. Tortillataskun sisällä maissiriisiä, rapeaa salaattia, Pico de Galloa, burgermajoneesia ja ruohosipulia."
           },
           {
             "title": "Savujuusto-pekoniburger",
@@ -366,16 +260,15 @@
               "L"
             ],
             "price": "14,90 €",
-            "desc": "Broilerin rintafilee / porsaan lehtipihvi. Kermainen pippurikastike ja grillikasvikset."
+            "desc": "Paneroitu kana / paneroitu porsaan pihvi. Grillikasviksia ja bearnaisekastiketta."
           },
           {
-            "title": "Panchon poke",
+            "title": "Lounassalaatti",
             "diets": [
-              "PG",
-              "L"
+              "PG"
             ],
             "price": "14,50 €",
-            "desc": "Ylikypsä porsaankylki / paneroitu kana / chevre / lohi (+2,50 €). Salaattisekoitusta, yrttiöljyä, Pico de Galloa, maissiriisiä, kurkkua, marinoitua punasipulia, Chef’s Bbq, nachoja ja ruohosipulia."
+            "desc": "Kana / halloumi / lohi (+2,50 €). Salaattisekoitusta, yrttiöljyä, Pico de Galloa, kurkkua, marinoitua punasipulia, paahdettuja kurpitsansiemeniä, nachomurua ja Queso Frescoa."
           }
         ],
         "2": [
@@ -385,7 +278,7 @@
               "L"
             ],
             "price": "13,70 €",
-            "desc": "Wrap paneroidulla kanalla. Tortillan välissä paneroitua kanaa, chipotlemajoneesia, salaattia, maustekurkkua ja nachomurua."
+            "desc": "Wrap ylikypsällä porsaankyljellä. Tortillan välissä ylikypsää porsaankylkeä, chipotlemajoneesia, salaattia, maustekurkkua ja nachomurua."
           },
           {
             "title": "Savujuusto-pekoniburger",
@@ -419,16 +312,15 @@
               "L"
             ],
             "price": "14,90 €",
-            "desc": "Broilerin rintafilee / porsaan lehtipihvi. Kermainen pippurikastike ja grillikasvikset."
+            "desc": "Paneroitu kana / paneroitu porsaan pihvi. Grillikasviksia ja bearnaisekastiketta."
           },
           {
-            "title": "Panchon poke",
+            "title": "Lounassalaatti",
             "diets": [
-              "PG",
-              "L"
+              "PG"
             ],
             "price": "14,50 €",
-            "desc": "Ylikypsä porsaankylki / paneroitu kana / chevre / lohi (+2,50 €). Salaattisekoitusta, yrttiöljyä, Pico de Galloa, maissiriisiä, kurkkua, marinoitua punasipulia, Chef’s Bbq, nachoja ja ruohosipulia."
+            "desc": "Kana / halloumi / lohi (+2,50 €). Salaattisekoitusta, yrttiöljyä, Pico de Galloa, kurkkua, marinoitua punasipulia, paahdettuja kurpitsansiemeniä, nachomurua ja Queso Frescoa."
           }
         ],
         "3": [
@@ -439,7 +331,7 @@
               "L"
             ],
             "price": "13,70 €",
-            "desc": "Chili con Carne Burrito. Tortillan sisällä maissiriisiä, Pico de Galloa, nachomurua ja lämmintä juustokastiketta. Päällä Fresh Mexican -kastiketta ja Salsa Rojaa."
+            "desc": "Nachokana Burrito. Tortillan sisällä sipuli-paprikapaistosta ja lämmintä juustokastiketta. Päällä Fresh Mexican -kastiketta ja Pico de Galloa."
           },
           {
             "title": "Savujuusto-pekoniburger",
@@ -473,16 +365,15 @@
               "L"
             ],
             "price": "14,90 €",
-            "desc": "Broilerin rintafilee / porsaan lehtipihvi. Kermainen pippurikastike ja grillikasvikset."
+            "desc": "Paneroitu kana / paneroitu porsaan pihvi. Grillikasviksia ja bearnaisekastiketta."
           },
           {
-            "title": "Panchon poke",
+            "title": "Lounassalaatti",
             "diets": [
-              "PG",
-              "L"
+              "PG"
             ],
             "price": "14,50 €",
-            "desc": "Ylikypsä porsaankylki / paneroitu kana / chevre / lohi (+2,50 €). Salaattisekoitusta, yrttiöljyä, Pico de Galloa, maissiriisiä, kurkkua, marinoitua punasipulia, Chef’s Bbq, nachoja ja ruohosipulia."
+            "desc": "Kana / halloumi / lohi (+2,50 €). Salaattisekoitusta, yrttiöljyä, Pico de Galloa, kurkkua, marinoitua punasipulia, paahdettuja kurpitsansiemeniä, nachomurua ja Queso Frescoa."
           }
         ],
         "4": [
@@ -493,7 +384,10 @@
               "L"
             ],
             "price": "13,70 €",
-            "desc": "Bocadillo paneroidulla kanalla. Rapean leivän päällä salaattia, Salsa Rojaa, lämmintä juustokastiketta, Pico de Galloa ja ruohosipulia."
+            "desc": "Halloumi Bocadillo. Rapean leivän päällä salaattia, Salsa Rojaa, Talon majoneesia, Pico de Galloa ja ruohosipulia.",
+            "derived": [
+              "K"
+            ]
           },
           {
             "title": "Savujuusto-pekoniburger",
@@ -527,16 +421,15 @@
               "L"
             ],
             "price": "14,90 €",
-            "desc": "Broilerin rintafilee / porsaan lehtipihvi. Kermainen pippurikastike ja grillikasvikset."
+            "desc": "Paneroitu kana / paneroitu porsaan pihvi. Grillikasviksia ja bearnaisekastiketta."
           },
           {
-            "title": "Panchon poke",
+            "title": "Lounassalaatti",
             "diets": [
-              "PG",
-              "L"
+              "PG"
             ],
             "price": "14,50 €",
-            "desc": "Ylikypsä porsaankylki / paneroitu kana / chevre / lohi (+2,50 €). Salaattisekoitusta, yrttiöljyä, Pico de Galloa, maissiriisiä, kurkkua, marinoitua punasipulia, Chef’s Bbq, nachoja ja ruohosipulia."
+            "desc": "Kana / halloumi / lohi (+2,50 €). Salaattisekoitusta, yrttiöljyä, Pico de Galloa, kurkkua, marinoitua punasipulia, paahdettuja kurpitsansiemeniä, nachomurua ja Queso Frescoa."
           }
         ]
       }
@@ -716,95 +609,42 @@
       "menus": {
         "0": [
           {
-            "title": "Jauhelihakeittoa",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": null
-          },
-          {
-            "title": "Päivän kasviskeittoa",
-            "diets": [
-              "G",
-              "L"
-            ],
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
             "price": null,
-            "derived": [
-              "K"
-            ]
+            "kind": "nolist"
           }
         ],
         "1": [
           {
-            "title": "Kanakeittoa",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Päivän kasviskeittoa",
-            "diets": [
-              "G",
-              "L"
-            ],
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
             "price": null,
-            "derived": [
-              "K"
-            ]
+            "kind": "nolist"
           }
         ],
         "2": [
           {
-            "title": "Kermaista lohikeittoa ja tilliä",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Päivän kasviskeittoa",
-            "diets": [
-              "G",
-              "L"
-            ],
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
             "price": null,
-            "derived": [
-              "K"
-            ]
+            "kind": "nolist"
           }
         ],
         "3": [
           {
-            "title": "Hernekeittoa L, G ja jälkkäriä",
-            "diets": [
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Päivän kasviskeittoa",
-            "diets": [
-              "G",
-              "L"
-            ],
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
             "price": null,
-            "derived": [
-              "K"
-            ]
+            "kind": "nolist"
           }
         ],
         "4": [
           {
-            "title": "Porkkanasosekeittoa",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
           }
         ]
       }
@@ -988,7 +828,7 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Linssi-juureslasagnettea",
+                "title": "Vebabbia jalopeno-tomaattikastikkeessa ja riisiä",
                 "diets": [
                   "M"
                 ],
@@ -1001,14 +841,14 @@
           {
             "title": "Lounas",
             "diets": [
-              "L"
+              "M"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Rapeaksi paistettua kalaa (3kpl/ann), persilja-kermaviilikastiketta ja perunaa",
+                "title": "Jauhelihakastiketta ja Paahdettua perunaa",
                 "diets": [
-                  "L"
+                  "M"
                 ]
               }
             ]
@@ -1016,18 +856,15 @@
           {
             "title": "Lounas",
             "diets": [
-              "G",
               "M"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Yrttipaahdettua broileria 1kpl/annos, EXTRA",
+                "title": "Broilernugetteja (7kpl/ann), srirachamajoneesia ja paahdettua perunaa",
                 "diets": [
-                  "G",
                   "M"
-                ],
-                "price": "2,50 €"
+                ]
               }
             ]
           },
@@ -1040,11 +877,22 @@
             "price": "8,50 €",
             "parts": [
               {
-                "title": "Juuressosekeittoa ja Napas",
+                "title": "Paahdettua paprikakeittoa ja Napas",
                 "diets": [
                   "G",
                   "M"
                 ]
+              }
+            ]
+          },
+          {
+            "title": "Lounassalaatti",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Take Away salaatti",
+                "diets": []
               }
             ]
           },
@@ -1056,7 +904,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Take away Lounaspatonki",
+                "title": "Lounaspatonki",
                 "diets": [
                   "M"
                 ]
@@ -1065,16 +913,12 @@
           },
           {
             "title": "Jälkiruoka",
-            "diets": [
-              "G"
-            ],
+            "diets": [],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Mariannemousse",
-                "diets": [
-                  "G"
-                ]
+                "title": "Mariannemoussea",
+                "diets": []
               }
             ]
           }
@@ -1089,7 +933,7 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Soija-maapähkinä ratatouillea Keitettyä riisiä",
+                "title": "Bataattia ja lehtikaalia maapähkinäkastikkeessa ja paahdettua perunaa",
                 "diets": [
                   "G",
                   "M"
@@ -1103,15 +947,13 @@
           {
             "title": "Lounas",
             "diets": [
-              "G",
               "L"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Smetanaista-lihapataa ja\nKeitettyjä perunoita",
+                "title": "Pollo limonello-pastavuokaa",
                 "diets": [
-                  "G",
                   "L"
                 ]
               }
@@ -1120,16 +962,14 @@
           {
             "title": "Lounas",
             "diets": [
-              "G",
-              "M"
+              "L"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Broileri wok ja riisiä",
+                "title": "Kalapuikkoja (6kpl/ann), Tartar kastiketta ja perunaa",
                 "diets": [
-                  "G",
-                  "M"
+                  "L"
                 ]
               }
             ]
@@ -1143,11 +983,22 @@
             "price": "8,50 €",
             "parts": [
               {
-                "title": "Tomaatti-chili-korianterikeittoa ja Napas",
+                "title": "Parsakaalisosekeittoa ja Napas",
                 "diets": [
                   "G",
                   "M"
                 ]
+              }
+            ]
+          },
+          {
+            "title": "Lounassalaatti",
+            "diets": [],
+            "price": null,
+            "parts": [
+              {
+                "title": "Take Away salaatti",
+                "diets": []
               }
             ]
           },
@@ -1159,7 +1010,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Take away Lounaspatonki",
+                "title": "Lounaspatonki",
                 "diets": [
                   "M"
                 ]
@@ -1169,13 +1020,15 @@
           {
             "title": "Jälkiruoka",
             "diets": [
+              "G",
               "L"
             ],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Puolukkarahkapiirakka",
+                "title": "Persikka-ananassmoothieta",
                 "diets": [
+                  "G",
                   "L"
                 ]
               }
@@ -1184,306 +1037,39 @@
         ],
         "2": [
           {
-            "title": "Vegaani lounas",
-            "diets": [
-              "M"
-            ],
-            "price": "9,60 €",
-            "parts": [
-              {
-                "title": "Chilipaahdettua myskikurpitsaa, papuja ja riisiä, hummusta ja paahdettuja maapähkinöitä",
-                "diets": [
-                  "M"
-                ],
-                "derived": [
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "9,60 €",
-            "parts": [
-              {
-                "title": "Broileri Wok Seoul ja riisiä",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "L"
-            ],
-            "price": "9,60 €",
-            "parts": [
-              {
-                "title": "Day by Chief",
-                "diets": [
-                  "L"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Keitto-vegaani",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": "8,50 €",
-            "parts": [
-              {
-                "title": "Kevätsipuli-perunasosekeittoa ja Napas",
-                "diets": [
-                  "G",
-                  "M"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounaspatonki",
-            "diets": [
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Take away Lounaspatonki",
-                "diets": [
-                  "L"
-                ]
-              }
-            ]
-          },
-          {
             "title": "Jälkiruoka",
-            "diets": [
-              "L"
-            ],
+            "diets": [],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Puolukkarahkapiirakka",
-                "diets": [
-                  "L"
-                ]
+                "title": "SULJETTU",
+                "diets": []
               }
             ]
           }
         ],
         "3": [
           {
-            "title": "Vegaani lounas",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": "9,60 €",
-            "parts": [
-              {
-                "title": "Butter tofua ja riisiä",
-                "diets": [
-                  "G",
-                  "M"
-                ],
-                "derived": [
-                  "K"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "9,60 €",
-            "parts": [
-              {
-                "title": "Lohipyörykät 6kpl/annos, tartar-kastiketta ja perunaa",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "9,60 €",
-            "parts": [
-              {
-                "title": "Kebabkiusausta\njalopenoja",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Keitto-vegaani",
-            "diets": [
-              "M"
-            ],
-            "price": "8,50 €",
-            "parts": [
-              {
-                "title": "Intialaista kasviskeittoa ja Napas",
-                "diets": [
-                  "M"
-                ],
-                "derived": [
-                  "K"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounaspatonki",
-            "diets": [
-              "M"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Take away Lounaspatonki",
-                "diets": [
-                  "M"
-                ]
-              }
-            ]
-          },
-          {
             "title": "Jälkiruoka",
-            "diets": [
-              "G",
-              "L"
-            ],
+            "diets": [],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Vadelmarahka",
-                "diets": [
-                  "G",
-                  "L"
-                ]
+                "title": "SULJETTU",
+                "diets": []
               }
             ]
           }
         ],
         "4": [
           {
-            "title": "Vegaani lounas",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": "9,60 €",
-            "parts": [
-              {
-                "title": "Soija-kaalilaatikkoa, puolukkasurvosta ja perunaa",
-                "diets": [
-                  "G",
-                  "M"
-                ],
-                "derived": [
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "L"
-            ],
-            "price": "9,60 €",
-            "parts": [
-              {
-                "title": "Broilerilasagnettea",
-                "diets": [
-                  "L"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "L"
-            ],
-            "price": "9,60 €",
-            "parts": [
-              {
-                "title": "Jauhelihapihvejä (2kpl ann)\nBbq-kastiketta ja\nKeitettyjä perunoita",
-                "diets": [
-                  "L"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Keitto-vegaani",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": "8,50 €",
-            "parts": [
-              {
-                "title": "Porkkanasosekeittoa ja Napas",
-                "diets": [
-                  "G",
-                  "M"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounaspatonki",
-            "diets": [
-              "M"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Take away Lounaspatonki",
-                "diets": [
-                  "M"
-                ]
-              }
-            ]
-          },
-          {
             "title": "Jälkiruoka",
-            "diets": [
-              "G",
-              "VL"
-            ],
+            "diets": [],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Mustaherukka-valkosuklaamousse",
-                "diets": [
-                  "G",
-                  "VL"
-                ]
+                "title": "SULJETTU",
+                "diets": []
               }
             ]
           }
@@ -1734,59 +1320,18 @@
         ],
         "3": [
           {
-            "title": "Metsäsieni-kanarieskatasku",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "13,90 €",
-            "desc": "Pariloidun potturieskan kera salaattia, kotimaista kananpoikaa ja kermaista metsäsienimuhennosta."
-          },
-          {
-            "title": "Pyttipannu paikallisesta peuramakkarasta parilla munalla",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "13,90 €",
-            "desc": "."
-          },
-          {
-            "title": "Los pollos grillikanaa avotuligrillistä",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "13,90 €",
-            "desc": "Tuore buffalo-mozzarellaa & tomaatti-sipulisalaattia, uuniperunaa voikastikkeella ja paahdettu lintuliemi"
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "4": [
           {
-            "title": "Los pollos grillikanaa avotuligrillistä",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "13,90 €",
-            "desc": "Valkosipulilla ja oreganolla maustetut perunat, salaattimix, pikkelöityä sipulia, tzatzikia ja paahdettu lintuliemi."
-          },
-          {
-            "title": "Suppilovahvero-kanapasta",
-            "diets": [
-              "L"
-            ],
-            "price": "13,90 €",
-            "desc": "Pastaa ja grillikanaa kermaisen suppilovahverokastikkeen ja rucolan kera"
-          },
-          {
-            "title": "Keittiömestarin kanatasku",
-            "diets": [
-              "PG",
-              "L"
-            ],
-            "price": "13,90 €",
-            "desc": "Pariloidun ohutrieskan kera salaattia ja kotimaista kananpoikaa, salaattia, aiolia, sinihomejuustoa ja paistettua pekonia."
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
           }
         ]
       }
@@ -1808,7 +1353,7 @@
       "menus": {
         "0": [
           {
-            "title": "Parmesanbroileria",
+            "title": "Pyttipannu",
             "diets": [
               "G",
               "L"
@@ -1816,9 +1361,9 @@
             "price": "14,00 €"
           },
           {
-            "title": "Tofubowl vgn",
+            "title": "Halloumiburger",
             "diets": [
-              "G"
+              "VL"
             ],
             "price": "14,00 €",
             "derived": [
@@ -1826,7 +1371,7 @@
             ]
           },
           {
-            "title": "Metsäsienikeitto",
+            "title": "Purjo-perunasosekeitto",
             "diets": [
               "G",
               "L"
@@ -1834,7 +1379,7 @@
             "price": "8,80 €"
           },
           {
-            "title": "Pariloitua lohta",
+            "title": "Porsaanleike",
             "diets": [
               "G",
               "L"
@@ -1844,29 +1389,29 @@
         ],
         "1": [
           {
-            "title": "Pasta bolognese",
-            "diets": [
-              "L"
-            ],
-            "price": "14,00 €"
-          },
-          {
-            "title": "Bataatti-pinaatticurry vgn",
-            "diets": [
-              "G"
-            ],
-            "price": "14,00 €"
-          },
-          {
-            "title": "Palsternakkakeitto",
+            "title": "Chipotlebroileria",
             "diets": [
               "G",
               "L"
             ],
+            "price": "14,00 €"
+          },
+          {
+            "title": "Lohipasta",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €"
+          },
+          {
+            "title": "Linssikeitto vgn",
+            "diets": [
+              "G"
+            ],
             "price": "8,80 €"
           },
           {
-            "title": "Pariloitua lohta",
+            "title": "Porsaanleike",
             "diets": [
               "G",
               "L"
@@ -1876,30 +1421,32 @@
         ],
         "2": [
           {
-            "title": "Jambalaya",
+            "title": "Pannupihvi",
             "diets": [
-              "G",
-              "M"
+              "L"
             ],
             "price": "14,00 €"
           },
           {
-            "title": "Kukkakaalipyörykät vgn",
-            "diets": [],
-            "price": "14,00 €"
-          },
-          {
-            "title": "Tofu-kookoskeitto vgn",
+            "title": "Kasvisburger",
             "diets": [
-              "G"
+              "L"
             ],
-            "price": "8,80 €",
+            "price": "14,00 €",
             "derived": [
               "K"
             ]
           },
           {
-            "title": "Pariloitua lohta",
+            "title": "Tomaattikeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "8,80 €"
+          },
+          {
+            "title": "Porsaanleike",
             "diets": [
               "G",
               "L"
@@ -1909,148 +1456,23 @@
         ],
         "3": [
           {
-            "title": "Joululounas",
+            "title": "Suljettu",
             "diets": [],
-            "price": "16,50 €"
+            "price": null,
+            "kind": "closed"
           },
           {
-            "title": "Perunalaatikko",
-            "diets": [
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Kinkku",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": null
-          },
-          {
-            "title": "Porkkanalaatikko",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Kalkkuna",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": null
-          },
-          {
-            "title": "Lanttulaatikko",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Pähkinäinen linssimureke vgn, tarjoillaan keittiöstä",
-            "diets": [
-              "G"
-            ],
-            "price": null
-          },
-          {
-            "title": "Punaviinikastike",
-            "diets": [
-              "G",
-              "M"
-            ],
-            "price": null
-          },
-          {
-            "title": "Vihersalaatti vgn",
-            "diets": [
-              "G"
-            ],
-            "price": null
-          },
-          {
-            "title": "Rosolli vgn",
-            "diets": [
-              "G"
-            ],
-            "price": null
-          },
-          {
-            "title": "Sinappisilli",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Punakaali vgn",
-            "diets": [
-              "G"
-            ],
-            "price": null
-          },
-          {
-            "title": "Karpalo-omenasalaatti vgn",
-            "diets": [
-              "G"
-            ],
-            "price": null
-          },
-          {
-            "title": "Hedelmäsalaatti vgn",
-            "diets": [
-              "G"
-            ],
-            "price": null
-          },
-          {
-            "title": "Leivät ja levitteet",
-            "diets": [],
-            "price": null
-          },
-          {
-            "title": "Kahvi / tee / glögi",
+            "title": "Hyvää joulua",
             "diets": [],
             "price": null
           }
         ],
         "4": [
           {
-            "title": "Fish and chips",
-            "diets": [
-              "L"
-            ],
-            "price": "14,00 €"
-          },
-          {
-            "title": "Feta-pinaattipasta",
-            "diets": [
-              "L"
-            ],
-            "price": "14,00 €"
-          },
-          {
-            "title": "Punajuurikeitto ja piparjuurikermaa",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "8,80 €"
-          },
-          {
-            "title": "Pariloitua lohta",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "16,50 €"
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
           }
         ]
       }
@@ -2084,11 +1506,35 @@
           },
           {
             "title": "So good buffet",
-            "diets": [],
+            "diets": [
+              "L"
+            ],
             "price": "13,50 €",
             "parts": [
               {
-                "title": "Rapeaa kanaa - Crispy chicken",
+                "title": "Kanaa Kiovan tapaan",
+                "diets": [
+                  "L"
+                ]
+              },
+              {
+                "title": "Yrttijogurttia",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Paahdettua perunaa",
+                "diets": [
+                  "G",
+                  "L",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Pyttipannua ja paistettu kananmuna",
                 "diets": [
                   "G",
                   "L",
@@ -2096,34 +1542,16 @@
                 ]
               },
               {
-                "title": "Tomaattimajoneesia aurinkokuivatusta tomaatista",
-                "diets": [
-                  "G",
-                  "L",
-                  "M"
-                ]
-              },
-              {
-                "title": "Murskattua juustoperunaa",
+                "title": "Butter Mifua",
                 "diets": [
                   "G",
                   "L"
                 ]
               },
               {
-                "title": "Kermaista savuporokiusausta",
+                "title": "Riisiä ja kotimaista kauraa",
                 "diets": [
                   "G",
-                  "L"
-                ]
-              },
-              {
-                "title": "Bolognesekastiketta Unlimited® jauhismurusta",
-                "diets": []
-              },
-              {
-                "title": "Rigatonipastaa",
-                "diets": [
                   "L",
                   "M",
                   "Veg"
@@ -2134,15 +1562,13 @@
           {
             "title": "So sweet jälkiruoka sisältyy lounaaseen",
             "diets": [
-              "G",
               "L"
             ],
             "price": null,
             "parts": [
               {
-                "title": "Omena-kanelirahkaa",
+                "title": "Joulutorttu",
                 "diets": [
-                  "G",
                   "L"
                 ]
               }
@@ -2163,14 +1589,19 @@
           },
           {
             "title": "So good buffet",
-            "diets": [
-              "L"
-            ],
+            "diets": [],
             "price": "13,50 €",
             "parts": [
               {
-                "title": "Lihapullia BBQ ja cheddarkastikkeessa",
+                "title": "Lihapullia ja fetaa",
                 "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Mintulla maustettua tzatzikia",
+                "diets": [
+                  "G",
                   "L"
                 ]
               },
@@ -2184,18 +1615,18 @@
                 ]
               },
               {
-                "title": "Broileri Nacho platter",
+                "title": "Kalkkuna- aurajuustopiirakkaa",
                 "diets": [
-                  "G",
                   "L"
                 ]
               },
               {
-                "title": "Härkis iskender ja tuoretta korianteria",
+                "title": "Kasvislasagnea",
                 "diets": [
-                  "L",
-                  "M",
-                  "Veg"
+                  "L"
+                ],
+                "derived": [
+                  "K"
                 ]
               }
             ]
@@ -2208,7 +1639,7 @@
             "price": null,
             "parts": [
               {
-                "title": "Puolukka-kauraherkkua",
+                "title": "Jouluinen piparirahka",
                 "diets": [
                   "L"
                 ]
@@ -2225,28 +1656,16 @@
               {
                 "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
                 "diets": []
-              },
-              {
-                "title": "Punajuuri-rosmariinikeitto G,L,VS",
-                "diets": []
               }
             ]
           },
           {
             "title": "So good buffet",
-            "diets": [
-              "L"
-            ],
+            "diets": [],
             "price": "13,50 €",
             "parts": [
               {
-                "title": "Parmesan paneroitua puna-ahventa",
-                "diets": [
-                  "L"
-                ]
-              },
-              {
-                "title": "Hummerimajoneesia",
+                "title": "Paahdettua broileria mustapippurikastikkeella",
                 "diets": [
                   "G",
                   "L",
@@ -2254,20 +1673,23 @@
                 ]
               },
               {
-                "title": "Muhennettua tilliperunaa",
+                "title": "Paahdettua perunaa",
                 "diets": [
                   "G",
-                  "L"
+                  "L",
+                  "M",
+                  "Veg"
                 ]
               },
               {
-                "title": "Kermaista meetwurstipastaa",
-                "diets": [
-                  "L"
+                "title": "Kasvispyöryköitä",
+                "diets": [],
+                "derived": [
+                  "K"
                 ]
               },
               {
-                "title": "Italialaisia kasvispyöryköitä",
+                "title": "Aiolia",
                 "diets": [
                   "G",
                   "L",
@@ -2282,204 +1704,6 @@
                   "L",
                   "M",
                   "Veg"
-                ]
-              },
-              {
-                "title": "Yrttimajoneesikastiketta",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "So sweet jälkiruoka sisältyy lounaaseen",
-            "diets": [
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Toscapiirakkaa",
-                "diets": [
-                  "L"
-                ]
-              }
-            ]
-          }
-        ],
-        "3": [
-          {
-            "title": "So warm kasviskeitto",
-            "diets": [],
-            "price": null,
-            "parts": [
-              {
-                "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
-                "diets": []
-              },
-              {
-                "title": "Punajuuri-rosmariinikeitto G,L,VS",
-                "diets": []
-              }
-            ]
-          },
-          {
-            "title": "So good buffet",
-            "diets": [
-              "L"
-            ],
-            "price": "13,50 €",
-            "parts": [
-              {
-                "title": "Tuorejuustotäytteisiä kirjolohipihvejä",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              },
-              {
-                "title": "Ruohosipuli-tillijogurttia",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              },
-              {
-                "title": "Paahdettua perunaa",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              },
-              {
-                "title": "Kebablihaa lempeän tulisessa kastikkeessa",
-                "diets": [
-                  "G",
-                  "L",
-                  "M"
-                ]
-              },
-              {
-                "title": "Turkkilaista jogurttia",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              },
-              {
-                "title": "Riisiä",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              },
-              {
-                "title": "Paistettua tofua ja srirachamajoneesia",
-                "diets": [
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "So sweet jälkiruoka sisältyy lounaaseen",
-            "diets": [
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Å11 hätävaraa",
-                "diets": [
-                  "L"
-                ]
-              }
-            ]
-          }
-        ],
-        "4": [
-          {
-            "title": "So warm kasviskeitto",
-            "diets": [],
-            "price": null,
-            "parts": [
-              {
-                "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
-                "diets": []
-              },
-              {
-                "title": "Peruna-purjokeitto",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "So good buffet",
-            "diets": [
-              "G"
-            ],
-            "price": "13,50 €",
-            "parts": [
-              {
-                "title": "Paahdettua broilerin fileetä",
-                "diets": [
-                  "G",
-                  "L",
-                  "M"
-                ]
-              },
-              {
-                "title": "Bearnaisekastiketta",
-                "diets": [
-                  "G"
-                ]
-              },
-              {
-                "title": "Lohkoperunoita",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              },
-              {
-                "title": "Makkaravalikoima ja sinappia",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              },
-              {
-                "title": "Å11 kasvispihvejä",
-                "diets": [
-                  "G",
-                  "L"
-                ],
-                "derived": [
-                  "K"
-                ]
-              },
-              {
-                "title": "Basilika-valkosipulijogurttikastiketta",
-                "diets": [
-                  "G",
-                  "L"
                 ]
               }
             ]
@@ -2501,6 +1725,22 @@
               }
             ]
           }
+        ],
+        "3": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
+          }
+        ],
+        "4": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
+          }
         ]
       }
     },
@@ -2519,13 +1759,12 @@
         "url": "https://www.lounaat.info/lounas/semafori/tampere"
       },
       "info": [
-        "Lounasbuffetin hinta 13,80 €.",
-        "Monipuolinen pizza- ja hotwings buffet"
+        "Lounasbuffetin hinta 13,80 €."
       ],
       "menus": {
         "0": [
           {
-            "title": "Samettinen Kasvissosekeitto",
+            "title": "Kirkas Katkarapukeitto",
             "diets": [
               "G",
               "L"
@@ -2533,7 +1772,7 @@
             "price": null
           },
           {
-            "title": "Mausteinen Tandooripossu ja riisi",
+            "title": "Mamma Rosan Lihapullat Tomaattikastikkeessa ja muusi",
             "diets": [
               "G",
               "L"
@@ -2541,14 +1780,7 @@
             "price": null
           },
           {
-            "title": "Talon Jauhelihalasagne",
-            "diets": [
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Värikkäät Kasvikset pestolla",
+            "title": "Paneroitu Kanan Sisäfilee ja riisi",
             "diets": [
               "G",
               "L"
@@ -2556,163 +1788,9 @@
             "price": null
           },
           {
-            "title": "Jälkiruokana talon porkkanakakkua ja marjajogurttia",
+            "title": "Kasvisvuoka",
             "diets": [
               "G",
-              "L"
-            ],
-            "price": null
-          }
-        ],
-        "1": [
-          {
-            "title": "Chili-Nuudelikeitto",
-            "diets": [
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Kreikkalainen Jauheliha-Fetamureke & bulgur",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Pulled Pork Tortillat",
-            "diets": [
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Kesäkurpitsa-Kasvispaistos",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Jälkiruokana vaniljapannacotta ja kääretorttua",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          }
-        ],
-        "2": [
-          {
-            "title": "Pinaattikeitto ja keitetty kanamuna",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Savulohi-Riisinuudeliwokki",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Uuniperunat tulisella jauhelihatäytteellä",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Kauden kasvikset",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Jälkiruokana banaanikakkua ja suklaavanukasta",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          }
-        ],
-        "3": [
-          {
-            "title": "Hernekeitto ja pannari",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Perinteinen Maalaispaisti",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Pasta Di Pollo",
-            "diets": [
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Sipulirenkaat ja chilimajoneesi",
-            "diets": [
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Jälkiruokana pannari ja kermavaahto&hillo",
-            "diets": [
-              "L"
-            ],
-            "price": null
-          }
-        ],
-        "4": [
-          {
-            "title": "Kirkas Lohikeitto",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Talon Lehtipihvi kolmenpippurinkastikkeella ja muusi",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Igorinkana ja riisi",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null
-          },
-          {
-            "title": "Talon Kasvispihvit ja minttujogurttia",
-            "diets": [
               "L"
             ],
             "price": null,
@@ -2721,12 +1799,48 @@
             ]
           },
           {
-            "title": "Jälkiruokana vaniljapannacotta",
+            "title": "Monipuolinen pizza- ja hotwings buffet",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Jälkiruokana joulutortut",
             "diets": [
-              "G",
               "L"
             ],
             "price": null
+          }
+        ],
+        "1": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
+          }
+        ],
+        "2": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
+          }
+        ],
+        "3": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
+          }
+        ],
+        "4": [
+          {
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
+            "price": null,
+            "kind": "nolist"
           }
         ]
       }
@@ -2751,404 +1865,42 @@
       "menus": {
         "0": [
           {
-            "title": "Vegaaninen lounas",
-            "diets": [
-              "G",
-              "L",
-              "M",
-              "Veg"
-            ],
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
             "price": null,
-            "parts": [
-              {
-                "title": "Luomutofua ja kasviksia teriyakikastikkeessa",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              },
-              {
-                "title": "Tummaa riisiä",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "L",
-              "M"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Chilillä maustettua jauhelihapataa",
-                "diets": [
-                  "L",
-                  "M"
-                ]
-              },
-              {
-                "title": "Paahdettua perunaa",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Kalamurekepihvejä",
-                "diets": [
-                  "G",
-                  "L",
-                  "M"
-                ]
-              },
-              {
-                "title": "Ruohosipulijogurttia",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              },
-              {
-                "title": "Paahdettua perunaa",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
+            "kind": "nolist"
           }
         ],
         "1": [
           {
-            "title": "Vegaaninen lounas",
-            "diets": [
-              "G",
-              "L",
-              "M",
-              "Veg"
-            ],
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
             "price": null,
-            "parts": [
-              {
-                "title": "Meksikolaista soijarouheriisi-vuokaa",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Broileria currykastikkeessa",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              },
-              {
-                "title": "Tummaa riisiä",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Pekoni-juustokuorrutettua uunimakkaraa",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              },
-              {
-                "title": "Dijon-perunamuusia",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              }
-            ]
+            "kind": "nolist"
           }
         ],
         "2": [
           {
-            "title": "Vegaaninen lounas",
-            "diets": [
-              "L",
-              "M",
-              "Veg"
-            ],
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
             "price": null,
-            "parts": [
-              {
-                "title": "Kasvisbolognese-pastavuokaa",
-                "diets": [
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Kylmäsavulohikiusausta",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Jauhelihakebakoita",
-                "diets": [
-                  "L",
-                  "M"
-                ]
-              },
-              {
-                "title": "Chili-kermaviilikastiketta",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              },
-              {
-                "title": "Paahdettua perunaa",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
+            "kind": "nolist"
           }
         ],
         "3": [
           {
-            "title": "Vegaaninen lounas",
-            "diets": [
-              "L",
-              "M",
-              "Veg"
-            ],
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "diets": [],
             "price": null,
-            "parts": [
-              {
-                "title": "Kanatonta pinaattikasvispataa",
-                "diets": [
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              },
-              {
-                "title": "Tummaa riisiä",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Kasvislounas",
-            "diets": [
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Pinaattiohukaisia 3 kpl annos/ extra kpl",
-                "diets": [
-                  "L"
-                ],
-                "derived": [
-                  "K"
-                ]
-              },
-              {
-                "title": "Hillottua puolukkaa",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Rapeita kalapuikkoja 5 kpl annos/ extra kpl",
-                "diets": [
-                  "L",
-                  "M"
-                ]
-              },
-              {
-                "title": "Tartarjogurttia",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              }
-            ]
+            "kind": "nolist"
           }
         ],
         "4": [
           {
-            "title": "Vegaaninen lounas",
-            "diets": [
-              "G",
-              "L",
-              "M",
-              "Veg"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Punajuurikroketteja 6 kpl annos / extra kpl",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              },
-              {
-                "title": "Tzatsikia",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              },
-              {
-                "title": "Tummaa riisiä",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Tandoorikanaa jogurttikastikkeessa",
-                "diets": [
-                  "G",
-                  "L"
-                ]
-              },
-              {
-                "title": "Tummaa riisiä",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Lounas",
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
             "price": null,
-            "parts": [
-              {
-                "title": "Keitettyjä perunoita",
-                "diets": [
-                  "G",
-                  "L",
-                  "M",
-                  "Veg"
-                ]
-              },
-              {
-                "title": "Kalapuikkoja 5 kpl annos/ extra kpl",
-                "diets": []
-              }
-            ]
+            "kind": "nolist"
           }
         ]
       }
@@ -3170,82 +1922,42 @@
       "menus": {
         "0": [
           {
-            "title": "Klassikkoburgerateriat",
-            "diets": [],
-            "price": "12,80 €"
-          },
-          {
-            "title": "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:",
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
             "price": null,
-            "desc": "Porsaan ulkofilee 12,80 € Kanan rintafilee 12,80 € Lohi 15,70 € Naudan ulkofilee 16,70 €"
-          },
-          {
-            "title": "Salaatit: Päivän lounasannos Lohiburger sekä ranskalaiset",
-            "diets": [],
-            "price": "12,80 €"
+            "kind": "nolist"
           }
         ],
         "1": [
           {
-            "title": "Burgertiistai!",
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
-            "price": "8,20 €",
-            "desc": "Kaikki Klassikkoburgerateriat € koko päivän"
+            "price": null,
+            "kind": "nolist"
           }
         ],
         "2": [
           {
-            "title": "Klassikkoburgerateriat",
-            "diets": [],
-            "price": "12,80 €"
-          },
-          {
-            "title": "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:",
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
             "price": null,
-            "desc": "Porsaan ulkofilee 12,80 € Kanan rintafilee 12,80 € Lohi 15,70 € Naudan ulkofilee 16,70 €"
-          },
-          {
-            "title": "Salaatit: Päivän lounasannos Jauhelihaburrito sekä ranskalaiset",
-            "diets": [],
-            "price": "12,80 €"
+            "kind": "nolist"
           }
         ],
         "3": [
           {
-            "title": "Klassikkoburgerateriat",
-            "diets": [],
-            "price": "12,80 €"
-          },
-          {
-            "title": "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:",
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
             "price": null,
-            "desc": "Porsaan ulkofilee 12,80 € Kanan rintafilee 12,80 € Lohi 15,70 € Naudan ulkofilee 16,70 €"
-          },
-          {
-            "title": "Salaatit: Päivän lounasannos Pippuriburger karamellisoidulla sipulilla sekä savupaprikalohkoperunat",
-            "diets": [],
-            "price": "12,80 €"
+            "kind": "nolist"
           }
         ],
         "4": [
           {
-            "title": "Klassikkoburgerateriat",
-            "diets": [],
-            "price": "12,80 €"
-          },
-          {
-            "title": "Lounaspihvit valitsemallasi kastikkeella ja lisukkeella:",
+            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
             "diets": [],
             "price": null,
-            "desc": "Porsaan ulkofilee 12,80 € Kanan rintafilee 12,80 € Lohi 15,70 € Naudan ulkofilee 16,70 €"
-          },
-          {
-            "title": "Salaatit: Päivän lounasannos Buffalopossua lämpimillä kasviksilla sekä ranskalaiset",
-            "diets": [],
-            "price": "12,80 €"
+            "kind": "nolist"
           }
         ]
       }
@@ -4177,11 +2889,6 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän Spätzle; Herkkusienikastikkeella",
-            "diets": [],
-            "price": "14,00 €"
-          },
-          {
             "title": "VIIKON SPESIAALI Ankkaa kahdella tapaa, perunaknöödeleitä ja punakaalia mustaherukkakastikkeella",
             "diets": [],
             "price": "28,50 €"
@@ -4214,11 +2921,6 @@
           }
         ],
         "1": [
-          {
-            "title": "Päivän Spätzle; Lihapullia zigeuner",
-            "diets": [],
-            "price": "14,00 €"
-          },
           {
             "title": "VIIKON SPESIAALI Ankkaa kahdella tapaa, perunaknöödeleitä ja punakaalia mustaherukkakastikkeella",
             "diets": [],
@@ -4253,11 +2955,6 @@
         ],
         "2": [
           {
-            "title": "Päivän Spätzle; Bratwurstia ja hapankaalia",
-            "diets": [],
-            "price": "14,00 €"
-          },
-          {
             "title": "VIIKON SPESIAALI Ankkaa kahdella tapaa, perunaknöödeleitä ja punakaalia mustaherukkakastikkeella",
             "diets": [],
             "price": "28,50 €"
@@ -4291,11 +2988,6 @@
         ],
         "3": [
           {
-            "title": "Päivän Spätzle; Goudajuustokastikkeella",
-            "diets": [],
-            "price": "14,00 €"
-          },
-          {
             "title": "VIIKON SPESIAALI Ankkaa kahdella tapaa, perunaknöödeleitä ja punakaalia mustaherukkakastikkeella",
             "diets": [],
             "price": "28,50 €"
@@ -4328,11 +3020,6 @@
           }
         ],
         "4": [
-          {
-            "title": "Päivän Spätzle; Kanaa aurajuustokastikkeella",
-            "diets": [],
-            "price": "14,00 €"
-          },
           {
             "title": "VIIKON SPESIAALI Ankkaa kahdella tapaa, perunaknöödeleitä ja punakaalia mustaherukkakastikkeella",
             "diets": [],
@@ -4397,15 +3084,12 @@
             "price": "17,80 €"
           },
           {
-            "title": "Pesto-halloumipasta",
+            "title": "Pasta Alla Gricia",
             "diets": [
               "G",
               "L"
             ],
-            "price": "14,00 €",
-            "derived": [
-              "K"
-            ]
+            "price": "14,00 €"
           },
           {
             "title": "Lounassalaatti, valitse: vuohenjuusto, halloumi tai broilerin sisäfilee",
@@ -4438,7 +3122,7 @@
             "price": "17,80 €"
           },
           {
-            "title": "Pasta Al Fume",
+            "title": "Pasta paahdetulla paprikakastikkeella ja Fetalla",
             "diets": [
               "G",
               "L"
@@ -4468,33 +3152,10 @@
         ],
         "2": [
           {
-            "title": "150g pihvi naudan ulkofileestä, paahdettua perunaa, juureksia & punaviinikastike",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "17,80 €"
-          },
-          {
-            "title": "Pasta Bolognese",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "14,00 €"
-          },
-          {
-            "title": "Lounassalaatti, valitse: vuohenjuusto, halloumi tai broilerin sisäfilee",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "13,30 €"
-          },
-          {
-            "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
+            "title": "Hyvää joulua!",
             "diets": [],
             "price": "5,90 €",
+            "desc": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
             "kind": "extra"
           },
           {
@@ -4506,33 +3167,10 @@
         ],
         "3": [
           {
-            "title": "150g pihvi naudan ulkofileestä, paahdettua perunaa, juureksia & punaviinikastike",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "17,80 €"
-          },
-          {
-            "title": "Pasta Portobello",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "14,00 €"
-          },
-          {
-            "title": "Lounassalaatti, valitse: vuohenjuusto, halloumi tai broilerin sisäfilee",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "13,30 €"
-          },
-          {
-            "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
+            "title": "Hyvää joulua!",
             "diets": [],
             "price": "5,90 €",
+            "desc": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
             "kind": "extra"
           },
           {
@@ -4544,33 +3182,10 @@
         ],
         "4": [
           {
-            "title": "150g pihvi naudan ulkofileestä, paahdettua perunaa, juureksia & punaviinikastike",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "17,80 €"
-          },
-          {
-            "title": "Pippurinen lihapulla pasta",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "14,00 €"
-          },
-          {
-            "title": "Lounassalaatti, valitse: vuohenjuusto, halloumi tai broilerin sisäfilee",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "13,30 €"
-          },
-          {
-            "title": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
+            "title": "Hyvää joulua!",
             "diets": [],
             "price": "5,90 €",
+            "desc": "Lounas tarjoilun aikaan jälkiherkkuna kaksion tiramisu",
             "kind": "extra"
           },
           {
