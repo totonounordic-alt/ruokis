@@ -1,9 +1,9 @@
 {
   "site": "kokkola",
-  "updated": "21.12.2026 klo 06.18",
-  "checked": "21.12.2026 klo 06.18",
+  "updated": "21.12.2026 klo 08.43",
+  "checked": "21.12.2026 klo 08.43",
   "week": "2026-W52",
-  "contentHash": "abbe2f71e626a828",
+  "contentHash": "81e2e938bc64df60",
   "restaurants": [
     {
       "id": "hilda",
@@ -753,34 +753,108 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Paneroidut lohipalat ja kurkkumajoneesi",
+            "diets": [
+              "L"
+            ],
+            "price": "13,40 €"
+          },
+          {
+            "title": "Lohkoperunat",
+            "diets": [
+              "M"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kanabearnaisepasta",
+            "diets": [
+              "VL"
+            ],
+            "price": null
+          },
+          {
+            "title": "Bataattisosekeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "11,00 €"
           }
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Marry me kana",
+            "diets": [
+              "G"
+            ],
+            "price": "13,40 €"
+          },
+          {
+            "title": "Jauhelihakastike",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Riisi ja spaghetti",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": null
+          },
+          {
+            "title": "Kermainen lohikeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "12,00 €"
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Tortillabuffet",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "13,40 €"
+          },
+          {
+            "title": "Jauhelihatäyte ja broileritäyte",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Ranskalaiset ja majoneesi",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Sipulirenkaita",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Ja muitakin extraherkkuja",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Puolukkarahka",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "RAUHALLISTA JOULUA KAIKILLE",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": null
           }
         ],
         "4": [

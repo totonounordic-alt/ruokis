@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "21.12.2026 klo 06.18",
-  "checked": "21.12.2026 klo 06.18",
+  "updated": "21.12.2026 klo 08.43",
+  "checked": "21.12.2026 klo 08.43",
   "week": "2026-W52",
-  "contentHash": "32085e8f781e0d71",
+  "contentHash": "798407dbb79f00bd",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -542,18 +542,48 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Havarti jalapeão smash burger & fries",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "2 x 70 g smashpihvi, Havarti-JalapeÃ±o-juusto, rapea kultakihara, paahdetut jalapeÃ±ot, marinoitu punasipuli, rapea valkosipuli, jalapeÃ±omajoneesi"
+          },
+          {
+            "title": "Havarti jalapeão veggie burger & fries",
+            "diets": [],
+            "price": null,
+            "desc": "Grillattu herneproteiinipihvi, Havarti-JalapeÃ±o-juusto, rapea kultakihara, paahdetut jalapeÃ±ot, marinoitu punasipuli, rapea valkosipuli, jalapeÃ±omajoneesi",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Big smash burger & fries",
+            "diets": [],
+            "price": null,
+            "desc": "SeesamisÃ¤mpylÃ¤, Talon Big Mac-majoneesi, 2 x 70 g smashpihvi, cheddar, romaine, pikkelÃ¶ity punasipuli, myrttisen suolakurkku, kuivattu sipuli, ketsuppi ja sinappia"
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Truffle cheese burger & fries",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "Dry Aged -hÃ¤rÃ¤nlihapihvi, 2 x Monterey Jack -juusto, rapea pekoni, pikkelÃ¶ity punasipuli, rucola, tryffelimajoneesi"
+          },
+          {
+            "title": "Truffle cheese veggie burger & fries",
+            "diets": [],
+            "price": null,
+            "desc": "Grillattu herneproteiinipihvi, 2 x Monterey Jack -juusto, rapea parmesaanilastu, pikkelÃ¶ity punasipuli, rucola, tryffelimajoneesi",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Big smash burger & fries",
+            "diets": [],
+            "price": null,
+            "desc": "SeesamisÃ¤mpylÃ¤, Talon Big Mac-majoneesi, 2 x 70 g smashpihvi, cheddar, romaine, pikkelÃ¶ity punasipuli, myrttisen suolakurkku, kuivattu sipuli, ketsuppi ja sinappia"
           }
         ],
         "3": [
@@ -1109,22 +1139,16 @@
           {
             "title": "Cozy",
             "diets": [
-              "G"
+              "G",
+              "M"
             ],
             "price": null,
             "parts": [
               {
-                "title": "Porsaan ulkofileetä",
+                "title": "Burgundin lihapata",
                 "diets": [
                   "G",
                   "M"
-                ]
-              },
-              {
-                "title": "Dijonsinappi-kermakastiketta",
-                "diets": [
-                  "G",
-                  "L"
                 ]
               }
             ]
