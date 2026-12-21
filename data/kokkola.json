@@ -1,9 +1,9 @@
 {
   "site": "kokkola",
-  "updated": "21.12.2026 klo 08.43",
-  "checked": "21.12.2026 klo 08.43",
+  "updated": "21.12.2026 klo 09.51",
+  "checked": "21.12.2026 klo 09.51",
   "week": "2026-W52",
-  "contentHash": "81e2e938bc64df60",
+  "contentHash": "2a6655d803970741",
   "restaurants": [
     {
       "id": "hilda",
@@ -946,10 +946,67 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "13,00 €",
+            "parts": [
+              {
+                "title": "İskender kebab",
+                "diets": []
+              },
+              {
+                "title": "Kebabliha",
+                "diets": []
+              },
+              {
+                "title": "Rulla kebab",
+                "diets": []
+              },
+              {
+                "title": "Kebab burritos",
+                "diets": []
+              },
+              {
+                "title": "Norm&Pannu pizzat",
+                "diets": []
+              },
+              {
+                "title": "Riisi",
+                "diets": []
+              },
+              {
+                "title": "Maalaisranskalaiset",
+                "diets": []
+              },
+              {
+                "title": "Lohkoperunat",
+                "diets": []
+              },
+              {
+                "title": "Kebab kastike punainen",
+                "diets": []
+              },
+              {
+                "title": "Madezin majoneesit",
+                "diets": []
+              },
+              {
+                "title": "Salaatti pöytä",
+                "diets": []
+              },
+              {
+                "title": "0.33Limsa",
+                "diets": []
+              },
+              {
+                "title": "Jälkiruoka",
+                "diets": []
+              },
+              {
+                "title": "Kahvi/Tee",
+                "diets": []
+              }
+            ]
           }
         ],
         "1": [

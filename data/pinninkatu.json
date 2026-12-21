@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "21.12.2026 klo 06.18",
-  "checked": "21.12.2026 klo 08.43",
+  "updated": "21.12.2026 klo 09.51",
+  "checked": "21.12.2026 klo 09.51",
   "week": "2026-W52",
-  "contentHash": "8ae6f33d3db8ccee",
+  "contentHash": "ab83d35132370e8c",
   "restaurants": [
     {
       "id": "myllarit",
@@ -19,13 +19,21 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/myllarit/tampere"
       },
+      "info": [
+        "Klo 11-14"
+      ],
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Ei normaalia lounasta",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Ravintola on suljettu joulutauolle 23.12.2026-7.1.2027",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "kind": "closed"
           }
         ],
         "1": [
@@ -823,13 +831,15 @@
           {
             "title": "Vegaani lounas",
             "diets": [
+              "G",
               "M"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Vebabbia jalopeno-tomaattikastikkeessa ja riisiä",
+                "title": "Soijakaalilaatikkoa ja puolukkaa",
                 "diets": [
+                  "G",
                   "M"
                 ],
                 "derived": [
@@ -841,13 +851,15 @@
           {
             "title": "Lounas",
             "diets": [
+              "G",
               "M"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Jauhelihakastiketta ja Paahdettua perunaa",
+                "title": "Jauhelihakastiketta",
                 "diets": [
+                  "G",
                   "M"
                 ]
               }
@@ -861,7 +873,7 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Broilernugetteja (7kpl/ann), srirachamajoneesia ja paahdettua perunaa",
+                "title": "Broilernugetteja (7kpl/ann/ EXTRA 0,25e) ja srirachamajoneesia",
                 "diets": [
                   "M"
                 ]
@@ -877,48 +889,11 @@
             "price": "8,50 €",
             "parts": [
               {
-                "title": "Paahdettua paprikakeittoa ja Napas",
+                "title": "Porkkanasosekeittoa",
                 "diets": [
                   "G",
                   "M"
                 ]
-              }
-            ]
-          },
-          {
-            "title": "Lounassalaatti",
-            "diets": [],
-            "price": null,
-            "parts": [
-              {
-                "title": "Take Away salaatti",
-                "diets": []
-              }
-            ]
-          },
-          {
-            "title": "Lounaspatonki",
-            "diets": [
-              "M"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Lounaspatonki",
-                "diets": [
-                  "M"
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Jälkiruoka",
-            "diets": [],
-            "price": "1,30 €",
-            "parts": [
-              {
-                "title": "Mariannemoussea",
-                "diets": []
               }
             ]
           }
