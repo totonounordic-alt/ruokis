@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "21.12.2026 klo 18.12",
-  "checked": "22.12.2026 klo 08.43",
+  "updated": "22.12.2026 klo 09.51",
+  "checked": "22.12.2026 klo 09.51",
   "week": "2026-W52",
-  "contentHash": "23282c88497d8a07",
+  "contentHash": "e54dce1ce41382ae",
   "restaurants": [
     {
       "id": "myllarit",
@@ -851,16 +851,14 @@
           {
             "title": "Lounas",
             "diets": [
-              "G",
-              "M"
+              "L"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Jauhelihakastiketta",
+                "title": "Jauhelihapastavuoka",
                 "diets": [
-                  "G",
-                  "M"
+                  "L"
                 ]
               }
             ]
@@ -908,7 +906,7 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Bataattia ja lehtikaalia maapähkinäkastikkeessa ja paahdettua perunaa",
+                "title": "Bataattia ja lehtikaalia maapähkinäkastikkeessa ja perunaa",
                 "diets": [
                   "G",
                   "M"
@@ -942,7 +940,7 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Kalapuikkoja (6kpl/ann), Tartar kastiketta ja perunaa",
+                "title": "Kalapuikkoja (6kpl/ann EXTRA 0,25e), Tartar kastiketta ja perunamuusia",
                 "diets": [
                   "L"
                 ]
@@ -967,45 +965,13 @@
             ]
           },
           {
-            "title": "Lounassalaatti",
-            "diets": [],
-            "price": null,
-            "parts": [
-              {
-                "title": "Take Away salaatti",
-                "diets": []
-              }
-            ]
-          },
-          {
-            "title": "Lounaspatonki",
-            "diets": [
-              "M"
-            ],
-            "price": null,
-            "parts": [
-              {
-                "title": "Lounaspatonki",
-                "diets": [
-                  "M"
-                ]
-              }
-            ]
-          },
-          {
             "title": "Jälkiruoka",
-            "diets": [
-              "G",
-              "L"
-            ],
+            "diets": [],
             "price": "1,30 €",
             "parts": [
               {
-                "title": "Persikka-ananassmoothieta",
-                "diets": [
-                  "G",
-                  "L"
-                ]
+                "title": "Daimherkku",
+                "diets": []
               }
             ]
           }
