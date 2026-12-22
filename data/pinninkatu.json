@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "22.12.2026 klo 13.40",
-  "checked": "22.12.2026 klo 13.40",
+  "updated": "22.12.2026 klo 16.37",
+  "checked": "22.12.2026 klo 16.37",
   "week": "2026-W52",
-  "contentHash": "f64d697918f3bebc",
+  "contentHash": "46739e1f5d7e64ab",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1700,7 +1700,8 @@
         "url": "https://www.lounaat.info/lounas/semafori/tampere"
       },
       "info": [
-        "Lounasbuffetin hinta 13,80 €."
+        "Lounasbuffetin hinta 13,80 €.",
+        "Monipuolinen pizza- ja hotwings buffet"
       ],
       "menus": {
         "0": [
@@ -1738,11 +1739,6 @@
             "derived": [
               "K"
             ]
-          },
-          {
-            "title": "Monipuolinen pizza- ja hotwings buffet",
-            "diets": [],
-            "price": null
           },
           {
             "title": "Jälkiruokana joulutortut",
@@ -1788,11 +1784,6 @@
             ]
           },
           {
-            "title": "Monipuolinen pizza- ja hotwings buffet",
-            "diets": [],
-            "price": null
-          },
-          {
             "title": "Jälkiruokana talon juustokakkua ja vaniljarahkaa",
             "diets": [
               "G",
@@ -1803,10 +1794,43 @@
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Maukas Kasvissosekeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Italialainen Jauhelihalasagne",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kermainen Lohi-Perunavuoka",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Tomaattinen Herkkusienipata",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Jälkiruokana vaniljapannacotta",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
           }
         ],
         "3": [

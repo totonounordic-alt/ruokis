@@ -1,9 +1,9 @@
 {
   "site": "vaasa",
-  "updated": "21.12.2026 klo 06.18",
-  "checked": "22.12.2026 klo 13.40",
+  "updated": "22.12.2026 klo 16.37",
+  "checked": "22.12.2026 klo 16.37",
   "week": "2026-W52",
-  "contentHash": "e948b86b544a0380",
+  "contentHash": "da9e2f7e6751b40b",
   "restaurants": [
     {
       "id": "wasafiika",
@@ -599,7 +599,7 @@
             "price": null
           },
           {
-            "title": "Pinaatti-fetalasagne",
+            "title": "Pesto pastaa vuohenjuustolla",
             "diets": [
               "L",
               "K"
