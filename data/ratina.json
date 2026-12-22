@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "21.12.2026 klo 18.12",
-  "checked": "21.12.2026 klo 21.15",
+  "updated": "22.12.2026 klo 06.18",
+  "checked": "22.12.2026 klo 06.18",
   "week": "2026-W52",
-  "contentHash": "4343331a0ccd62fb",
+  "contentHash": "87b9b42b2fad449b",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -866,10 +866,25 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Double smash burger & fries",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "2 x 70 g smashpihvi, cheddar, Myrttisen valkosipulikurkku, marinoitu punasipuli, chili-bernaisemajoneesi, ketsuppi, sinappi"
+          },
+          {
+            "title": "Veggie bernaise burger & fries",
+            "diets": [],
+            "price": null,
+            "desc": "Grillattu herneproteiinipihvi, Monterey Jack -juusto, Myrttisen valkosipulikurkku, pikkelÃ¶ity punasipuli, chili-bernaisemajoneesi, ketsuppi, sinappi",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Big smash burger & fries",
+            "diets": [],
+            "price": null,
+            "desc": "SeesamisÃ¤mpylÃ¤, Talon Big Mac-majoneesi, 2 x 70 g smashpihvi, cheddar, romaine, pikkelÃ¶ity punasipuli, myrttisen suolakurkku, kuivattu sipuli, ketsuppi ja sinappia"
           }
         ],
         "1": [
@@ -1679,10 +1694,51 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "13,90 €",
+            "parts": [
+              {
+                "title": "Kermainen Lohikeitto",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Intialainen Vegecurry",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Kananpoikaa punaviini-pekonikastikkeessa ja riisi",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Porsasta sinappikastikkeessa ja paahdettuja perunoita",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Lämmin kasvislisäke",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Vatkattua puolukkavispipuuroa",
+                "diets": [
+                  "M"
+                ]
+              }
+            ]
           }
         ],
         "2": [
