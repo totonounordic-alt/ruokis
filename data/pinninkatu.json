@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "22.12.2026 klo 17.20",
-  "checked": "22.12.2026 klo 17.20",
+  "updated": "22.12.2026 klo 19.00",
+  "checked": "22.12.2026 klo 19.00",
   "week": "2026-W52",
-  "contentHash": "d585e625459e0cdf",
+  "contentHash": "0776b619ef6bc734",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1241,22 +1241,13 @@
             "desc": "Perunamuussia, rosmariinikastiketta ja pikkelikasviksia & salaattia"
           },
           {
-            "title": "Vuohenjuusto-kanatasku",
+            "title": "Chili-kanatasku",
             "diets": [
               "PG",
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Pariloitu penttilän potturieska täytettynä salaatilla ja kanalla, lisäksi gratinoitua vuohenjuustoa ja yrttimajoneesia."
-          },
-          {
-            "title": "Pippuripossua",
-            "diets": [
-              "G",
-              "L"
-            ],
-            "price": "13,90 €",
-            "desc": "."
+            "desc": "Pariloitu potturieska täytettynä sipuli-paprikapaistoksella ja kanalla, lisäksi chilimajoa, jalapenoa, tuoretta chiliä ja salaattia"
           }
         ],
         "3": [
