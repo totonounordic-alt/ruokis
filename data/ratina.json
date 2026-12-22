@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "22.12.2026 klo 06.18",
-  "checked": "22.12.2026 klo 09.51",
+  "updated": "22.12.2026 klo 11.23",
+  "checked": "22.12.2026 klo 11.23",
   "week": "2026-W52",
-  "contentHash": "87b9b42b2fad449b",
+  "contentHash": "08cd6688cf129bc0",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -170,9 +170,7 @@
           },
           {
             "title": "Annosruoka (ei sisälly buffettiin)",
-            "diets": [
-              "L"
-            ],
+            "diets": [],
             "price": null,
             "parts": [
               {
@@ -190,6 +188,18 @@
                   "G",
                   "L"
                 ]
+              },
+              {
+                "title": "TO-LA 24.-26.12.",
+                "diets": []
+              },
+              {
+                "title": "Ei lounasbuffetia",
+                "diets": []
+              },
+              {
+                "title": "Hyvää Joulua!",
+                "diets": []
               }
             ]
           }
