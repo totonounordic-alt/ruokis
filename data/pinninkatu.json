@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "22.12.2026 klo 16.37",
-  "checked": "22.12.2026 klo 16.37",
+  "updated": "22.12.2026 klo 17.20",
+  "checked": "22.12.2026 klo 17.20",
   "week": "2026-W52",
-  "contentHash": "46739e1f5d7e64ab",
+  "contentHash": "d585e625459e0cdf",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1238,7 +1238,7 @@
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Kurpitsa-perunasosetta, salaattimix ja suolakurkkua sekä paahdettu lintuliemi."
+            "desc": "Perunamuussia, rosmariinikastiketta ja pikkelikasviksia & salaattia"
           },
           {
             "title": "Vuohenjuusto-kanatasku",
