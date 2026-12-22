@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "22.12.2026 klo 09.51",
-  "checked": "22.12.2026 klo 11.23",
+  "updated": "22.12.2026 klo 13.40",
+  "checked": "22.12.2026 klo 13.40",
   "week": "2026-W52",
-  "contentHash": "e54dce1ce41382ae",
+  "contentHash": "f64d697918f3bebc",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1450,7 +1450,7 @@
             "diets": [
               "L"
             ],
-            "price": "13,50 €",
+            "price": null,
             "parts": [
               {
                 "title": "Kanaa Kiovan tapaan",
@@ -1531,7 +1531,7 @@
           {
             "title": "So good buffet",
             "diets": [],
-            "price": "13,50 €",
+            "price": null,
             "parts": [
               {
                 "title": "Lihapullia ja fetaa",
@@ -1603,7 +1603,7 @@
           {
             "title": "So good buffet",
             "diets": [],
-            "price": "13,50 €",
+            "price": null,
             "parts": [
               {
                 "title": "Paahdettua broileria mustapippurikastikkeella",
