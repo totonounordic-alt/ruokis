@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "22.12.2026 klo 11.23",
-  "checked": "22.12.2026 klo 19.00",
+  "updated": "23.12.2026 klo 06.18",
+  "checked": "23.12.2026 klo 06.18",
   "week": "2026-W52",
-  "contentHash": "08cd6688cf129bc0",
+  "contentHash": "38a67618b2297cd6",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -1753,10 +1753,49 @@
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "13,90 €",
+            "parts": [
+              {
+                "title": "Pinaattikeitto ja kananmuna",
+                "diets": []
+              },
+              {
+                "title": "Feta-kasvistäytteiset paprikat",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              },
+              {
+                "title": "Broileria harissa-kookoskastikeessa ja riisiä",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Bolognesekastiketta ja pastaa",
+                "diets": [
+                  "M"
+                ]
+              },
+              {
+                "title": "Lämmin kasvislisäke",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Suklaamousse",
+                "diets": [
+                  "G",
+                  "L"
+                ]
+              }
+            ]
           }
         ],
         "3": [
