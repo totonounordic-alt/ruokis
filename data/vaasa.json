@@ -1,9 +1,9 @@
 {
   "site": "vaasa",
-  "updated": "22.12.2026 klo 16.37",
-  "checked": "23.12.2026 klo 09.51",
+  "updated": "23.12.2026 klo 11.23",
+  "checked": "23.12.2026 klo 11.23",
   "week": "2026-W52",
-  "contentHash": "da9e2f7e6751b40b",
+  "contentHash": "5ccbab607561d4c3",
   "restaurants": [
     {
       "id": "wasafiika",
@@ -608,7 +608,7 @@
             "desc": "Gluteeniton vaihtoehto: pinaattirisotto & rapeita kikherneitä"
           },
           {
-            "title": "Grillattua gochujang lohta, feta-jogurttikastike ja paistettua perunaa",
+            "title": "Grillattua srirachalohta, fetajogurttikastiketta ja pa",
             "diets": [
               "G",
               "L"
@@ -1316,7 +1316,7 @@
       "name": "Ravintola Sunsari",
       "address": "Hietasaarenkatu 18",
       "hours": "11:00–15:00",
-      "price": "10,90 €",
+      "price": null,
       "lat": 63.09795,
       "lon": 21.61467,
       "distance": 353,
@@ -1327,7 +1327,7 @@
       },
       "info": [
         "Lounasbuffet sisältää:",
-        "Hinta: 10,90 joulutarjous norm / henkilö",
+        "Hinta / henkilö",
         "Buffet-lounaan hinta ja sisältö:",
         "Aukioloaika: Ma–Pe klo 11-15",
         "La 12-16",
