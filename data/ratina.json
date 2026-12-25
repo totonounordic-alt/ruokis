@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "23.12.2026 klo 06.18",
-  "checked": "25.12.2026 klo 13.34",
+  "updated": "25.12.2026 klo 16.16",
+  "checked": "25.12.2026 klo 16.16",
   "week": "2026-W52",
-  "contentHash": "38a67618b2297cd6",
+  "contentHash": "1efb1d3c694185d6",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -618,9 +618,6 @@
         "url": "https://viatribunali.fi/lounasmenu/"
       },
       "group": "Kauppakeskus",
-      "info": [
-        "Gluteeniton pizzataikina +4 € (keittiö ei ole gluteeniton ympäristö)."
-      ],
       "menus": {
         "0": [
           {
