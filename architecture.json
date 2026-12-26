@@ -1,0 +1,628 @@
+{
+  "_ohje": "Palvelun arkkitehtuurikuvaus ylläpidon Arkkitehtuuri-sivulle (/yllapito/arkkitehtuuri). Tarkistetaan koodista: node tools/architecture.mjs --check (CI). Kun lisäät tai poistat palvelun, salaisuuden, ajastuksen tai ulkoisen osoitteen, päivitä tämä tiedosto samassa muutoksessa. Vain nimiä ja julkisia osoitteita, ei koskaan arvoja. confidence: code = luettu repon koodista/infrasta, inferred = päätelty repon ulkopuolelta. descriptionPublic/labelPublic: teksti julkiseen näkymään, jos varsinainen kuvaus mainitsee sisäisiä nimiä.",
+  "service": "Ruokis",
+  "public": false,
+  "updated": "2026-12-26",
+  "groups": [
+    {
+      "id": "core",
+      "name": "Ydin",
+      "description": "Selain → Cloudflaren jakelu → Worker → staattiset tiedostot"
+    },
+    {
+      "id": "data",
+      "name": "Tiedot",
+      "description": "Data, asetukset, salaisuudet ja selaimen tallennus"
+    },
+    {
+      "id": "external",
+      "name": "Ulkoiset palvelut",
+      "description": "Listalähteet ja muut kolmannen osapuolen palvelut"
+    },
+    {
+      "id": "ops",
+      "name": "Julkaisu, ajastus ja valvonta",
+      "description": "CI/CD, ajastukset ja lokit"
+    }
+  ],
+  "components": [
+    {
+      "id": "browser",
+      "name": "Selain",
+      "role": "Käyttöliittymä",
+      "group": "core",
+      "icon": "browser",
+      "description": "Yksi sivu (index.html) ja kevyet skriptit: logic.js (suodattimet, haku, pyhät), dos-prompt.js (DOS-konsoli) ja season.js (vuodenaikateema). Ei kirjastoja eikä build-vaihetta.",
+      "evidence": [
+        "index.html",
+        "assets/logic.js",
+        "assets/dos-prompt.js",
+        "assets/season.js"
+      ],
+      "detects": [],
+      "confidence": "code"
+    },
+    {
+      "id": "edge",
+      "name": "Cloudflare-verkko ja osoitteet",
+      "role": "Jakelu ja HTTPS",
+      "group": "core",
+      "icon": "globe",
+      "description": "Omat osoitteet ohjataan ruokis-Workerille. Verkostot pidetään erillään: ruokis-osoitteessa Kokkola, Ratina ja Vaasa, Pinninkadulla oma osoite. Vanhat osoitteet ohjataan pysyvästi (301) uusiin.",
+      "evidence": [
+        "sites.json",
+        "worker.js"
+      ],
+      "domains": [
+        "ruokis.aihio.fyi",
+        "pinninkatu.aihio.fyi",
+        "rantakadunlounas.aihio.fyi (301)",
+        "ratinanlounas.aihio.fyi (301)"
+      ],
+      "detects": [
+        "domain:ruokis.aihio.fyi",
+        "domain:pinninkatu.aihio.fyi",
+        "domain:rantakadunlounas.aihio.fyi",
+        "domain:ratinanlounas.aihio.fyi"
+      ],
+      "confidence": "code",
+      "descriptionPublic": "Omat osoitteet ohjataan Workerille. Toimipisteverkostot pidetään erillään, ja vanhat osoitteet ohjataan pysyvästi (301) uusiin."
+    },
+    {
+      "id": "worker",
+      "name": "Worker \"ruokis\"",
+      "role": "Rajapinta ja reititys",
+      "group": "core",
+      "icon": "server",
+      "description": "Cloudflare Worker: valitsee toimipisteen osoitteesta, rajaa asetukset ja datan osoitteen verkostoon, kirjoittaa esikatselutiedot sivuun (HTMLRewriter), näyttää valinta- ja 404-sivut, ohjaa vanhat osoitteet ja käynnistää ajastetut päivitykset. Ylläpitosivut /yllapito/ (Cloudflare Access).",
+      "evidence": [
+        "wrangler.jsonc",
+        "worker.js",
+        "scheduler.js",
+        "admin.js"
+      ],
+      "detects": [
+        "wrangler:worker",
+        "binding:version_metadata:CF_VERSION_METADATA"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "assets",
+      "name": "Staattiset tiedostot",
+      "role": "Sivu, kuvat ja data",
+      "group": "core",
+      "icon": "files",
+      "description": "Workers Static Assets (ASSETS-sidos): index.html, assets/, sites.json ja data/*.json. Sivut, data ja asetukset kulkevat Workerin kautta, kuvat ja skriptit suoraan. Julkaisematta jätetään .assetsignore-tiedoston polut.",
+      "evidence": [
+        "wrangler.jsonc",
+        ".assetsignore"
+      ],
+      "detects": [
+        "wrangler:assets"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "lunch-data",
+      "name": "Lounasdata",
+      "role": "Päivän listat",
+      "group": "data",
+      "icon": "database",
+      "description": "data/<toimipiste>.json: viikon listat ravintoloittain. Hakuskripti kirjoittaa, tarkistus (tests/test_data.py) hyväksyy ennen tallennusta. Versionhallinnassa, ei erillistä tietokantaa.",
+      "evidence": [
+        "data/",
+        "scraper/update.py",
+        "tests/test_data.py"
+      ],
+      "detects": [
+        "data:lounasdata"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "config",
+      "name": "Asetukset",
+      "role": "Toimipisteet ja lähteet",
+      "group": "data",
+      "icon": "file",
+      "description": "sites.json: toimipisteet, verkostot, osoitteet ja ulkoasu. restaurants.json: ravintolat, listalähteet ja siivousasetukset (ei julkaista).",
+      "evidence": [
+        "sites.json",
+        "restaurants.json"
+      ],
+      "detects": [
+        "config:sites.json",
+        "config:restaurants.json"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "repo",
+      "name": "GitHub-repositorio",
+      "role": "Koodi ja datan varasto",
+      "group": "data",
+      "icon": "git",
+      "description": "Koodi, asetukset ja lounasdata. Päivitysajo tallentaa datan commitina mainiin; push mainiin käynnistää testit ja julkaisun.",
+      "evidence": [
+        ".github/workflows/update-menus.yml"
+      ],
+      "detects": [],
+      "confidence": "code"
+    },
+    {
+      "id": "secrets",
+      "name": "Salaisuudet ja asetusmuuttujat",
+      "role": "Workerin ajonaikaiset muuttujat",
+      "group": "data",
+      "icon": "key",
+      "description": "Workerin ajonaikaiset salaisuudet ja muuttujat Cloudflaren asetuksissa (ei repossa). GITHUB_TOKEN: rajattu token, joka saa vain käynnistää päivitysajon. ACCESS_*: ylläpitosivujen Cloudflare Access -tarkistus. COMMIT_SHA: julkaistun commitin tunniste, jos julkaisu asettaa sen. ADMIN_DEV_OPEN: vain paikallinen kehitys.",
+      "evidence": [
+        "scheduler.js",
+        "admin.js",
+        "README.md"
+      ],
+      "env": [
+        "GITHUB_TOKEN",
+        "ACCESS_TEAM_DOMAIN",
+        "ACCESS_AUD",
+        "COMMIT_SHA",
+        "ADMIN_DEV_OPEN"
+      ],
+      "detects": [
+        "env:GITHUB_TOKEN",
+        "env:ACCESS_TEAM_DOMAIN",
+        "env:ACCESS_AUD",
+        "env:COMMIT_SHA",
+        "env:ADMIN_DEV_OPEN"
+      ],
+      "confidence": "code",
+      "descriptionPublic": "Workerin ajonaikaiset salaisuudet ja muuttujat Cloudflaren asetuksissa, ei repossa. Päivitysajon käynnistykseen käytetään rajattua tokenia, ja ylläpitosivut tarkistetaan Cloudflare Accessilla."
+    },
+    {
+      "id": "local-storage",
+      "name": "Selaimen tallennus",
+      "role": "Käyttäjän valinnat",
+      "group": "data",
+      "icon": "disk",
+      "description": "localStorage: suosikit, valittu alue ja retrotila. Vain käyttäjän omassa selaimessa, ei palvelimelle.",
+      "evidence": [
+        "index.html",
+        "assets/dos-prompt.js"
+      ],
+      "detects": [
+        "storage:localStorage"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "lounaat-info",
+      "name": "lounaat.info",
+      "role": "Listalähde",
+      "group": "external",
+      "icon": "plug",
+      "description": "Suurin osa ravintoloista haetaan lounaat.info-palvelun sivuilta (HTML).",
+      "evidence": [
+        "restaurants.json",
+        "scraper/parsers.py"
+      ],
+      "hosts": [
+        "www.lounaat.info"
+      ],
+      "detects": [
+        "source:lounaat_info",
+        "host:www.lounaat.info"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "chain-apis",
+      "name": "Ketjujen ruokalistapalvelut",
+      "role": "Listalähde",
+      "group": "external",
+      "icon": "plug",
+      "description": "Compass Group, Juvenes (Jamix) ja Sodexo: ketjujen omat ruokalistasivut ja JSON-rajapinnat.",
+      "evidence": [
+        "restaurants.json",
+        "scraper/parsers.py"
+      ],
+      "hosts": [
+        "www.compass-group.fi",
+        "fi.jamix.cloud",
+        "juvenes.fi",
+        "www.sodexo.fi"
+      ],
+      "detects": [
+        "source:compass",
+        "source:jamix",
+        "source:sodexo",
+        "host:www.compass-group.fi",
+        "host:fi.jamix.cloud",
+        "host:juvenes.fi",
+        "host:www.sodexo.fi"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "restaurant-sites",
+      "name": "Ravintoloiden omat sivut",
+      "role": "Listalähde",
+      "group": "external",
+      "icon": "plug",
+      "description": "Ravintolakohtaiset jäsentimet (HTML ja PDF) sekä käsin ylläpidetyt vakiolistat (static).",
+      "evidence": [
+        "restaurants.json",
+        "scraper/parsers.py"
+      ],
+      "hosts": [
+        "tullintori.fi",
+        "panchovilla.fi",
+        "pollos.fi",
+        "www.pyymaen.fi",
+        "www.brander.fi",
+        "bistrodindin.com",
+        "harjunleipomo.fi",
+        "www.caffitella.fi",
+        "ristorantemomento.fi",
+        "johnscotts.se",
+        "viatribunali.fi",
+        "huilipiste.fi",
+        "burgersandwine.fi"
+      ],
+      "detects": [
+        "source:static",
+        "source:pancho",
+        "source:pancho_week",
+        "source:lospollos",
+        "source:pyymaen",
+        "source:brander",
+        "source:dindin",
+        "source:harjun_rinkeli",
+        "source:caffitella",
+        "source:momento",
+        "source:johnscotts",
+        "source:via_tribunali",
+        "source:huili",
+        "source:burgers_wine",
+        "host:tullintori.fi",
+        "host:panchovilla.fi",
+        "host:pollos.fi",
+        "host:www.pyymaen.fi",
+        "host:www.brander.fi",
+        "host:bistrodindin.com",
+        "host:harjunleipomo.fi",
+        "host:www.caffitella.fi",
+        "host:ristorantemomento.fi",
+        "host:johnscotts.se",
+        "host:viatribunali.fi",
+        "host:huilipiste.fi",
+        "host:burgersandwine.fi"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "github-api",
+      "name": "GitHub API",
+      "role": "Päivitysajon käynnistys",
+      "group": "external",
+      "icon": "git",
+      "description": "Worker käynnistää päivitysajon workflow_dispatch-kutsulla (Bearer GITHUB_TOKEN).",
+      "evidence": [
+        "scheduler.js"
+      ],
+      "hosts": [
+        "api.github.com"
+      ],
+      "detects": [
+        "host:api.github.com"
+      ],
+      "confidence": "code",
+      "descriptionPublic": "Worker käynnistää päivitysajon GitHubin workflow_dispatch-kutsulla rajatulla tokenilla."
+    },
+    {
+      "id": "feedback",
+      "name": "Palautepalvelu",
+      "role": "Palaute ja virheilmoitukset",
+      "group": "external",
+      "icon": "mail",
+      "description": "Erillinen aihio.fyi-palautepalvelu: sivun palautelomake lähettää viestin suoraan selaimesta.",
+      "evidence": [
+        "index.html"
+      ],
+      "hosts": [
+        "palaute.aihio.fyi"
+      ],
+      "detects": [
+        "host:palaute.aihio.fyi"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "maps",
+      "name": "Google Maps",
+      "role": "Karttalinkit",
+      "group": "external",
+      "icon": "map",
+      "description": "Ravintolan osoite avautuu karttaan. Pelkkä linkki: sivu ei lataa karttaa eikä lähetä tietoja.",
+      "evidence": [
+        "index.html"
+      ],
+      "hosts": [
+        "www.google.com"
+      ],
+      "detects": [
+        "host:www.google.com"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "workers-builds",
+      "name": "Cloudflare Workers Builds",
+      "role": "Julkaisu",
+      "group": "ops",
+      "icon": "rocket",
+      "description": "Julkaisee Workerin ja staattiset tiedostot automaattisesti, kun mainiin tulee push. Asetukset ovat Cloudflaren hallinnassa, eivät repossa (näkyy GitHubin check-ajona \"Workers Builds: ruokis\").",
+      "evidence": [
+        "GitHubin check-ajot (repon ulkopuolella)"
+      ],
+      "detects": [],
+      "confidence": "inferred"
+    },
+    {
+      "id": "gha-tests",
+      "name": "GitHub Actions: Testit",
+      "role": "CI",
+      "group": "ops",
+      "icon": "check",
+      "description": "Push mainiin ja pull requestit: logiikan ja ajastuksen yksikkötestit, datan siivous, arkkitehtuurikuvauksen tarkistus sekä selain- ja osoitetestit paikallista Workeria vasten (Playwright).",
+      "evidence": [
+        ".github/workflows/tests.yml"
+      ],
+      "detects": [
+        "workflow:tests.yml",
+        "dep:npm:playwright",
+        "dep:npm:wrangler"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "gha-update",
+      "name": "GitHub Actions: Päivitä lounaslistat",
+      "role": "Listojen haku",
+      "group": "ops",
+      "icon": "refresh",
+      "description": "Python-hakuskripti (requests, BeautifulSoup, pypdf) hakee listat, siivoaa ja tarkistaa datan ja tallentaa sen commitina. Käynnistyy Workerin ajastuksesta (workflow_dispatch); oma cron on varalla.",
+      "evidence": [
+        ".github/workflows/update-menus.yml",
+        "scraper/update.py"
+      ],
+      "detects": [
+        "workflow:update-menus.yml",
+        "dep:pip:requests",
+        "dep:pip:beautifulsoup4",
+        "dep:pip:pypdf"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "cron",
+      "name": "Workerin ajastus",
+      "role": "Cron Triggers",
+      "group": "ops",
+      "icon": "clock",
+      "description": "Arkisin neljä ajoa aamupäivän aikana (wrangler.jsonc triggers.crons). Kutsuu Workerin scheduled()-käsittelijää.",
+      "evidence": [
+        "wrangler.jsonc"
+      ],
+      "detects": [
+        "wrangler:crons"
+      ],
+      "confidence": "code"
+    },
+    {
+      "id": "logs",
+      "name": "Workers Logs",
+      "role": "Valvonta",
+      "group": "ops",
+      "icon": "chart",
+      "description": "Workerin lokit ja ajastusten onnistuminen Cloudflaren Workers-näkymässä (observability). Erillistä hälytystä tai budjettirajaa ei ole koodissa.",
+      "evidence": [
+        "wrangler.jsonc"
+      ],
+      "detects": [
+        "wrangler:observability"
+      ],
+      "confidence": "code"
+    }
+  ],
+  "connections": [
+    {
+      "from": "browser",
+      "to": "edge",
+      "label": "HTTPS: sivut, data, asetukset"
+    },
+    {
+      "from": "edge",
+      "to": "worker",
+      "label": "pyynnöt omista osoitteista"
+    },
+    {
+      "from": "worker",
+      "to": "assets",
+      "label": "ASSETS-sidos: sivu, data, sites.json"
+    },
+    {
+      "from": "assets",
+      "to": "lunch-data",
+      "label": "julkaisee data/*.json"
+    },
+    {
+      "from": "assets",
+      "to": "config",
+      "label": "julkaisee sites.json (verkostoon rajattuna)"
+    },
+    {
+      "from": "browser",
+      "to": "local-storage",
+      "label": "suosikit, alue, retro"
+    },
+    {
+      "from": "browser",
+      "to": "feedback",
+      "label": "palautelomake (POST)"
+    },
+    {
+      "from": "browser",
+      "to": "maps",
+      "label": "linkki karttaan"
+    },
+    {
+      "from": "cron",
+      "to": "worker",
+      "label": "scheduled() arkiaamuisin"
+    },
+    {
+      "from": "secrets",
+      "to": "worker",
+      "label": "GITHUB_TOKEN, ACCESS_*",
+      "labelPublic": "ajonaikaiset salaisuudet"
+    },
+    {
+      "from": "worker",
+      "to": "github-api",
+      "label": "workflow_dispatch"
+    },
+    {
+      "from": "github-api",
+      "to": "gha-update",
+      "label": "käynnistää päivitysajon"
+    },
+    {
+      "from": "gha-update",
+      "to": "lounaat-info",
+      "label": "HTTP-haku"
+    },
+    {
+      "from": "gha-update",
+      "to": "chain-apis",
+      "label": "HTTP/JSON-haku"
+    },
+    {
+      "from": "gha-update",
+      "to": "restaurant-sites",
+      "label": "HTTP/PDF-haku"
+    },
+    {
+      "from": "gha-update",
+      "to": "config",
+      "label": "lukee restaurants.json"
+    },
+    {
+      "from": "gha-update",
+      "to": "repo",
+      "label": "commit data/*.json"
+    },
+    {
+      "from": "repo",
+      "to": "gha-tests",
+      "label": "push ja pull request"
+    },
+    {
+      "from": "repo",
+      "to": "workers-builds",
+      "label": "push mainiin"
+    },
+    {
+      "from": "workers-builds",
+      "to": "worker",
+      "label": "julkaisee koodin"
+    },
+    {
+      "from": "workers-builds",
+      "to": "assets",
+      "label": "julkaisee tiedostot"
+    },
+    {
+      "from": "worker",
+      "to": "logs",
+      "label": "lokit ja ajastusten tulos"
+    }
+  ],
+  "ignoreHosts": [
+    "creativecommons.org",
+    "int10h.org",
+    "www.w3.org"
+  ],
+  "inventory": {
+    "keys": [
+      "binding:version_metadata:CF_VERSION_METADATA",
+      "config:restaurants.json",
+      "config:sites.json",
+      "data:lounasdata",
+      "dep:npm:playwright",
+      "dep:npm:wrangler",
+      "dep:pip:beautifulsoup4",
+      "dep:pip:pypdf",
+      "dep:pip:requests",
+      "domain:pinninkatu.aihio.fyi",
+      "domain:rantakadunlounas.aihio.fyi",
+      "domain:ratinanlounas.aihio.fyi",
+      "domain:ruokis.aihio.fyi",
+      "env:ACCESS_AUD",
+      "env:ACCESS_TEAM_DOMAIN",
+      "env:ADMIN_DEV_OPEN",
+      "env:COMMIT_SHA",
+      "env:GITHUB_TOKEN",
+      "host:api.github.com",
+      "host:bistrodindin.com",
+      "host:burgersandwine.fi",
+      "host:creativecommons.org",
+      "host:fi.jamix.cloud",
+      "host:harjunleipomo.fi",
+      "host:huilipiste.fi",
+      "host:int10h.org",
+      "host:johnscotts.se",
+      "host:juvenes.fi",
+      "host:palaute.aihio.fyi",
+      "host:panchovilla.fi",
+      "host:pollos.fi",
+      "host:ristorantemomento.fi",
+      "host:tullintori.fi",
+      "host:viatribunali.fi",
+      "host:www.brander.fi",
+      "host:www.caffitella.fi",
+      "host:www.compass-group.fi",
+      "host:www.google.com",
+      "host:www.lounaat.info",
+      "host:www.pyymaen.fi",
+      "host:www.sodexo.fi",
+      "host:www.w3.org",
+      "source:brander",
+      "source:burgers_wine",
+      "source:caffitella",
+      "source:compass",
+      "source:dindin",
+      "source:harjun_rinkeli",
+      "source:huili",
+      "source:jamix",
+      "source:johnscotts",
+      "source:lospollos",
+      "source:lounaat_info",
+      "source:momento",
+      "source:pancho",
+      "source:pancho_week",
+      "source:pyymaen",
+      "source:sodexo",
+      "source:static",
+      "source:via_tribunali",
+      "storage:localStorage",
+      "workflow:tests.yml",
+      "workflow:update-menus.yml",
+      "wrangler:assets",
+      "wrangler:crons",
+      "wrangler:observability",
+      "wrangler:worker"
+    ],
+    "count": 67
+  }
+}

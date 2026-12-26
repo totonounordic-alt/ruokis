@@ -18,3 +18,5 @@ node_modules
 wrangler.log
 .wrangler
 scheduler.js
+admin.js
+architecture.json

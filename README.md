@@ -30,6 +30,8 @@ kysely säilyvät, ja vanhat data-osoitteet (`/lounasdata*.json`) ohjataan `/dat
 | `tools/` | Piirrosten lähteet (esim. Rantakadun aukio talvi- ja kesäversiona). |
 | `worker.js` | Cloudflare Worker: valitsee toimipisteen osoitteesta ja kirjoittaa linkin esikatselun tiedot sivuun. |
 | `scheduler.js` | Workerin ajastus: käynnistää päivitysajot arkiaamuisin (ajat: `wrangler.jsonc`), koska GitHubin omat ajastukset myöhästyvät tunteja. Tarvitsee Workerin salaisuuden `GITHUB_TOKEN`. |
+| `admin.js` | Ylläpitosivut `/yllapito/`: Cloudflare Access -tarkistus, arkkitehtuurinäkymä (julkaistaan Workerin koodina, ei tiedostona). |
+| `architecture.json` | Arkkitehtuurikuvaus: osat, ryhmät ja yhteydet. Tarkistetaan koodista (`tools/architecture.mjs`). Ei julkaista tiedostona. |
 | `.github/workflows/update-menus.yml` | Päivitysajo; data tarkistetaan ennen tallennusta. GitHubin oma ajastus on varalla. |
 | `.github/workflows/tests.yml` | Testit jokaisesta muutoksesta. |
 
@@ -150,3 +152,43 @@ pääsiäiseen sidotut (pitkäperjantai, 2. pääsiäispäivä, helatorstai) sek
 Pyhä lisätään taulukkoon `FIXED_HOLIDAYS` tai `EASTER_HOLIDAYS`. Pyhäpäivänä sivu näyttää nimen
 päivänapissa ja otsikossa, ilmoituksen listojen yläpuolella ja viikkomenun tai vakiolounaiden kortissa
 huomautuksen, ettei aukioloa ole varmistettu. Yksittäistä paikkaa ei väitetä kiinni ilman lähdettä.
+
+## Arkkitehtuuri-sivu (ylläpito)
+
+`/yllapito/arkkitehtuuri` näyttää palvelun osat ryhmittäin (Ydin, Tiedot, Ulkoiset palvelut,
+Julkaisu, ajastus ja valvonta) ja niiden yhteydet nuolina. Osaa klikkaamalla näkyvät sen tiedot.
+Yläreunassa ovat ympäristö (prod/dev), Workerin versio, commit, julkaisuaika ja kuvauksen
+päivityspäivä. Lähde on `architecture.json`, ei käsin piirretty kuva.
+
+**Ajan tasalla pitäminen**
+
+- `node tools/architecture.mjs --check` (ajetaan CI:ssä joka pushissa ja PR:ssä) lukee
+  `wrangler.jsonc`:n (sidokset, ajastukset, lokit), työnkulut (`.github/workflows`, niiden salaisuudet ja
+  riippuvuudet), Workerin ympäristömuuttujien nimet, `sites.json`:n osoitteet, `restaurants.json`:n
+  listalähteet, koodin ulkoiset osoitteet sekä mahdolliset Dockerfile-, Terraform/OpenTofu- ja
+  muut infratiedostot. Jos koodissa on jotain, jota mikään osa ei luettele `detects`-kentässään,
+  CI epäonnistuu. Poistunut osa näkyy varoituksena.
+- Kun lisäät tai poistat palvelun, salaisuuden, ajastuksen tai ulkoisen osoitteen, päivitä
+  `architecture.json` samassa muutoksessa. `node tools/architecture.mjs --write` lisää puuttuvat
+  osat luonnoksina (täydennä nimi, rooli, ryhmä ja yhteydet) ja päivittää inventaarion.
+  Pelkkä linkki tai lisenssiosoite lisätään `ignoreHosts`-listaan.
+- Tiedostoon kirjoitetaan vain nimiä ja julkisia osoitteita, ei koskaan arvoja. Testi
+  (`tests/architecture.test.mjs`) tarkistaa, ettei tiedostossa ole tokenin tai tilitunnisteen näköisiä merkkijonoja.
+
+**Näkyvyys**
+
+- Oletuksena (`"public": false`) sivu näkyy vain ylläpitäjälle Cloudflare Accessin takana. Muille se
+  on tavallinen 404. Käyttöönotto Cloudflaressa: Zero Trust → Access → Applications → uusi
+  self-hosted-sovellus polulle `ruokis.aihio.fyi/yllapito*` (ja tarvittaessa
+  `pinninkatu.aihio.fyi/yllapito*`), sallittuina ylläpitäjien sähköpostit. Lisää sitten Workerin
+  ajonaikaisiin muuttujiin `ACCESS_TEAM_DOMAIN` (esim. `tiimi.cloudflareaccess.com`) ja `ACCESS_AUD`
+  (sovelluksen Application Audience -tunniste). Worker tarkistaa Accessin JWT:n allekirjoituksen.
+  Ilman näitä muuttujia sivu on piilossa kaikilta.
+- `"public": true` näyttää sivun kaikille ilman muuttujien nimiä, osoitteita, tiedostopolkuja ja
+  inventaariota (`descriptionPublic`/`labelPublic` korvaavat tekstit, joissa on sisäisiä nimiä).
+- Paikallisesti: `npx wrangler dev --var ADMIN_DEV_OPEN:1` avaa sivun vain localhost-osoitteessa.
+
+**Commit-tunniste**: Workerin versio ja julkaisuaika tulevat `CF_VERSION_METADATA`-sidoksesta.
+Commit näkyy, jos Workers Buildsin julkaisukomento asettaa sen, esim.
+`npx wrangler deploy --var COMMIT_SHA:$WORKERS_CI_COMMIT_SHA` (Cloudflare → ruokis → Settings → Build).
+Muuten kohdassa lukee "ei tiedossa".
