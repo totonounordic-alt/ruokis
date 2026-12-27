@@ -14,6 +14,8 @@
 // kuvituksen, jolloin oikea teema näkyy heti ilman välähdystä.
 import conf from "./sites.json";
 import { dispatchUpdate } from "./scheduler.js";
+import arch from "./architecture.json";
+import { adminMode, archView, deployMeta, adminIndexBody, archPageBody } from "./admin.js";
 
 const published = (id) => Boolean(conf.sites[id]) && conf.sites[id].published !== false;
 const networks = conf.networks || {};
@@ -108,12 +110,12 @@ const RETRO_BOOT = `<script>try{var u=new URL(location.href),q=u.searchParams.ge
 const FONT_CREDIT = `<small class="credit">Kirjasin: IBM VGA 8×16, <a href="https://int10h.org/oldschool-pc-fonts/">The Ultimate Oldschool PC Font Pack</a> (VileR), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi">CC BY-SA 4.0</a>.</small>`;
 
 // Yhteinen pohja valintasivulle ja 404-sivulle: tavallinen ja retroulkoasu, DOS-kehote ja -konsoli
-function pageShell({ title, description = "", body, status = 200, sites }) {
+function pageShell({ title, description = "", body, status = 200, sites, wide = false, noindex = false }) {
   const dosSites = JSON.stringify(sites.map(({ id, name, href }) => ({ id, name, href }))).replace(/</g, "\\u003c");
   return new Response(
     `<!DOCTYPE html><html lang="fi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light dark">${noindex ? '\n<meta name="robots" content="noindex, nofollow">' : ""}
 ${RETRO_BOOT}
 <script type="application/json" id="dosSites">${dosSites}</script>
 <script src="/assets/season.js" defer></script>
@@ -135,8 +137,8 @@ footer{color:var(--muted);margin-top:2rem}footer a{color:inherit}.credit{display
 :root[data-retro="1"] h1{font-weight:normal;color:#fff}:root[data-retro="1"] .card{border-radius:0;border:2px solid #fff;box-shadow:6px 6px 0 #000}
 :root[data-retro="1"] .card b{font-weight:normal}:root[data-retro="1"] .card small{color:#55ffff}:root[data-retro="1"] .card img{border-radius:0;image-rendering:pixelated}
 :root[data-retro="1"] pre{color:#fff}:root[data-retro="1"] .dir a{border-radius:0}:root[data-retro="1"] .dir a:hover,:root[data-retro="1"] .dir a:focus-visible{background:#aaaaaa;color:#000;outline:0}
-</style></head><body><main>${body}<footer>${FONT_CREDIT}<div data-dos-prompt></div></footer></main></body></html>`,
-    { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } }
+</style></head><body><main${wide ? ' class="wide"' : ""}>${body}<footer>${FONT_CREDIT}<div data-dos-prompt></div></footer></main></body></html>`,
+    { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...(noindex ? { "x-robots-tag": "noindex, nofollow" } : {}) } }
   );
 }
 
@@ -191,6 +193,25 @@ function notFoundPage(url) {
   });
 }
 
+// Ylläpito (/yllapito/): vain ylläpitäjälle (Cloudflare Access), ks. admin.js. Muuten 404.
+async function adminPage(request, env, url) {
+  const mode = await adminMode(request, env, url, arch);
+  if (!mode) return notFoundPage(url);
+  const path = url.pathname.replace(/\/+$/, "");
+  const prodHosts = Object.values(networks).flatMap((n) => n.hosts || []);
+  const common = { sites: sitesHere(url), noindex: true };
+  if (path === "/yllapito") return pageShell({ ...common, title: "Ylläpito", body: adminIndexBody(mode) });
+  if (path === "/yllapito/arkkitehtuuri") {
+    return pageShell({ ...common, wide: true, title: "Arkkitehtuuri – ylläpito", body: archPageBody(archView(arch, mode), deployMeta(env, url, prodHosts)) });
+  }
+  if (path === "/yllapito/arkkitehtuuri.json") {
+    return new Response(JSON.stringify({ ...archView(arch, mode), deploy: deployMeta(env, url, prodHosts) }, null, 2), {
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+    });
+  }
+  return notFoundPage(url);
+}
+
 // Puuttuva data: koneluettava virhe
 const dataNotFound = () =>
   new Response(JSON.stringify({ error: "not_found", message: "Tätä dataa ei löydy." }), {
@@ -233,6 +254,7 @@ export default {
 
     // Asetukset ja data vain tämän osoitteen verkostoista, jotta verkostot eivät näy toisissaan
     if (url.pathname === "/sites.json") return filteredSites(request, env, url);
+    if (/^\/yllapito(\/|$)/.test(url.pathname)) return adminPage(request, env, url);
     const dataId = url.pathname.match(/^\/data\/([a-z0-9-]+)\.json$/);
     if (dataId && !siteAllowedHere(dataId[1], url)) return dataNotFound();
 

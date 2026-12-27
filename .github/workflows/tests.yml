@@ -1,6 +1,7 @@
 name: Testit
 
-# Hyväksymistestit: sivun logiikka (Node), datan siivous ja julkaisun tarkistus (Python)
+# Hyväksymistestit: sivun logiikka (Node), arkkitehtuurikuvauksen tarkistus, datan siivous ja
+# julkaisun tarkistus (Python)
 # sekä selain- ja osoitetestit paikallista Workeria vasten (Playwright + wrangler dev).
 on:
   push:
@@ -27,7 +28,10 @@ jobs:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4 pypdf
       - name: Sivun logiikka
-        run: node --test tests/logic.test.mjs tests/scheduler.test.mjs
+        run: node --test tests/logic.test.mjs tests/scheduler.test.mjs tests/architecture.test.mjs
+      # Uusi palvelu, salaisuus, ajastus tai ulkoinen osoite koodissa ilman kuvausta -> virhe
+      - name: Arkkitehtuurikuvaus vastaa koodia
+        run: node tools/architecture.mjs --check
       - name: Datan siivous ja julkaisun tarkistus
         run: python -m unittest discover -s tests -v
 
@@ -43,7 +47,8 @@ jobs:
         run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
       - name: Käynnistetään Worker paikallisesti
         run: |
-          npx -y wrangler@4 dev --port 8787 --ip 127.0.0.1 > wrangler.log 2>&1 &
+          # ADMIN_DEV_OPEN avaa ylläpitosivut vain localhost-osoitteessa (testit)
+          npx -y wrangler@4 dev --port 8787 --ip 127.0.0.1 --var ADMIN_DEV_OPEN:1 > wrangler.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8787/sites.json > /dev/null && break; sleep 2; done
       - name: Selain- ja osoitetestit
         run: BASE=http://127.0.0.1:8787 node --test tests/e2e.test.mjs

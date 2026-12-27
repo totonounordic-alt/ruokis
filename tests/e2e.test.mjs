@@ -563,6 +563,41 @@ test("teema: vähennetty liike – ei lumisadetta eikä vilkkumista", { skip }, 
   await ctx.close();
 });
 
+// ---------------------------------------------------------------- ylläpito
+test("ylläpito: arkkitehtuurisivu piilossa ilman kirjautumista", { skip }, async () => {
+  for (const host of ["ruokis.aihio.fyi", "pinninkatu.aihio.fyi"]) {
+    for (const path of ["/yllapito", "/yllapito/arkkitehtuuri", "/yllapito/arkkitehtuuri.json"]) {
+      const r = await get(BASE, path, host, { accept: "text/html" });
+      assert.equal(r.status, 404, host + path);
+      assert.doesNotMatch(r.body, /GITHUB_TOKEN|Arkkitehtuuri/);
+    }
+  }
+  // Kuvaus ei ole julkinen tiedosto
+  assert.equal((await get(BASE, "/architecture.json", "ruokis.aihio.fyi")).status, 404);
+  assert.equal((await get(BASE, "/admin.js", "ruokis.aihio.fyi")).status, 404);
+});
+
+test("ylläpito: arkkitehtuurisivu ryhmittäin, nuolet ja tiedot klikkaamalla (paikallinen kehitys)", { skip }, async () => {
+  await page.goto(BASE + "/yllapito/arkkitehtuuri");
+  await page.waitForSelector(".box");
+  const bands = await page.$$eval(".band h2", (h) => h.map((x) => x.textContent));
+  assert.deepEqual(bands, ["Ydin", "Tiedot", "Ulkoiset palvelut", "Julkaisu, ajastus ja valvonta"]);
+  assert.ok((await page.$$eval("svg.links path.l", (p) => p.length)) >= 15);
+  assert.match(await page.textContent(".arch-meta"), /dev/);
+  assert.match(await page.textContent(".arch-meta"), /Versio/);
+  assert.match(await page.textContent(".arch-meta"), /Commit/);
+  assert.match(await page.textContent(".arch-meta"), /Kuvaus päivitetty \d{4}-\d{2}-\d{2}/);
+  await page.click('.box[data-id="worker"]');
+  assert.equal(await page.getAttribute('.box[data-id="worker"]', "aria-pressed"), "true");
+  assert.match(await page.textContent("#details"), /Rajapinta ja reititys/);
+  assert.match(await page.textContent("#details"), /GitHub API: workflow_dispatch/);
+  assert.ok((await page.$$eval("svg.links path.on", (p) => p.length)) >= 4);
+  assert.equal(await page.getAttribute('meta[name="robots"]', "content"), "noindex, nofollow");
+  const j = JSON.parse(await (await page.request.get(BASE + "/yllapito/arkkitehtuuri.json")).text());
+  assert.equal(j.mode, "admin");
+  assert.equal(j.deploy.environment, "dev");
+});
+
 test("selain: ei JavaScript-virheitä", { skip }, () => {
   assert.deepEqual(errors, []);
 });
