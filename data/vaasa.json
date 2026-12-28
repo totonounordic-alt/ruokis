@@ -1,9 +1,9 @@
 {
   "site": "vaasa",
-  "updated": "28.12.2026 klo 09.51",
-  "checked": "28.12.2026 klo 09.51",
+  "updated": "28.12.2026 klo 11.23",
+  "checked": "28.12.2026 klo 11.23",
   "week": "2026-W53",
-  "contentHash": "a7244f3a43d90121",
+  "contentHash": "343d67197704aa62",
   "restaurants": [
     {
       "id": "wasafiika",
@@ -1067,16 +1067,150 @@
         "Päivän lämpimät ruoat: 7 eri vaihtoehtoa kanaa, porsasta, kalaa ja vegaanisia ruokia",
         "Käsintehty Tandoori Naan -leipä: Tuoreena tandoori-uunista",
         "Basmatiriisi",
-        "Monipuolinen salaattipöytä: Yli 15 eri raikasta salaattivaihtoehtoa, kastikkeita ja pikkelssejä",
+        "Monipuolinen salaattipöytä: Yli 18 eri raikasta salaattivaihtoehtoa, kastikkeita ja pikkelssejä",
         "Ruokajuomat & Jälkiruoka: Mango Lassi sekä kahvi ja tee"
       ],
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Monday menu",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "14,00 €"
+          },
+          {
+            "title": "Chicken in creamy butter sauce recommended",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Chicken wings in spices fried",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Pork in onion curry sauce hot",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Tofu on spinach curry sauce",
+            "diets": [
+              "G",
+              "L",
+              "K"
+            ],
+            "price": null
+          },
+          {
+            "title": "Mix Vegetables in masala sauce",
+            "diets": [
+              "G",
+              "L",
+              "K"
+            ],
+            "price": null
+          },
+          {
+            "title": "Fried veg pakoras",
+            "diets": [
+              "G",
+              "L",
+              "K"
+            ],
+            "price": null
+          },
+          {
+            "title": "Crispy potatoes",
+            "diets": [
+              "G",
+              "L",
+              "K"
+            ],
+            "price": null
+          },
+          {
+            "title": "Basmati Rice",
+            "diets": [
+              "G",
+              "L",
+              "K"
+            ],
+            "price": null
+          },
+          {
+            "title": "Naan bread fresh baked",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Jalebit dessert",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Mango Lassi",
+            "diets": [
+              "G"
+            ],
+            "price": null
+          },
+          {
+            "title": "Masala tea",
+            "diets": [
+              "G",
+              "L",
+              "K"
+            ],
+            "price": null
+          },
+          {
+            "title": "More than 18 fresh salads handmade",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Also vegan",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Pensioner",
+            "diets": [],
+            "price": "13,00 €"
+          },
+          {
+            "title": "Norm price",
+            "diets": [],
+            "price": "14,00 €"
+          },
+          {
+            "title": "Students",
+            "diets": [],
+            "price": "13,50 €"
+          },
+          {
+            "title": "Warm welcome",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Hietasaarenkatu 18 Vaasa",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Www.ravintolasunsari.com",
+            "diets": [],
+            "price": null
           }
         ],
         "1": [

@@ -1,9 +1,9 @@
 {
   "site": "pinninkatu",
-  "updated": "28.12.2026 klo 06.18",
-  "checked": "28.12.2026 klo 09.51",
+  "updated": "28.12.2026 klo 11.23",
+  "checked": "28.12.2026 klo 11.23",
   "week": "2026-W53",
-  "contentHash": "2c31810d51c751a7",
+  "contentHash": "734d5bbac8fe4f4d",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1478,12 +1478,18 @@
         "0": [
           {
             "title": "So warm kasviskeitto",
-            "diets": [],
+            "diets": [
+              "G",
+              "Veg"
+            ],
             "price": null,
             "parts": [
               {
-                "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
-                "diets": []
+                "title": "Kikherne-juureskeitto",
+                "diets": [
+                  "G",
+                  "Veg"
+                ]
               }
             ]
           },
