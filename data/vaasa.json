@@ -1,9 +1,9 @@
 {
   "site": "vaasa",
-  "updated": "28.12.2026 klo 06.18",
-  "checked": "28.12.2026 klo 08.43",
+  "updated": "28.12.2026 klo 09.51",
+  "checked": "28.12.2026 klo 09.51",
   "week": "2026-W53",
-  "contentHash": "12047b2e6ee4da54",
+  "contentHash": "a7244f3a43d90121",
   "restaurants": [
     {
       "id": "wasafiika",
@@ -292,48 +292,127 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/fondis/vaasa"
       },
+      "info": [
+        "Salaattipöytä sisältyy lounaan hintaan 14,90 €."
+      ],
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Kasvismoussaka, mozzarellaa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,90 €",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Dijonkuorrutettua lohta, paahdettua yrttiperunaa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Paneroitua kanaleikettä, chilibearnaise, paahdettua yrttiperunaa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,90 €"
           }
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Kasvismoussaka, mozzarellaa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,90 €",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Paneroitua kampelaa, tartar, höyrytettyä perunaa",
+            "diets": [
+              "L"
+            ],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Pepperjack maustettu lihamureke, kermakastike, höyrytettyä perunaa",
+            "diets": [
+              "G"
+            ],
+            "price": "14,90 €"
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Kasvismoussaka, mozzarellaa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,90 €",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Vegan \"kana\" pita-leipä buffet, coleslaw, marinoitu punasipuli, lohkoperunat",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,90 €"
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Kasvismoussaka, mozzarellaa",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,90 €",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Paneroitua puna-ahventa, yrtti-jogurttikastike, paahdettu yrttiperuna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Porsaan luuton ribs, bbq-kastike, paahdettu yrttiperuna",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "14,90 €"
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Ravintolamme on tänään suljettu",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "kind": "closed"
           }
         ]
-      }
+      },
+      "warnings": [
+        "ke: Veg/K poistettu, tekstissä lihaa tai kalaa: Vegan \"kana\" pita-leipä buffet, coleslaw, marinoitu punasipuli, lohkop"
+      ]
     },
     {
       "id": "vaasa-bank",

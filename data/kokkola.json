@@ -1,9 +1,9 @@
 {
   "site": "kokkola",
-  "updated": "28.12.2026 klo 06.18",
-  "checked": "28.12.2026 klo 08.43",
+  "updated": "28.12.2026 klo 09.51",
+  "checked": "28.12.2026 klo 09.51",
   "week": "2026-W53",
-  "contentHash": "43da2d978142cc9e",
+  "contentHash": "7504ed3e9c2d1f1b",
   "restaurants": [
     {
       "id": "hilda",
@@ -310,18 +310,12 @@
           },
           {
             "title": "Pikku makia & kahvi",
-            "diets": [
-              "G",
-              "L"
-            ],
+            "diets": [],
             "price": null,
             "parts": [
               {
-                "title": "Tyrnirahkaa",
-                "diets": [
-                  "G",
-                  "L"
-                ]
+                "title": "Valkosuklaamousse (A)",
+                "diets": []
               }
             ]
           }
@@ -844,42 +838,151 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Rinkelin pizzat",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "13,40 €"
+          },
+          {
+            "title": "Pasta carbonara",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Paahdettuja kasviksia",
+            "diets": [
+              "G",
+              "M"
+            ],
+            "price": null
+          },
+          {
+            "title": "Tomaatti-vuohenjuustokeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "11,00 €"
           }
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Rapea kana ja mangomajoneesi",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "13,40 €"
+          },
+          {
+            "title": "Kebabkastike",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Riisi",
+            "diets": [
+              "G",
+              "M"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kermainen lohikeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "12,00 €"
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Hampurilaisbuffet",
+            "diets": [
+              "L"
+            ],
+            "price": "13,40 €"
+          },
+          {
+            "title": "Monenmoista täytettä",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": null
+          },
+          {
+            "title": "Ranskalaiset ja majoneesi",
+            "diets": [
+              "G",
+              "M"
+            ],
+            "price": null
+          },
+          {
+            "title": "Juustoinen uunimakkara",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kukkakaalisosekeitto",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "11,00 €"
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Hawajinleike",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €"
+          },
+          {
+            "title": "Bearnaisekastiketta ja ananasta",
+            "diets": [
+              "G",
+              "VL"
+            ],
+            "price": null
+          },
+          {
+            "title": "Ranskalaiset/lohkot ja majoneesi",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": null
+          },
+          {
+            "title": "Vaihtuva kala (mantelikala, lohipalat, kampela ym)",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Kasvissosekeitto koskenlaskijalla",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": "11,00 €",
+            "derived": [
+              "K"
+            ]
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "SULJETTU. MUKAVAA UUTTAVUOTTA",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "kind": "closed"
           }
         ]
       }
