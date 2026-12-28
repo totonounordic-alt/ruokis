@@ -1,9 +1,9 @@
 {
   "site": "vaasa",
-  "updated": "28.12.2026 klo 11.23",
-  "checked": "28.12.2026 klo 11.23",
+  "updated": "28.12.2026 klo 15.13",
+  "checked": "28.12.2026 klo 15.13",
   "week": "2026-W53",
-  "contentHash": "343d67197704aa62",
+  "contentHash": "772887ccfe1642b7",
   "restaurants": [
     {
       "id": "wasafiika",
@@ -317,7 +317,7 @@
             "price": "14,90 €"
           },
           {
-            "title": "Paneroitua kanaleikettä, chilibearnaise, paahdettua yrttiperunaa",
+            "title": "Pitkään haudutettua possun poskea paahdettua yrttiperunaa",
             "diets": [
               "G",
               "L"
@@ -365,7 +365,14 @@
             ]
           },
           {
-            "title": "Vegan \"kana\" pita-leipä buffet, coleslaw, marinoitu punasipuli, lohkoperunat",
+            "title": "Paneroitu kalafile ja lohkoperunat",
+            "diets": [
+              "L"
+            ],
+            "price": "14,90 €"
+          },
+          {
+            "title": "Paistettua kananrintaa & kermainen pestokastike, lohkoperunat",
             "diets": [
               "G",
               "L"
@@ -386,14 +393,14 @@
             ]
           },
           {
-            "title": "Paneroitua puna-ahventa, yrtti-jogurttikastike, paahdettu yrttiperuna",
+            "title": "Paistettua lohta, yrtti-jogurttikastike, kermaperuna",
             "diets": [
               "L"
             ],
             "price": "14,90 €"
           },
           {
-            "title": "Porsaan luuton ribs, bbq-kastike, paahdettu yrttiperuna",
+            "title": "Paneroitu porsaanleike, sienikastike, kermaperuna",
             "diets": [
               "G",
               "L"
@@ -409,10 +416,7 @@
             "kind": "closed"
           }
         ]
-      },
-      "warnings": [
-        "ke: Veg/K poistettu, tekstissä lihaa tai kalaa: Vegan \"kana\" pita-leipä buffet, coleslaw, marinoitu punasipuli, lohkop"
-      ]
+      }
     },
     {
       "id": "vaasa-bank",
@@ -1004,42 +1008,108 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "HOLA AMIGOS, WE ARE BACK",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "HERE IS THE WEEKLY LUNCH"
+          },
+          {
+            "title": "TACO LOCO",
+            "diets": [],
+            "price": "14,50 €",
+            "desc": "Crispy chicken taco with chipotle mayo, pico de gallo salsa, slaw, red onion, korianteri and green salad."
+          },
+          {
+            "title": "QUESADILLA",
+            "diets": [],
+            "price": "14,50 €",
+            "desc": "Classic quesadilla with slow cooked bbq pork, mozzarella, chipotle salsa roja, coleslaw, queso fresco, chipotle mayo, red onion and korianteri."
+          },
+          {
+            "title": "HALLOUMI SALAD",
+            "diets": [],
+            "price": "14,50 €",
+            "desc": "Green mix salad with halloumi, avokado, peaches, pico de gallo, black beans, creme fraiche, queso fresco, tortilla chips, chipotle mayo, pomegranate, cucumber and red onion.",
+            "derived": [
+              "K"
+            ]
           }
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "TACO LOCO",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "14,50 €",
+            "desc": "Crispy chicken taco with chipotle mayo, pico de gallo salsa, slaw, red onion, korianteri and green salad."
+          },
+          {
+            "title": "QUESADILLA",
+            "diets": [],
+            "price": "14,50 €",
+            "desc": "Classic quesadilla with slow cooked bbq pork, mozzarella, chipotle salsa roja, coleslaw, queso fresco, chipotle mayo, red onion and korianteri."
+          },
+          {
+            "title": "HALLOUMI SALAD",
+            "diets": [],
+            "price": "14,50 €",
+            "desc": "Green mix salad with halloumi, avokado, peaches, pico de gallo, black beans, creme fraiche, queso fresco, tortilla chips, chipotle mayo, pomegranate, cucumber and red onion.",
+            "derived": [
+              "K"
+            ]
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "TACO LOCO",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "14,50 €",
+            "desc": "Crispy chicken taco with chipotle mayo, pico de gallo salsa, slaw, red onion, korianteri and green salad."
+          },
+          {
+            "title": "QUESADILLA",
+            "diets": [],
+            "price": "14,50 €",
+            "desc": "Classic quesadilla with slow cooked bbq pork, mozzarella, chipotle salsa roja, coleslaw, queso fresco, chipotle mayo, red onion and korianteri."
+          },
+          {
+            "title": "HALLOUMI SALAD",
+            "diets": [],
+            "price": "14,50 €",
+            "desc": "Green mix salad with halloumi, avokado, peaches, pico de gallo, black beans, creme fraiche, queso fresco, tortilla chips, chipotle mayo, pomegranate, cucumber and red onion.",
+            "derived": [
+              "K"
+            ]
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "TACO LOCO",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": "14,50 €",
+            "desc": "Crispy chicken taco with chipotle mayo, pico de gallo salsa, slaw, red onion, korianteri and green salad."
+          },
+          {
+            "title": "QUESADILLA",
+            "diets": [],
+            "price": "14,50 €",
+            "desc": "Classic quesadilla with slow cooked bbq pork, mozzarella, chipotle salsa roja, coleslaw, queso fresco, chipotle mayo, red onion and korianteri."
+          },
+          {
+            "title": "HALLOUMI SALAD",
+            "diets": [],
+            "price": "14,50 €",
+            "desc": "Green mix salad with halloumi, avokado, peaches, pico de gallo, black beans, creme fraiche, queso fresco, tortilla chips, chipotle mayo, pomegranate, cucumber and red onion.",
+            "derived": [
+              "K"
+            ]
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "WE ARE CLOSED TODAY",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "kind": "closed"
           }
         ]
       }

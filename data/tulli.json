@@ -1,9 +1,9 @@
 {
   "site": "tulli",
-  "updated": "28.12.2026 klo 11.23",
-  "checked": "28.12.2026 klo 11.23",
+  "updated": "28.12.2026 klo 15.13",
+  "checked": "28.12.2026 klo 15.13",
   "week": "2026-W53",
-  "contentHash": "734d5bbac8fe4f4d",
+  "contentHash": "7f87655922476d49",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1871,10 +1871,47 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Juustoinen Uunimakkara ja muusi",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Pasta Di Pollo",
+            "diets": [
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Lihapullat Tomaattikastikkeessa ja riisi",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Kasvikset Pestolla",
+            "diets": [
+              "G",
+              "L"
+            ],
+            "price": null
+          },
+          {
+            "title": "Monipuolinen pizza- ja hot wings buffet",
             "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "price": null
+          },
+          {
+            "title": "Jälkiruokana jogurttikakkua ja vaniljavanukasta",
+            "diets": [
+              "L"
+            ],
+            "price": null
           }
         ],
         "2": [
@@ -1895,10 +1932,10 @@
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Ei lounasta!",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "kind": "closed"
           }
         ]
       }

@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "28.12.2026 klo 06.18",
-  "checked": "28.12.2026 klo 11.23",
+  "updated": "28.12.2026 klo 15.13",
+  "checked": "28.12.2026 klo 15.13",
   "week": "2026-W53",
-  "contentHash": "6acc49b37848e0de",
+  "contentHash": "5704ca6a446e1482",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -88,9 +88,8 @@
             "price": "11,90 €",
             "parts": [
               {
-                "title": "Paneroitua kanaa & hunaja-sinappidippi",
+                "title": "Crisby chicken & hunaja-sinappidippi",
                 "diets": [
-                  "G",
                   "L"
                 ]
               },
@@ -679,42 +678,237 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Scapece (valkoinen)",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Fior di Latte-mozzarellaa, valkosipulia, kesä- kurpitsaa, balsamicosiirappia, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Peperone",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Fior di Latte mozzarellaa, tomaattikastiketta napolilaisista tomaateista, Guancialea, paprikaa, chiliä, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Katkarapu Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, katkarapuja, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Kasvis Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, paistettua kasvisproteinia, parmesaanijuustoa, krutonkeja",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Lasagne Della Nonna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Perinteistä lasagnea Via Tribunalin tyyliin ja pieni salaatti. Käytämme 100 % suomalaista naudan jauhelihaa."
           }
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Scapece (valkoinen)",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Fior di Latte-mozzarellaa, valkosipulia, kesä- kurpitsaa, balsamicosiirappia, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Peperone",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Fior di Latte mozzarellaa, tomaattikastiketta napolilaisista tomaateista, Guancialea, paprikaa, chiliä, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Katkarapu Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, katkarapuja, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Kasvis Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, paistettua kasvisproteinia, parmesaanijuustoa, krutonkeja",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Lasagne Della Nonna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Perinteistä lasagnea Via Tribunalin tyyliin ja pieni salaatti. Käytämme 100 % suomalaista naudan jauhelihaa."
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Scapece (valkoinen)",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Fior di Latte-mozzarellaa, valkosipulia, kesä- kurpitsaa, balsamicosiirappia, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Peperone",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Fior di Latte mozzarellaa, tomaattikastiketta napolilaisista tomaateista, Guancialea, paprikaa, chiliä, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Katkarapu Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, katkarapuja, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Kasvis Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, paistettua kasvisproteinia, parmesaanijuustoa, krutonkeja",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Lasagne Della Nonna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Perinteistä lasagnea Via Tribunalin tyyliin ja pieni salaatti. Käytämme 100 % suomalaista naudan jauhelihaa."
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Scapece (valkoinen)",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Fior di Latte-mozzarellaa, valkosipulia, kesä- kurpitsaa, balsamicosiirappia, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Peperone",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Fior di Latte mozzarellaa, tomaattikastiketta napolilaisista tomaateista, Guancialea, paprikaa, chiliä, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Katkarapu Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, katkarapuja, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Kasvis Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, paistettua kasvisproteinia, parmesaanijuustoa, krutonkeja",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Lasagne Della Nonna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Perinteistä lasagnea Via Tribunalin tyyliin ja pieni salaatti. Käytämme 100 % suomalaista naudan jauhelihaa."
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Scapece (valkoinen)",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Fior di Latte-mozzarellaa, valkosipulia, kesä- kurpitsaa, balsamicosiirappia, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Peperone",
+            "diets": [
+              "VL"
+            ],
+            "price": "14,00 €",
+            "desc": "Fior di Latte mozzarellaa, tomaattikastiketta napolilaisista tomaateista, Guancialea, paprikaa, chiliä, basilikaa, oliiviöljyä"
+          },
+          {
+            "title": "Katkarapu Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, katkarapuja, parmesaanijuustoa, krutonkeja"
+          },
+          {
+            "title": "Kasvis Caesar",
+            "diets": [
+              "PG",
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Romaine-salaattia, Caesar-kastiketta, paistettua kasvisproteinia, parmesaanijuustoa, krutonkeja",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Lasagne Della Nonna",
+            "diets": [
+              "L"
+            ],
+            "price": "14,00 €",
+            "desc": "Perinteistä lasagnea Via Tribunalin tyyliin ja pieni salaatti. Käytämme 100 % suomalaista naudan jauhelihaa."
           }
         ]
       }
