@@ -1,9 +1,9 @@
 {
   "site": "kokkola",
-  "updated": "28.12.2026 klo 09.51",
-  "checked": "28.12.2026 klo 15.13",
+  "updated": "28.12.2026 klo 19.14",
+  "checked": "28.12.2026 klo 19.14",
   "week": "2026-W53",
-  "contentHash": "7504ed3e9c2d1f1b",
+  "contentHash": "2d888584af53b580",
   "restaurants": [
     {
       "id": "hilda",
@@ -1074,10 +1074,51 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Lounasbuffet",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "parts": [
+              {
+                "title": "Lihapullat pippuri kastikkeessa naudan",
+                "diets": []
+              },
+              {
+                "title": "Madezin kana schnitzel",
+                "diets": []
+              },
+              {
+                "title": "Norm&Pannu pizzat",
+                "diets": []
+              },
+              {
+                "title": "Bernais kastike",
+                "diets": []
+              },
+              {
+                "title": "Riisi",
+                "diets": []
+              },
+              {
+                "title": "Maalaisranskalaiset",
+                "diets": []
+              },
+              {
+                "title": "Salaatti pöytä",
+                "diets": []
+              },
+              {
+                "title": "Jälkiruoka",
+                "diets": []
+              },
+              {
+                "title": "0.33Limsa",
+                "diets": []
+              },
+              {
+                "title": "Kahvi/Tee",
+                "diets": []
+              }
+            ]
           }
         ],
         "2": [
