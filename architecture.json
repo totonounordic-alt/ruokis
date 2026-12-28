@@ -48,14 +48,14 @@
       "role": "Jakelu ja HTTPS",
       "group": "core",
       "icon": "globe",
-      "description": "Omat osoitteet ohjataan ruokis-Workerille. Verkostot pidetään erillään: ruokis-osoitteessa Kokkola, Ratina ja Vaasa, Pinninkadulla oma osoite. Vanhat osoitteet ohjataan pysyvästi (301) uusiin.",
+      "description": "Omat osoitteet ohjataan ruokis-Workerille. ruokis.aihio.fyi:ssä kaikki toimipisteet polkuina (Kokkola, Ratina, Tulli, Vaasa) ja juuressa valintasivu. Vanhat osoitteet ohjataan pysyvästi (301) uusiin; pinninkatu.aihio.fyi -> /tulli siirtää selaimen tallennetut valinnat kertaalleen siirtosivun kautta.",
       "evidence": [
         "sites.json",
         "worker.js"
       ],
       "domains": [
         "ruokis.aihio.fyi",
-        "pinninkatu.aihio.fyi",
+        "pinninkatu.aihio.fyi (301 -> /tulli)",
         "rantakadunlounas.aihio.fyi (301)",
         "ratinanlounas.aihio.fyi (301)"
       ],
@@ -66,7 +66,7 @@
         "domain:ratinanlounas.aihio.fyi"
       ],
       "confidence": "code",
-      "descriptionPublic": "Omat osoitteet ohjataan Workerille. Toimipisteverkostot pidetään erillään, ja vanhat osoitteet ohjataan pysyvästi (301) uusiin."
+      "descriptionPublic": "Omat osoitteet ohjataan Workerille. Kaikki toimipisteet ovat samassa osoitteessa, ja vanhat osoitteet ohjataan pysyvästi (301) uusiin."
     },
     {
       "id": "worker",

@@ -1,12 +1,14 @@
 // Palvelee kaikkia toimipisteiden lounassivuja samasta koodista (sites.json).
 //
 // Toimipisteet kuuluvat verkostoihin (sites.json: networks):
-//   - toimipiste omassa osoitteessaan: hosts, esim. pinninkatu.aihio.fyi/
 //   - verkoston toimipisteet polkuina: esim. ruokis.aihio.fyi/kokkola, juuressa valintasivu
-//   - vanhat osoitteet (legacyHosts) ohjataan uuteen osoitteeseen
+//   - toimipiste omassa osoitteessaan: hosts (tällä hetkellä ei käytössä)
+//   - vanhat osoitteet (legacyHosts) ohjataan uuteen osoitteeseen (301)
+//   - vanhat toimipisteavaimet (legacyIds, esim. pinninkatu -> tulli): /<avain> ja
+//     /data/<avain>.json ohjataan uuteen avaimeen
 //   - fallbackHosts: väliaikaiset osoitteet, joissa verkoston polut toimivat ennen oman
 //     osoitteen käyttöönottoa
-// Toimipistettä ei näytetä toisen verkoston osoitteessa, joten verkostot pysyvät erillään.
+// Toimipistettä ei näytetä toisen verkoston osoitteessa (jos verkostoja on useampi).
 //
 // Somepalvelut (WhatsApp, Facebook, Slack ym.) lukevat linkin esikatselun HTML:stä ilman
 // JavaScriptiä, joten toimipisteen otsikko, kuvaus ja kuva kirjoitetaan sivuun jo täällä.
@@ -33,20 +35,63 @@ function networksFor(host) {
 const LEGACY_DATA = /^\/lounasdata(-[a-z]+)?\.json$/;
 function legacyPath(id, pathname) {
   if (LEGACY_DATA.test(pathname)) return `/data/${id}.json`; // vanhan sivun data-osoite
+  const oldData = pathname.match(/^\/data\/([a-z0-9-]+)\.json$/);
+  if (oldData && (conf.sites[id].legacyIds || []).includes(oldData[1])) return `/data/${id}.json`;
   if (/^\/(data|assets)\//.test(pathname) || pathname === "/sites.json") return pathname;
   const m = pathname.match(/^\/([a-z0-9-]+)\/?$/);
   if (m && conf.sites[m[1]] && conf.sites[m[1]].network === conf.sites[id].network) return "/" + m[1];
   return "/" + id; // juuri, /tampere, /index.html ja muut vanhat polut
 }
 
-function legacyRedirect(url) {
+// Vanhan avaimen polut samassa osoitteessa: /pinninkatu -> /tulli, /data/pinninkatu.json -> /data/tulli.json
+function legacyIdPath(pathname) {
+  const m = pathname.match(/^\/(?:data\/([a-z0-9-]+)\.json|([a-z0-9-]+)\/?)$/);
+  if (!m) return null;
+  const old = m[1] || m[2];
+  if (conf.sites[old]) return null;
+  const id = Object.keys(conf.sites).find((k) => published(k) && (conf.sites[k].legacyIds || []).includes(old));
+  if (!id) return null;
+  return m[1] ? `/data/${id}.json` : `/${id}`;
+}
+
+function legacyRedirect(request, url) {
   for (const [id, site] of Object.entries(conf.sites)) {
     if (published(id) && (site.legacyHosts || []).includes(url.hostname)) {
       const home = (networks[site.network] || {}).hosts || [];
-      if (home.length) return Response.redirect(`https://${home[0]}${legacyPath(id, url.pathname)}${url.search}`, 301);
+      if (!home.length) continue;
+      const target = `https://${home[0]}${legacyPath(id, url.pathname)}${url.search}`;
+      // Selaimen tallennetut valinnat (suosikit, alue, retro) ovat osoitekohtaisia, joten sivun
+      // avaus vanhassa osoitteessa käy kerran siirtosivun kautta. Muut pyynnöt: suora 301.
+      if ((site.legacyIds || []).length && isPagePath(url.pathname) && request.method === "GET" && wantsHtml(request)) {
+        return storageHandoff(id, site.legacyIds, target);
+      }
+      return Response.redirect(target, 301);
     }
   }
+  const moved = legacyIdPath(url.pathname);
+  if (moved && siteAllowedHere(moved.replace(/^\/(data\/)?|\.json$/g, ""), url)) return Response.redirect(`${url.origin}${moved}${url.search}`, 301);
   return null;
+}
+
+const isPagePath = (p) => p === "/" || p === "/index.html" || /^\/[a-z0-9-]+\/?$/.test(p);
+
+// Siirtosivu: lukee vanhan osoitteen tallennetut valinnat ja vie ne uuteen osoitteeseen
+// (#siirto=…, index.html tallentaa ne, jos uudessa osoitteessa ei vielä ole omia). Kerran.
+function storageHandoff(id, oldIds, target) {
+  const cfg = JSON.stringify({ id, oldIds, target }).replace(/</g, "\\u003c");
+  const t = esc(target);
+  return new Response(
+    `<!DOCTYPE html><html lang="fi"><head><meta charset="UTF-8"><meta name="robots" content="noindex">
+<link rel="canonical" href="${t}"><title>Siirretty</title><noscript><meta http-equiv="refresh" content="0;url=${t}"></noscript>
+<script>(function(){var c=${cfg},to=c.target;try{if(!localStorage.getItem("ruokis_siirretty")){var d={site:c.id},any=false;
+c.oldIds.forEach(function(o){var f=localStorage.getItem("ruokis_favs_"+o),g=localStorage.getItem("ruokis_group_"+o);
+if(f&&!d.favs){try{d.favs=JSON.parse(f);any=true}catch(e){}}if(g&&!d.group){d.group=g;any=true}});
+var r=localStorage.getItem("ruokis_retro");if(r==="1"||r==="0"){d.retro=r;any=true}
+if(any)to+="#siirto="+btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+localStorage.setItem("ruokis_siirretty","1")}}catch(e){}location.replace(to)})();</script>
+</head><body><p>Sivu on siirtynyt: <a href="${t}">${t}</a></p></body></html>`,
+    { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } }
+  );
 }
 
 function siteFor(url) {
@@ -249,7 +294,7 @@ export default {
 
   async fetch(request, env) {
     const url = new URL(request.url);
-    const redirect = legacyRedirect(url);
+    const redirect = legacyRedirect(request, url);
     if (redirect) return redirect;
 
     // Asetukset ja data vain tämän osoitteen verkostoista, jotta verkostot eivät näy toisissaan
@@ -258,7 +303,7 @@ export default {
     const dataId = url.pathname.match(/^\/data\/([a-z0-9-]+)\.json$/);
     if (dataId && !siteAllowedHere(dataId[1], url)) return dataNotFound();
 
-    const isPage = url.pathname === "/" || url.pathname === "/index.html" || /^\/[a-z0-9-]+\/?$/.test(url.pathname);
+    const isPage = isPagePath(url.pathname);
     if (!isPage) {
       const res = await env.ASSETS.fetch(request);
       if (res.status !== 404) return res;

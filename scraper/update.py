@@ -4,7 +4,7 @@ Toimipisteet ovat tiedostossa sites.json ja ravintolat rekisterissä restaurants
 Jokainen ravintola haetaan kerran, vaikka se näkyisi usean toimipisteen sivulla.
 
 Käyttö: python scraper/update.py            (kaikki toimipisteet)
-        python scraper/update.py pinninkatu (vain yksi)
+        python scraper/update.py tulli (vain yksi)
 """
 import json
 import math

@@ -13,6 +13,29 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/tullintori-favicon-32.png" id="faviconPng" />
   <link rel="apple-touch-icon" href="/assets/tullintori-apple-touch-icon.png" id="touchIcon" />
   <script>
+    // Siirto vanhasta osoitteesta (Workerin siirtosivu): #siirto=<base64url JSON>. Tallennetaan
+    // vain ne valinnat, joita tässä osoitteessa ei vielä ole, ja poistetaan tunniste osoitteesta.
+    (function () {
+      try {
+        var m = location.hash.match(/^#siirto=([A-Za-z0-9_-]{1,4000})$/);
+        if (!m) return;
+        history.replaceState(null, "", location.pathname + location.search);
+        var b = m[1].replace(/-/g, "+").replace(/_/g, "/");
+        var d = JSON.parse(decodeURIComponent(escape(atob(b + "===".slice((b.length + 3) % 4)))));
+        var id = String(d.site || "");
+        if (!/^[a-z0-9-]{1,40}$/.test(id)) return;
+        if (Array.isArray(d.favs) && !localStorage.getItem("ruokis_favs_" + id)) {
+          var f = d.favs.filter(function (x) { return typeof x === "string" && /^[a-z0-9-]{1,60}$/.test(x); }).slice(0, 100);
+          if (f.length) localStorage.setItem("ruokis_favs_" + id, JSON.stringify(f));
+        }
+        if (typeof d.group === "string" && d.group.length <= 60 && !localStorage.getItem("ruokis_group_" + id)) {
+          localStorage.setItem("ruokis_group_" + id, d.group);
+        }
+        if ((d.retro === "1" || d.retro === "0") && localStorage.getItem("ruokis_retro") === null) {
+          localStorage.setItem("ruokis_retro", d.retro);
+        }
+      } catch (e) {}
+    })();
     // Retrotila (luonnos): ?retro=1 / ?retro=0, valinta muistetaan selaimessa
     (function () {
       try {
@@ -21,7 +44,7 @@
         if (localStorage.getItem("ruokis_retro") === "1") document.documentElement.dataset.retro = "1";
       } catch (e) {}
     })();
-    // Toimipiste: Workerin asettama data-site > ?paikka=… > polku /pinninkatu
+    // Toimipiste: Workerin asettama data-site > ?paikka=… > polku /tulli
     (function () {
       var root = document.documentElement;
       if (root.dataset.site) return;
@@ -2278,7 +2301,21 @@
     }
 
     // Ottaa toimipisteen asetukset käyttöön (otsikot, teema, kuvakkeet, kuvitus)
+    // Vanhan toimipisteavaimen (sites.json: legacyIds) tallennetut valinnat uudelle avaimelle
+    function migrateLegacyKeys(id, oldIds) {
+      try {
+        for (const old of oldIds || []) {
+          for (const key of ["ruokis_favs_", "ruokis_group_"]) {
+            const v = localStorage.getItem(key + old);
+            if (v !== null && localStorage.getItem(key + id) === null) localStorage.setItem(key + id, v);
+            localStorage.removeItem(key + old);
+          }
+        }
+      } catch (e) {}
+    }
+
     function applySite(id, cfg) {
+      migrateLegacyKeys(id, cfg.legacyIds);
       SITE_ID = id;
       SITE = cfg;
       favorites = loadSavedFavorites();

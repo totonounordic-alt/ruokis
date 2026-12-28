@@ -25,32 +25,28 @@ function get(base, path, host, headers = {}) {
 const siteOf = (body) => (body.match(/data-site="([a-z]+)"/) || [])[1];
 
 // ---------------------------------------------------------------- domainit
-test("domainit: pinninkatu.aihio.fyi näyttää vain Pinninkadun", { skip }, async () => {
-  assert.equal(siteOf((await get(BASE, "/", "pinninkatu.aihio.fyi")).body), "pinninkatu");
-  for (const id of ["kokkola", "ratina", "vaasa"]) {
-    assert.equal((await get(BASE, "/" + id, "pinninkatu.aihio.fyi")).status, 404, id);
-    assert.equal((await get(BASE, `/data/${id}.json`, "pinninkatu.aihio.fyi")).status, 404, id);
-  }
-  const p = JSON.parse((await get(BASE, "/sites.json", "pinninkatu.aihio.fyi")).body);
-  assert.deepEqual(Object.keys(p.sites), ["pinninkatu"]);
-});
-
-test("domainit: ruokis.aihio.fyi näyttää vain oman verkostonsa (ei Pinninkatua)", { skip }, async () => {
+test("domainit: ruokis.aihio.fyi näyttää kaikki neljä toimipistettä", { skip }, async () => {
   const home = await get(BASE, "/", "ruokis.aihio.fyi");
   assert.equal(home.status, 200);
-  for (const id of ["kokkola", "ratina", "vaasa"]) assert.match(home.body, new RegExp(`href="/${id}"`));
-  assert.doesNotMatch(home.body, /pinninkatu/i);
-  assert.equal((await get(BASE, "/pinninkatu", "ruokis.aihio.fyi")).status, 404);
+  const order = [...home.body.matchAll(/class="card" href="\/([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(order, ["kokkola", "ratina", "tulli", "vaasa"]);
+  assert.match(home.body, /Tullin lounas/);
+  assert.doesNotMatch(home.body, /pinninka/i);
+  const t = await get(BASE, "/tulli", "ruokis.aihio.fyi");
+  assert.equal(t.status, 200);
+  assert.equal(siteOf(t.body), "tulli");
+  assert.match(t.body, /<title>Tullin lounas – Tampere<\/title>/);
+  assert.match(t.body, /data-theme="tullintori"/);
 });
 
-test("domainit: asetukset ja data vain osoitteen omasta verkostosta", { skip }, async () => {
+test("domainit: asetukset ja data", { skip }, async () => {
   const r = await get(BASE, "/sites.json", "ruokis.aihio.fyi");
   assert.equal(r.status, 200);
   const conf = JSON.parse(r.body);
-  assert.deepEqual(Object.keys(conf.sites).sort(), ["kokkola", "ratina", "vaasa"]);
-  assert.doesNotMatch(r.body, /pinninkatu/i);
-  assert.equal((await get(BASE, "/data/pinninkatu.json", "ruokis.aihio.fyi")).status, 404);
-  assert.equal((await get(BASE, "/data/vaasa.json", "ruokis.aihio.fyi")).status, 200);
+  assert.deepEqual(Object.keys(conf.sites), ["kokkola", "ratina", "tulli", "vaasa"]);
+  assert.equal(conf.sites.tulli.data, "data/tulli.json");
+  for (const id of ["kokkola", "ratina", "tulli", "vaasa"]) assert.equal((await get(BASE, `/data/${id}.json`, "ruokis.aihio.fyi")).status, 200, id);
+  assert.equal(JSON.parse((await get(BASE, "/data/tulli.json", "ruokis.aihio.fyi")).body).site, "tulli");
 });
 
 test("domainit: valintasivulla sama DOS-kehote", { skip }, async () => {
@@ -60,31 +56,22 @@ test("domainit: valintasivulla sama DOS-kehote", { skip }, async () => {
   assert.equal((await get(BASE, "/assets/dos-prompt.js", "ruokis.aihio.fyi")).status, 200);
 });
 
-test("404: oma sivu oikealla statuksella, vain oman verkoston toimipisteet", { skip }, async () => {
+test("404: oma sivu oikealla statuksella, kaikki toimipisteet", { skip }, async () => {
   const html = { accept: "text/html" };
   const r = await get(BASE, "/ei/ole/olemassa", "ruokis.aihio.fyi", html);
   assert.equal(r.status, 404);
   assert.match(r.body, /Tätä sivua ei löydy/);
   assert.match(r.body, /Bad command or file name/);
-  for (const id of ["kokkola", "ratina", "vaasa"]) assert.match(r.body, new RegExp(`href="/${id}"`));
-  assert.doesNotMatch(r.body, /pinninkatu/i);
+  for (const id of ["kokkola", "ratina", "tulli", "vaasa"]) assert.match(r.body, new RegExp(`href="/${id}"`));
+  const dos = JSON.parse(r.body.match(/<script type="application\/json" id="dosSites">([^<]*)<\/script>/)[1]);
+  assert.deepEqual(dos.map((s) => s.id), ["kokkola", "ratina", "tulli", "vaasa"]);
+  assert.doesNotMatch(r.body, /pinninka/i);
   assert.match(r.body, /data-dos-prompt/);
-  // Toisen verkoston toimipiste ruokis-osoitteessa: sama 404
-  const other = await get(BASE, "/pinninkatu", "ruokis.aihio.fyi", html);
-  assert.equal(other.status, 404);
-  assert.doesNotMatch(other.body, /pinninkatu"/i);
-  // Pinninkadun 404 ei mainitse ruokis-sivuja
-  const p = await get(BASE, "/kokkola", "pinninkatu.aihio.fyi", html);
-  assert.equal(p.status, 404);
-  assert.match(p.body, /href="\/"/);
-  assert.doesNotMatch(p.body, /kokkola"|ratina|vaasa|ruokis\.aihio/i);
   // Data: koneluettava virhe
-  for (const [host, path] of [["ruokis.aihio.fyi", "/data/pinninkatu.json"], ["ruokis.aihio.fyi", "/data/eiole.json"]]) {
-    const d = await get(BASE, path, host);
-    assert.equal(d.status, 404, path);
-    assert.match(d.headers["content-type"], /application\/json/);
-    assert.equal(JSON.parse(d.body).error, "not_found");
-  }
+  const d = await get(BASE, "/data/eiole.json", "ruokis.aihio.fyi");
+  assert.equal(d.status, 404);
+  assert.match(d.headers["content-type"], /application\/json/);
+  assert.equal(JSON.parse(d.body).error, "not_found");
 });
 
 test("domainit: vanhat osoitteet ohjataan pysyvästi kanoniseen osoitteeseen", { skip }, async () => {
@@ -93,17 +80,39 @@ test("domainit: vanhat osoitteet ohjataan pysyvästi kanoniseen osoitteeseen", {
     ["rantakadunlounas.aihio.fyi", "/?paiva=ti&retro=1", "/kokkola?paiva=ti&retro=1"],
     ["rantakadunlounas.aihio.fyi", "/lounasdata.json", "/data/kokkola.json"],
     ["rantakadunlounas.aihio.fyi", "/vaasa", "/vaasa"],
-    ["rantakadunlounas.aihio.fyi", "/pinninkatu", "/kokkola"],
+    ["rantakadunlounas.aihio.fyi", "/tulli", "/tulli"],
     ["ratinanlounas.aihio.fyi", "/", "/ratina"],
     ["ratinanlounas.aihio.fyi", "/tampere", "/ratina"],
     ["ratinanlounas.aihio.fyi", "/lounasdata-tampere.json", "/data/ratina.json"],
     ["ratinanlounas.aihio.fyi", "/data/ratina.json", "/data/ratina.json"],
+    // Pinninkatu -> Tulli: juuri, kysely säilyy, vanha data-osoite, muut polut
+    ["pinninkatu.aihio.fyi", "/", "/tulli"],
+    ["pinninkatu.aihio.fyi", "/?paiva=pe&retro=1", "/tulli?paiva=pe&retro=1"],
+    ["pinninkatu.aihio.fyi", "/data/pinninkatu.json", "/data/tulli.json"],
+    ["pinninkatu.aihio.fyi", "/data/pinninkatu.json?v=2", "/data/tulli.json?v=2"],
+    ["pinninkatu.aihio.fyi", "/kokkola", "/kokkola"],
+    ["pinninkatu.aihio.fyi", "/ei-ole", "/tulli"],
+    ["pinninkatu.aihio.fyi", "/sites.json", "/sites.json"],
+    ["ruokis.aihio.fyi", "/pinninkatu", "/tulli"],
+    ["ruokis.aihio.fyi", "/pinninkatu/?paiva=ke", "/tulli?paiva=ke"],
+    ["ruokis.aihio.fyi", "/data/pinninkatu.json", "/data/tulli.json"],
   ];
   for (const [host, path, target] of cases) {
     const r = await get(BASE, path, host);
     assert.equal(r.status, 301, host + path);
-    assert.equal(r.headers.location, `https://ruokis.aihio.fyi${target}`, host + path);
+    // Saman osoitteen ohjaus käyttää pyynnön protokollaa (paikallisesti http, tuotannossa https)
+    const loc = new URL(r.headers.location);
+    assert.equal(loc.host + loc.pathname + loc.search, `ruokis.aihio.fyi${target}`, host + path);
+    if (host !== "ruokis.aihio.fyi") assert.equal(loc.protocol, "https:", host + path);
   }
+  // Selaimen sivupyyntö vanhassa osoitteessa: kertaluonteinen siirtosivu (valintojen siirto), sama kohde
+  const h = await get(BASE, "/?paiva=pe", "pinninkatu.aihio.fyi", { accept: "text/html" });
+  assert.equal(h.status, 200);
+  assert.match(h.body, /<link rel="canonical" href="https:\/\/ruokis\.aihio\.fyi\/tulli\?paiva=pe">/);
+  assert.match(h.body, /http-equiv="refresh" content="0;url=https:\/\/ruokis\.aihio\.fyi\/tulli\?paiva=pe"/);
+  assert.equal(h.headers["cache-control"], "no-store");
+  // Data ja muut kuin sivupyynnöt: suora 301 myös selaimelta
+  assert.equal((await get(BASE, "/data/pinninkatu.json", "pinninkatu.aihio.fyi", { accept: "text/html" })).status, 301);
 });
 
 // ---------------------------------------------------------------- selain
@@ -113,9 +122,9 @@ const errors = [];
 before(async () => {
   if (skip) return;
   const { chromium, devices } = require("playwright");
-  // ruokis.aihio.fyi paikalliseen Workeriin, jotta valintasivu (verkoston juuri) on testattavissa
+  // ruokis.aihio.fyi ja vanha pinninkatu.aihio.fyi paikalliseen Workeriin (valintasivu ja ohjaukset)
   const u = new URL(BASE);
-  browser = await chromium.launch({ args: [`--host-resolver-rules=MAP ruokis.aihio.fyi ${u.hostname}:${u.port}`] });
+  browser = await chromium.launch({ args: [`--host-resolver-rules=MAP ruokis.aihio.fyi ${u.hostname}:${u.port}, MAP pinninkatu.aihio.fyi ${u.hostname}:${u.port}`] });
   const ctx = await browser.newContext({ ...devices["Pixel 7"] });
   page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
@@ -128,6 +137,47 @@ async function open(path) {
   await page.goto(BASE + path);
   await page.waitForSelector(".restaurant-card, .notice-box h2, .empty-box", { timeout: 15000 });
 }
+
+test("pinninkatu -> tulli: suosikit, alue ja retro siirtyvät vanhasta osoitteesta uuteen", { skip }, async () => {
+  // https-osoitteet paikalliseen Workeriin (Host säilyy), jotta ohjaukset ja osoitekohtainen tallennus ovat kuten tuotannossa
+  const ctx = await browser.newContext();
+  await ctx.route(/^https:\/\/(ruokis|pinninkatu)\.aihio\.fyi\//, async (r) => {
+    const u = new URL(r.request().url());
+    const headers = { ...r.request().headers(), host: u.host };
+    await r.fulfill({ response: await r.fetch({ url: BASE + u.pathname + u.search, headers, maxRedirects: 0 }) });
+  });
+  try {
+    // Vanhan osoitteen tallennetut valinnat
+    const old = await ctx.newPage();
+    await old.route("https://pinninkatu.aihio.fyi/**", (r) => r.fulfill({ contentType: "text/html", body: "<!DOCTYPE html><title>vanha</title>" }));
+    await old.goto("https://pinninkatu.aihio.fyi/__seed");
+    await old.evaluate(() => {
+      localStorage.setItem("ruokis_favs_pinninkatu", JSON.stringify(["aloha-ramen", "2hk"]));
+      localStorage.setItem("ruokis_group_pinninkatu", "Muut");
+      localStorage.setItem("ruokis_retro", "1");
+    });
+    await old.unroute("https://pinninkatu.aihio.fyi/**");
+    await old.close();
+    const p = await ctx.newPage();
+    await p.goto("https://pinninkatu.aihio.fyi/?paiva=ma", { waitUntil: "commit" });
+    await p.waitForURL(/ruokis\.aihio\.fyi\/tulli/);
+    await p.waitForSelector(".restaurant-card");
+    assert.equal(new URL(p.url()).pathname, "/tulli");
+    assert.equal(new URL(p.url()).hash, "");
+    const st = await p.evaluate(() => ({ favs: localStorage.getItem("ruokis_favs_tulli"), group: localStorage.getItem("ruokis_group_tulli"), retro: localStorage.getItem("ruokis_retro"), mode: document.documentElement.dataset.retro }));
+    assert.deepEqual(JSON.parse(st.favs), ["aloha-ramen", "2hk"]);
+    assert.equal(st.group, "Muut");
+    assert.equal(st.retro, "1");
+    assert.equal(st.mode, "1");
+    assert.equal(await p.$$eval(".restaurant-card .fav-btn.active, .restaurant-card [aria-pressed=\"true\"]", (e) => e.length) >= 1, true);
+    // Uuden osoitteen omia valintoja ei ylikirjoiteta
+    await p.evaluate(() => localStorage.setItem("ruokis_favs_tulli", JSON.stringify(["semafori"])));
+    await p.goto("https://ruokis.aihio.fyi/tulli#siirto=" + Buffer.from(JSON.stringify({ site: "tulli", favs: ["delhi-house"] })).toString("base64url"));
+    assert.deepEqual(JSON.parse(await p.evaluate(() => localStorage.getItem("ruokis_favs_tulli"))), ["semafori"]);
+  } finally {
+    await ctx.close();
+  }
+});
 
 test("selain: päivänapeissa päivämäärät ja otsikossa koko päivämäärä", { skip }, async () => {
   await open("/ratina?paiva=ti");
@@ -151,7 +201,7 @@ test("selain: monivalinta – jokainen näkyvä annos täyttää kaikki valitut 
 });
 
 test("selain: Veg-suodatin ei näytä liha- tai kala-annoksia", { skip }, async () => {
-  for (const site of ["vaasa", "ratina", "kokkola", "pinninkatu"]) {
+  for (const site of ["vaasa", "ratina", "kokkola", "tulli"]) {
     for (const day of ["ma", "ti", "ke", "to", "pe"]) {
       await open(`/${site}?paiva=${day}&ruoka=Veg`);
       const texts = await page.$$eval(".menu-item:not(.has-parts) .dish-text, .part-item.match .part-title", (els) =>
@@ -200,7 +250,8 @@ test("selain: haku – taivutus, ei osumaa sanan keskeltä, tulosmäärä ja yks
   await open("/ratina?paiva=ti&haku=lohi");
   const marks = await page.$$eval("mark", (ms) => ms.map((m) => m.textContent.toLowerCase()));
   assert.ok(marks.length > 0);
-  marks.forEach((m) => assert.match(m, /^(lohi|lohta|lohen|salmon|lohifile|lohifileetä|savulohi|lax)/));
+  // Yhdyssanan loppuosa osuu tarkoituksella (savulohi, kirjolohi)
+  marks.forEach((m) => assert.match(m, /^(\p{L}*lohi|\p{L}*lohta|lohen|salmon|lax)/u));
   assert.match(await page.textContent("#resultCount"), /ravintola/);
   assert.equal(await page.getAttribute("#searchInput", "type"), "text");
   assert.equal(await page.$$eval(".clear-search-btn.visible", (b) => b.length), 1);
@@ -457,7 +508,7 @@ test("pyhät: jouluaatto merkitty päivänappiin, otsikkoon ja ilmoitukseen", { 
 
 test("pyhät: otsikon luku vastaa kortteja, myös pelkän tervehdyksen ravintola näkyy", { skip }, async () => {
   const { p, ctx } = await openAt("2026-12-25T10:00:00+02:00", "/ratina");
-  for (const path of ["/kokkola", "/ratina", "/vaasa", "/pinninkatu"]) {
+  for (const path of ["/kokkola", "/ratina", "/vaasa", "/tulli"]) {
     for (const day of ["ma", "ke", "pe"]) {
       await p.goto(`${BASE}${path}?paiva=${day}`);
       await p.waitForSelector(".restaurant-card");
@@ -565,7 +616,7 @@ test("teema: vähennetty liike – ei lumisadetta eikä vilkkumista", { skip }, 
 
 // ---------------------------------------------------------------- ylläpito
 test("ylläpito: arkkitehtuurisivu piilossa ilman kirjautumista", { skip }, async () => {
-  for (const host of ["ruokis.aihio.fyi", "pinninkatu.aihio.fyi"]) {
+  for (const host of ["ruokis.aihio.fyi"]) {
     for (const path of ["/yllapito", "/yllapito/arkkitehtuuri", "/yllapito/arkkitehtuuri.json"]) {
       const r = await get(BASE, path, host, { accept: "text/html" });
       assert.equal(r.status, 404, host + path);

@@ -2,15 +2,22 @@
 
 Yksi koodipohja usean toimipisteen lounassivuille:
 
-- **Pinninkadun lounas** (Tampere): https://pinninkatu.aihio.fyi – erillinen sivusto
-- **ruokis.aihio.fyi**: Rantakadun lounas (`/kokkola`), Ratinan lounas (`/ratina`) ja
-  Vaasanpuistikon lounas (`/vaasa`); juuressa valintasivu
+- **ruokis.aihio.fyi**: Rantakadun lounas (`/kokkola`), Ratinan lounas (`/ratina`), Tullin lounas
+  (`/tulli`) ja Vaasanpuistikon lounas (`/vaasa`); juuressa valintasivu
 
-Toimipisteet kuuluvat verkostoihin (`sites.json`: `networks`). Yläpalkin valitsin näyttää vain
-saman verkoston toimipisteet, eikä verkostojen välillä linkitetä; myös `sites.json` ja data
-annetaan vain osoitteen omasta verkostosta. Vanhat osoitteet rantakadunlounas.aihio.fyi ja
-ratinanlounas.aihio.fyi ohjataan pysyvästi (301) ruokis.aihio.fyi:hin (`legacyHosts`); polku ja
-kysely säilyvät, ja vanhat data-osoitteet (`/lounasdata*.json`) ohjataan `/data/<id>.json`:iin.
+Kaikki toimipisteet ovat samassa verkostossa (`sites.json`: `networks`), ja yläpalkin valitsin
+näyttää ne kaikki. Vanhat osoitteet ohjataan pysyvästi (301) ruokis.aihio.fyi:hin (`legacyHosts`);
+polku ja kysely säilyvät, ja vanhat data-osoitteet (`/lounasdata*.json`) ohjataan `/data/<id>.json`:iin:
+
+- rantakadunlounas.aihio.fyi → `/kokkola`, ratinanlounas.aihio.fyi → `/ratina`
+- pinninkatu.aihio.fyi → `/tulli` (Pinninkatu nimettiin Tulliksi 28.12.2026). Vanha avain on
+  `legacyIds`-listassa, joten myös `/pinninkatu` ja `/data/pinninkatu.json` ohjataan uuteen.
+  Selaimen sivupyyntö vanhaan osoitteeseen saa kerran siirtosivun, joka vie tallennetut
+  valinnat (suosikit, alue, retro) uuteen osoitteeseen (`#siirto=…`), koska selaimen tallennus on
+  osoitekohtainen. Muut pyynnöt saavat suoran 301:n. Palauteprojekti on yhä `lounas-pinninkatu`.
+
+Verkostoja voi olla useampia: silloin toimipistettä, `sites.json`-tietoja ja dataa ei näytetä toisen
+verkoston osoitteessa. Toimipisteen oma osoite (`hosts`) on tuettu, mutta ei käytössä.
 `fallbackHosts` (verkoston polut väliaikaisesti toisessa osoitteessa) on tuettu, mutta ei käytössä.
 
 ## Rakenne
@@ -54,7 +61,7 @@ Cloudflaren Cron-tapahtumissa); uusi token vaihdetaan samaan salaisuuteen.
 
 ## Osoitteet
 
-- **oma osoite**: `hosts`, esim. pinninkatu.aihio.fyi
+- **oma osoite**: `hosts`, esim. tulli.example.fi (ei käytössä)
 - **polku verkoston osoitteessa**: esim. ruokis.aihio.fyi/vaasa
 - tuntemattomassa osoitteessa (paikallinen testaus) näytetään `defaultSite`, ja polut toimivat.
   Ilman Workeria voi käyttää myös `?paikka=vaasa`.
@@ -108,8 +115,8 @@ Hakuskripti merkitsee epäilyttävät rivit (esim. hinta otsikossa, toimipistete
 ```
 pip install requests beautifulsoup4 pypdf
 python scraper/update.py            # kaikki toimipisteet
-python scraper/update.py pinninkatu # yksi
-npx wrangler dev                    # sivu ja Worker osoitteessa http://localhost:8787/pinninkatu
+python scraper/update.py tulli      # yksi
+npx wrangler dev                    # sivu ja Worker osoitteessa http://localhost:8787/tulli
 ```
 
 ## Testit
@@ -179,8 +186,7 @@ päivityspäivä. Lähde on `architecture.json`, ei käsin piirretty kuva.
 
 - Oletuksena (`"public": false`) sivu näkyy vain ylläpitäjälle Cloudflare Accessin takana. Muille se
   on tavallinen 404. Käyttöönotto Cloudflaressa: Zero Trust → Access → Applications → uusi
-  self-hosted-sovellus polulle `ruokis.aihio.fyi/yllapito*` (ja tarvittaessa
-  `pinninkatu.aihio.fyi/yllapito*`), sallittuina ylläpitäjien sähköpostit. Lisää sitten Workerin
+  self-hosted-sovellus polulle `ruokis.aihio.fyi/yllapito*`, sallittuina ylläpitäjien sähköpostit. Lisää sitten Workerin
   ajonaikaisiin muuttujiin `ACCESS_TEAM_DOMAIN` (esim. `tiimi.cloudflareaccess.com`) ja `ACCESS_AUD`
   (sovelluksen Application Audience -tunniste). Worker tarkistaa Accessin JWT:n allekirjoituksen.
   Ilman näitä muuttujia sivu on piilossa kaikilta.
