@@ -144,7 +144,11 @@ test("pinninkatu -> tulli: suosikit, alue ja retro siirtyvät vanhasta osoittees
   await ctx.route(/^https:\/\/(ruokis|pinninkatu)\.aihio\.fyi\//, async (r) => {
     const u = new URL(r.request().url());
     const headers = { ...r.request().headers(), host: u.host };
-    await r.fulfill({ response: await r.fetch({ url: BASE + u.pathname + u.search, headers, maxRedirects: 0 }) });
+    try {
+      await r.fulfill({ response: await r.fetch({ url: BASE + u.pathname + u.search, headers, maxRedirects: 0 }) });
+    } catch (e) {
+      // konteksti suljettu kesken latauksen (testin loppu)
+    }
   });
   try {
     // Vanhan osoitteen tallennetut valinnat
@@ -175,6 +179,7 @@ test("pinninkatu -> tulli: suosikit, alue ja retro siirtyvät vanhasta osoittees
     await p.goto("https://ruokis.aihio.fyi/tulli#siirto=" + Buffer.from(JSON.stringify({ site: "tulli", favs: ["delhi-house"] })).toString("base64url"));
     assert.deepEqual(JSON.parse(await p.evaluate(() => localStorage.getItem("ruokis_favs_tulli"))), ["semafori"]);
   } finally {
+    await ctx.unrouteAll({ behavior: "ignoreErrors" });
     await ctx.close();
   }
 });
