@@ -1,70 +1,7 @@
 {
-  "_ohje": "Toimipisteet. Hakuskripti, sivu ja Worker lukevat tämän tiedoston. Ravintolat viittaavat restaurants.json-rekisteriin. published: false = ei vielä julkaistu. network: verkosto, jonka sisällä toimipisteiden valitsin linkittää. Verkoston toimipisteet ovat polkuina sen osoitteessa (esim. ruokis.aihio.fyi/kokkola); hosts = toimipiste omassa osoitteessaan; legacyHosts = vanhat osoitteet, jotka ohjataan uuteen; fallbackHosts = väliaikaiset osoitteet, joissa verkoston polut toimivat ennen oman osoitteen käyttöönottoa.",
-  "defaultSite": "pinninkatu",
+  "_ohje": "Toimipisteet. Hakuskripti, sivu ja Worker lukevat tämän tiedoston. Ravintolat viittaavat restaurants.json-rekisteriin. published: false = ei vielä julkaistu. network: verkosto, jonka sisällä toimipisteiden valitsin linkittää. Verkoston toimipisteet ovat polkuina sen osoitteessa (esim. ruokis.aihio.fyi/kokkola); hosts = toimipiste omassa osoitteessaan; legacyHosts = vanhat osoitteet, jotka ohjataan uuteen; legacyIds = toimipisteen vanhat avaimet (polku /<avain>, data/<avain>.json ja selaimen tallennetut valinnat siirtyvät uuteen avaimeen); fallbackHosts = väliaikaiset osoitteet, joissa verkoston polut toimivat ennen oman osoitteen käyttöönottoa.",
+  "defaultSite": "tulli",
   "sites": {
-    "pinninkatu": {
-      "published": true,
-      "hosts": [
-        "pinninkatu.aihio.fyi"
-      ],
-      "title": "Pinninkadun lounas – Tampere",
-      "description": "Pinninkadun, Tullintorin ja lähikortteleiden ravintoloiden lounaslistat yhdellä silmäyksellä.",
-      "brandMain": "Pinninkadun",
-      "kicker": "Tampere · Pinninkatu",
-      "place": "Pinninkadulla",
-      "placeGenitive": "Pinninkadun",
-      "centerName": "Pinninkadulta",
-      "address": "Pinninkatu 51, Tampere",
-      "center": {
-        "lat": 61.49652,
-        "lon": 23.77859
-      },
-      "radius": 500,
-      "theme": "tullintori",
-      "themeColor": "#1d2227",
-      "hero": {
-        "image": "assets/tullintori.svg",
-        "label": "Piirros: Tullintori"
-      },
-      "icons": {
-        "svg": "assets/favicon-tullintori.svg",
-        "png": "assets/tullintori-favicon-32.png",
-        "touch": "assets/tullintori-apple-touch-icon.png"
-      },
-      "ogImage": "assets/og-pinninkatu.jpg",
-      "feedbackProject": "lounas-pinninkatu",
-      "data": "data/pinninkatu.json",
-      "restaurants": [
-        "myllarit",
-        "kitchen-bar-courtyard",
-        "sodexo-linna",
-        "telakka",
-        "food-co-a11",
-        "food-co-minerva",
-        "semafori",
-        "zarillo-otavalankatu",
-        "maltti-taproom",
-        "aloha-ramen",
-        "schnitzelhaus",
-        "delhi-house",
-        "2hk",
-        "pizza-hut-tullintori",
-        "pancho-tullintori",
-        "pyymaen-tullintori",
-        "brander-tullintori",
-        "babas-kitchen",
-        "los-pollos",
-        "marco-boulangerie",
-        "zhuang-yuan-lou",
-        "k-market-tullintori",
-        "bistro-dindin"
-      ],
-      "groups": {
-        "label": "Alue",
-        "other": "Muut"
-      },
-      "network": "pinninkatu"
-    },
     "kokkola": {
       "published": true,
       "title": "Rantakadun lounas – Kokkola",
@@ -176,6 +113,73 @@
       "hosts": [],
       "network": "ruokis"
     },
+    "tulli": {
+      "published": true,
+      "hosts": [],
+      "title": "Tullin lounas – Tampere",
+      "description": "Tullintorin ja lähikortteleiden ravintoloiden lounaslistat yhdellä silmäyksellä.",
+      "brandMain": "Tullin",
+      "kicker": "Tampere · Tulli",
+      "place": "Tullissa",
+      "placeGenitive": "Tullin",
+      "centerName": "Tullista",
+      "address": "Pinninkatu 51, Tampere",
+      "center": {
+        "lat": 61.49652,
+        "lon": 23.77859
+      },
+      "radius": 500,
+      "theme": "tullintori",
+      "themeColor": "#1d2227",
+      "hero": {
+        "image": "assets/tullintori.svg",
+        "label": "Piirros: Tullintori"
+      },
+      "icons": {
+        "svg": "assets/favicon-tullintori.svg",
+        "png": "assets/tullintori-favicon-32.png",
+        "touch": "assets/tullintori-apple-touch-icon.png"
+      },
+      "ogImage": "assets/og-pinninkatu.jpg",
+      "feedbackProject": "lounas-pinninkatu",
+      "data": "data/tulli.json",
+      "restaurants": [
+        "myllarit",
+        "kitchen-bar-courtyard",
+        "sodexo-linna",
+        "telakka",
+        "food-co-a11",
+        "food-co-minerva",
+        "semafori",
+        "zarillo-otavalankatu",
+        "maltti-taproom",
+        "aloha-ramen",
+        "schnitzelhaus",
+        "delhi-house",
+        "2hk",
+        "pizza-hut-tullintori",
+        "pancho-tullintori",
+        "pyymaen-tullintori",
+        "brander-tullintori",
+        "babas-kitchen",
+        "los-pollos",
+        "marco-boulangerie",
+        "zhuang-yuan-lou",
+        "k-market-tullintori",
+        "bistro-dindin"
+      ],
+      "groups": {
+        "label": "Alue",
+        "other": "Muut"
+      },
+      "network": "ruokis",
+      "legacyHosts": [
+        "pinninkatu.aihio.fyi"
+      ],
+      "legacyIds": [
+        "pinninkatu"
+      ]
+    },
     "vaasa": {
       "published": true,
       "network": "ruokis",
@@ -235,11 +239,6 @@
     }
   },
   "networks": {
-    "pinninkatu": {
-      "hosts": [
-        "pinninkatu.aihio.fyi"
-      ]
-    },
     "ruokis": {
       "hosts": [
         "ruokis.aihio.fyi"

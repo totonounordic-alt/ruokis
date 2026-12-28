@@ -132,10 +132,19 @@ class Domains(unittest.TestCase):
         for net in CONF["networks"].values():
             self.assertFalse(legacy & set(net.get("hosts", []) + net.get("fallbackHosts", [])))
 
-    def test_pinninkatu_ei_linkita_ruokis_verkostoon(self):
-        # Sivun valitsin näyttää vain saman verkoston toimipisteet; Pinninkatu on verkostossaan yksin
-        pinni = [k for k, s in CONF["sites"].items() if s["network"] == CONF["sites"]["pinninkatu"]["network"]]
-        self.assertEqual(pinni, ["pinninkatu"])
+    def test_tulli_ruokis_verkostossa_pinninkatu_vanhana_osoitteena(self):
+        # Pinninkatu nimettiin Tulliksi ja yhdistettiin ruokis-verkostoon (28.12.2026)
+        self.assertNotIn("pinninkatu", CONF["sites"])
+        tulli = CONF["sites"]["tulli"]
+        self.assertEqual(tulli["network"], "ruokis")
+        self.assertEqual(tulli["hosts"], [])
+        self.assertEqual(tulli["legacyHosts"], ["pinninkatu.aihio.fyi"])
+        self.assertEqual(tulli["legacyIds"], ["pinninkatu"])
+        self.assertEqual(tulli["data"], "data/tulli.json")
+        self.assertEqual(tulli["feedbackProject"], "lounas-pinninkatu")  # palautteiden jatkuvuus
+        self.assertEqual(list(CONF["networks"]), ["ruokis"])
+        self.assertEqual(list(CONF["sites"]), ["kokkola", "ratina", "tulli", "vaasa"])
+        self.assertEqual(CONF["defaultSite"], "tulli")
 
     def test_samat_toimipisteet_kaikissa_osoitteissa(self):
         # Ratina ja Kokkola tulevat vain ruokis-datasta (data/<id>.json); vanha repo ei enää julkaise omaa dataansa
