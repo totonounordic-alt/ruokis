@@ -1,9 +1,9 @@
 {
   "site": "kokkola",
-  "updated": "28.12.2026 klo 19.14",
-  "checked": "29.12.2026 klo 11.23",
+  "updated": "29.12.2026 klo 14.38",
+  "checked": "29.12.2026 klo 14.38",
   "week": "2026-W53",
-  "contentHash": "2d888584af53b580",
+  "contentHash": "66f1bc690343a83b",
   "restaurants": [
     {
       "id": "hilda",
@@ -20,9 +20,6 @@
         "url": "https://www.lounaat.info/lounas/hilda/kokkola"
       },
       "group": "Rantakatu",
-      "info": [
-        "Klo 13.00-"
-      ],
       "menus": {
         "0": [
           {
@@ -774,9 +771,6 @@
         "url": "https://www.lounaat.info/lounas/smokey-road-diner-bar-oy/kokkola"
       },
       "group": "Rantakatu",
-      "info": [
-        "Sisältää: Vaihtuva salaattipöytä, leipä, levite, kahvi, tee ja vesi"
-      ],
       "menus": {
         "0": [
           {

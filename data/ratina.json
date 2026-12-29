@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "29.12.2026 klo 08.43",
-  "checked": "29.12.2026 klo 11.23",
+  "updated": "29.12.2026 klo 14.38",
+  "checked": "29.12.2026 klo 14.38",
   "week": "2026-W53",
-  "contentHash": "b8723d39dc0ea979",
+  "contentHash": "ac36bd1eb88143dd",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -1050,12 +1050,6 @@
         "url": "https://www.lounaat.info/lounas/roberts-coffee-ratina/tampere"
       },
       "group": "Kauppakeskus",
-      "info": [
-        "Lounas on tarjolla Ma-Pe klo 11-14.",
-        "Lounasbuffet sisältää runsaan salaattibuffetin, kaksi lämmintä ruokaa ja päivittäin vaihtuvan jälkiruoan hintaan 14,50€.",
-        "Huomiottehan, että emme pysty takaamaan ruokien gluteenittomuutta, sillä valmistamme samoissa tiloissa gluteenia sisältäviä tuotteita.",
-        "Klo 13:30-14 hävikkilounas opiskelijoille ja eläkeläisille 10 €"
-      ],
       "menus": {
         "0": [
           {
@@ -2668,12 +2662,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/2hk/tampere"
       },
-      "info": [
-        "Lounas salaatit sisältävät paprikaa, tomaattia, marinoitua punasipulia, makeita rypäleitä ja basilika-vinaigrette kastikkeen sekä leipää tapenaden kera",
-        "Hyvää uutta vuotta 2027!",
-        "Lämpimät lounaat sisältävät alkuun vihreän salaatin ja leipää tapenaden kera",
-        "Ruoan päälle tarjoamme kahvin"
-      ],
       "menus": {
         "0": [
           {

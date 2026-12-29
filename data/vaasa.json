@@ -1,9 +1,9 @@
 {
   "site": "vaasa",
-  "updated": "29.12.2026 klo 06.18",
-  "checked": "29.12.2026 klo 11.23",
+  "updated": "29.12.2026 klo 14.38",
+  "checked": "29.12.2026 klo 14.38",
   "week": "2026-W53",
-  "contentHash": "7198e42e1234cc1a",
+  "contentHash": "2c319f5b7b6bd834",
   "restaurants": [
     {
       "id": "wasafiika",
@@ -133,9 +133,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/venn-vaasa/vaasa"
       },
-      "info": [
-        "Lounas tauolla"
-      ],
       "menus": {
         "0": [
           {
@@ -193,9 +190,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/cafe-wine-bar-no8/vaasa"
       },
-      "info": [
-        "Päivittäin tarjolla myös muita ruokaisia salaattivaihtoehtoja. löydät vaihtoehdot kotisivuiltamme"
-      ],
       "menus": {
         "0": [
           {
@@ -292,9 +286,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/fondis/vaasa"
       },
-      "info": [
-        "Salaattipöytä sisältyy lounaan hintaan 14,90 €."
-      ],
       "menus": {
         "0": [
           {
@@ -556,11 +547,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/pancho-villa/vaasa"
       },
-      "info": [
-        "Avoinna 13-19",
-        "NORMAALIT PANCHON BURGERIT ranskalaisilla/ salaatilla",
-        "Juusto, pekoni, chili, valkosipuli, kana tai kasvis"
-      ],
       "menus": {
         "0": [
           {
@@ -945,9 +931,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/trattoria-puistikko/vaasa"
       },
-      "info": [
-        "Lounas tauolla"
-      ],
       "menus": {
         "0": [
           {
@@ -1128,19 +1111,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/ravintola-sunsari/vaasa"
       },
-      "info": [
-        "Lounasbuffet sisältää:",
-        "Hinta / henkilö",
-        "Lounashinnat: Hinta / henkilö",
-        "Lounashinnat: Buffet-lounaan hinta ja sisältö:",
-        "Lounashinnat: Aukioloaika: Ma–Pe klo 11-15",
-        "Lounashinnat: La 12-16",
-        "Lounashinnat: Päivän lämpimät ruoat: 7 eri vaihtoehtoa kanaa, porsasta, kalaa ja vegaanisia ruokia",
-        "Lounashinnat: Käsintehty Tandoori Naan -leipä: Tuoreena tandoori-uunista",
-        "Lounashinnat: Basmatiriisi",
-        "Lounashinnat: Monipuolinen salaattipöytä: Yli 18 eri raikasta salaattivaihtoehtoa, kastikkeita ja pikkelssejä",
-        "Lounashinnat: Ruokajuomat & Jälkiruoka: Mango Lassi sekä kahvi ja tee"
-      ],
       "menus": {
         "0": [
           {
@@ -1616,7 +1586,7 @@
         "url": "https://www.lounaat.info/lounas/ernst-salonger/vaasa"
       },
       "info": [
-        "Lounas sisältää salaattipöydän, kahvin ja pienen makean. Käytämme vain suomalaista lihaa"
+        "Lounas tiistaista perjantaihin."
       ],
       "menus": {
         "0": [

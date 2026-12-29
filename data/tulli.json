@@ -1,9 +1,9 @@
 {
   "site": "tulli",
-  "updated": "29.12.2026 klo 09.51",
-  "checked": "29.12.2026 klo 11.23",
+  "updated": "29.12.2026 klo 14.38",
+  "checked": "29.12.2026 klo 14.38",
   "week": "2026-W53",
-  "contentHash": "574f7f1b8fb6cc2c",
+  "contentHash": "369eba1508b32df7",
   "restaurants": [
     {
       "id": "myllarit",
@@ -906,7 +906,7 @@
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Broilerinuijia (3kpl/ann) Kimchi majoneesia ja Lohkoperunoita",
+                "title": "Broilerinugetteja (7kpl/ann) Kimchi majoneesia ja Lohkoperunoita",
                 "diets": [
                   "M"
                 ]
@@ -1135,7 +1135,7 @@
       "name": "Kitchen & Bar at Courtyard",
       "address": "Yliopistonkatu 57",
       "hours": "11:00–13:00",
-      "price": "14,00 €",
+      "price": null,
       "lat": 61.49559,
       "lon": 23.78083,
       "distance": 158,
@@ -1144,10 +1144,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/kitchen-bar-at-courtyard-by-marriott/tampere"
       },
-      "info": [
-        "Lounaan hinta 14,00 €. Kaikki annokset sisältävät runsaan salaattipöydän sekä kahvia tai teetä",
-        "Kaikki annokset saatavilla myös mukaan! Maksutapoina käy kortti- ja käteismaksujen lisäksi myös"
-      ],
       "menus": {
         "0": [
           {
@@ -1708,12 +1704,17 @@
                 ]
               },
               {
-                "title": "Paahdettua perunaa",
+                "title": "Tuorejuustotäytteiset kirjolohimurekepihvit",
                 "diets": [
                   "G",
-                  "L",
-                  "M",
-                  "Veg"
+                  "L"
+                ]
+              },
+              {
+                "title": "Perunamuusia",
+                "diets": [
+                  "G",
+                  "L"
                 ]
               },
               {
@@ -1745,10 +1746,9 @@
             "price": null,
             "parts": [
               {
-                "title": "Omenapiirakkaa",
+                "title": "Omena-puolukkapiirakkaa",
                 "diets": [
-                  "L",
-                  "M"
+                  "L"
                 ]
               },
               {
@@ -1817,7 +1817,7 @@
       "name": "Semafori",
       "address": "Rautatienkatu 25",
       "hours": "10:30–15:00",
-      "price": "13,80 €",
+      "price": null,
       "lat": 61.49824,
       "lon": 23.77386,
       "distance": 316,
@@ -1826,9 +1826,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/semafori/tampere"
       },
-      "info": [
-        "Lounasbuffetin hinta 13,80 €."
-      ],
       "menus": {
         "0": [
           {
@@ -3008,9 +3005,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/schnitzelhaus/tampere"
       },
-      "info": [
-        "Hausspezialität arkisin 11:00-15:00"
-      ],
       "menus": {
         "0": [
           {
@@ -3208,12 +3202,6 @@
         "label": "lounaat.info",
         "url": "https://www.lounaat.info/lounas/2hk/tampere"
       },
-      "info": [
-        "Lounas salaatit sisältävät paprikaa, tomaattia, marinoitua punasipulia, makeita rypäleitä ja basilika-vinaigrette kastikkeen sekä leipää tapenaden kera",
-        "Hyvää uutta vuotta 2027!",
-        "Lämpimät lounaat sisältävät alkuun vihreän salaatin ja leipää tapenaden kera",
-        "Ruoan päälle tarjoamme kahvin"
-      ],
       "menus": {
         "0": [
           {
