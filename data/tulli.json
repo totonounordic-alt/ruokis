@@ -1,9 +1,9 @@
 {
   "site": "tulli",
-  "updated": "29.12.2026 klo 08.43",
-  "checked": "29.12.2026 klo 08.43",
+  "updated": "29.12.2026 klo 09.51",
+  "checked": "29.12.2026 klo 09.51",
   "week": "2026-W53",
-  "contentHash": "85d9e24d9ba9d176",
+  "contentHash": "574f7f1b8fb6cc2c",
   "restaurants": [
     {
       "id": "myllarit",
@@ -922,7 +922,7 @@
             "price": "8,50 €",
             "parts": [
               {
-                "title": "Bataattisosekeittoa",
+                "title": "Palsternakkasosekeitto",
                 "diets": [
                   "G",
                   "M"
