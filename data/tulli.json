@@ -1,9 +1,9 @@
 {
   "site": "tulli",
-  "updated": "28.12.2026 klo 15.13",
-  "checked": "29.12.2026 klo 06.18",
+  "updated": "29.12.2026 klo 08.43",
+  "checked": "29.12.2026 klo 08.43",
   "week": "2026-W53",
-  "contentHash": "7f87655922476d49",
+  "contentHash": "85d9e24d9ba9d176",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1544,7 +1544,7 @@
             ]
           },
           {
-            "title": "So sweet jälkiruoka sisältyy lounaaseen",
+            "title": "Lounas",
             "diets": [
               "G",
               "L"
@@ -1646,7 +1646,7 @@
             ]
           },
           {
-            "title": "So sweet jälkiruoka sisältyy lounaaseen",
+            "title": "Lounas",
             "diets": [
               "L"
             ],
@@ -1738,7 +1738,7 @@
             ]
           },
           {
-            "title": "So sweet jälkiruoka sisältyy lounaaseen",
+            "title": "Lounas",
             "diets": [
               "L"
             ],
@@ -1785,7 +1785,7 @@
             ]
           },
           {
-            "title": "So sweet jälkiruoka sisältyy lounaaseen",
+            "title": "Lounas",
             "diets": [
               "G",
               "L"

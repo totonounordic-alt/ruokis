@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "29.12.2026 klo 06.18",
-  "checked": "29.12.2026 klo 06.18",
+  "updated": "29.12.2026 klo 08.43",
+  "checked": "29.12.2026 klo 08.43",
   "week": "2026-W53",
-  "contentHash": "f764639b5234f454",
+  "contentHash": "b8723d39dc0ea979",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -1674,10 +1674,54 @@
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
-            "diets": [],
-            "price": null,
-            "kind": "nolist"
+            "title": "Lounasbuffet",
+            "diets": [
+              "G"
+            ],
+            "price": "13,90 €",
+            "parts": [
+              {
+                "title": "Nakkikeitto",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Falafelpyöryköitä ja punajuurihummusta",
+                "diets": [
+                  "G",
+                  "M",
+                  "Veg"
+                ]
+              },
+              {
+                "title": "Lihapullia, pippurikastiketta ja yrttiperunoita",
+                "diets": [
+                  "G"
+                ]
+              },
+              {
+                "title": "Broileria sataykastikkeessa ja riisiä",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Lämmin kasvislisäke",
+                "diets": [
+                  "G",
+                  "M"
+                ]
+              },
+              {
+                "title": "Marjakiisseli ja kermavaahtoa",
+                "diets": [
+                  "G"
+                ]
+              }
+            ]
           }
         ],
         "2": [
