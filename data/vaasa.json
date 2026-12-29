@@ -1,9 +1,9 @@
 {
   "site": "vaasa",
-  "updated": "28.12.2026 klo 15.13",
-  "checked": "28.12.2026 klo 22.12",
+  "updated": "29.12.2026 klo 06.18",
+  "checked": "29.12.2026 klo 06.18",
   "week": "2026-W53",
-  "contentHash": "772887ccfe1642b7",
+  "contentHash": "7198e42e1234cc1a",
   "restaurants": [
     {
       "id": "wasafiika",
@@ -1131,14 +1131,15 @@
       "info": [
         "Lounasbuffet sisältää:",
         "Hinta / henkilö",
-        "Buffet-lounaan hinta ja sisältö:",
-        "Aukioloaika: Ma–Pe klo 11-15",
-        "La 12-16",
-        "Päivän lämpimät ruoat: 7 eri vaihtoehtoa kanaa, porsasta, kalaa ja vegaanisia ruokia",
-        "Käsintehty Tandoori Naan -leipä: Tuoreena tandoori-uunista",
-        "Basmatiriisi",
-        "Monipuolinen salaattipöytä: Yli 18 eri raikasta salaattivaihtoehtoa, kastikkeita ja pikkelssejä",
-        "Ruokajuomat & Jälkiruoka: Mango Lassi sekä kahvi ja tee"
+        "Lounashinnat: Hinta / henkilö",
+        "Lounashinnat: Buffet-lounaan hinta ja sisältö:",
+        "Lounashinnat: Aukioloaika: Ma–Pe klo 11-15",
+        "Lounashinnat: La 12-16",
+        "Lounashinnat: Päivän lämpimät ruoat: 7 eri vaihtoehtoa kanaa, porsasta, kalaa ja vegaanisia ruokia",
+        "Lounashinnat: Käsintehty Tandoori Naan -leipä: Tuoreena tandoori-uunista",
+        "Lounashinnat: Basmatiriisi",
+        "Lounashinnat: Monipuolinen salaattipöytä: Yli 18 eri raikasta salaattivaihtoehtoa, kastikkeita ja pikkelssejä",
+        "Lounashinnat: Ruokajuomat & Jälkiruoka: Mango Lassi sekä kahvi ja tee"
       ],
       "menus": {
         "0": [
@@ -1281,38 +1282,124 @@
             "title": "Www.ravintolasunsari.com",
             "diets": [],
             "price": null
+          },
+          {
+            "title": "Buffet-lounaan hinta ja sisältö:",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Aukioloaika: Ma–Pe klo 11-15",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "La 12-16",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Päivän lämpimät ruoat: 7 eri vaihtoehtoa kanaa, porsasta, kalaa ja vegaanisia ruokia",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Käsintehty Tandoori Naan -leipä: Tuoreena tandoori-uunista",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Basmatiriisi",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Monipuolinen salaattipöytä: Yli 18 eri raikasta salaattivaihtoehtoa, kastikkeita ja pikkelssejä",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Ruokajuomat & Jälkiruoka: Mango Lassi sekä kahvi ja tee",
+            "diets": [],
+            "price": null
           }
         ],
         "1": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Tiistai – Ravintola Sunsari",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Joka päivä tarjolla – perinteisiä nepalilaisia ja intialaisia makuja:",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "Butter Chicken l g Tuore tandoori-naan Basmati-riisi l g V Perinteinen chai-maitotee g Hedelmäjälkiruoka l g Runsas salaattipöytä nepalilaisilla ja intialaisilla mauilla"
+          },
+          {
+            "title": "Lounashinnat: Aukioloaika:",
+            "diets": [],
+            "price": "15,00 €"
           }
         ],
         "2": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Keskiviikko – Ravintola Sunsari",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Joka päivä tarjolla – perinteisiä nepalilaisia ja intialaisia makuja:",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "Butter Chicken l g Tuore tandoori-naan Basmati-riisi l g V Perinteinen chai-maitotee g Hedelmäjälkiruoka l g Runsas salaattipöytä nepalilaisilla ja intialaisilla mauilla"
+          },
+          {
+            "title": "Keskiviikon lämpimät ruoat:",
+            "diets": [],
+            "price": null,
+            "desc": "Paistetut kanasiipaleet Himalajan tapaan l g Porsas Vindaloo l g Himalajan Saag Kofta l g V Kuninkaallinen Kasviskorma l g Kukkakaalipakora l g V"
+          },
+          {
+            "title": "Lounashinnat: Lounasaika:",
+            "diets": [],
+            "price": "15,00 €"
           }
         ],
         "3": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Torstai – Ravintola Sunsari",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Joka päivä tarjolla – perinteisiä nepalilaisia ja intialaisia makuja:",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "Butter Chicken l g Tuore tandoori-naan Basmati-riisi l g V Perinteinen chai-maitotee g Hedelmäjälkiruoka l g Runsas salaattipöytä nepalilaisilla ja intialaisilla mauilla"
+          },
+          {
+            "title": "Lounashinnat: Lounasaika:",
+            "diets": [],
+            "price": "15,00 €"
           }
         ],
         "4": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Perjantai – Ravintola Sunsari",
+            "diets": [],
+            "price": null
+          },
+          {
+            "title": "Joka päivä tarjolla – perinteisiä nepalilaisia ja intialaisia makuja:",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "Butter Chicken l g Tuore tandoori-naan Basmati-riisi l g V Perinteinen chai-maitotee g Hedelmäjälkiruoka l g Runsas salaattipöytä nepalilaisilla ja intialaisilla mauilla"
+          },
+          {
+            "title": "Lounashinnat: Lounasaika:",
+            "diets": [],
+            "price": "15,00 €"
           }
         ]
       }

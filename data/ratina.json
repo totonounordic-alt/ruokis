@@ -1,9 +1,9 @@
 {
   "site": "ratina",
-  "updated": "28.12.2026 klo 15.13",
-  "checked": "28.12.2026 klo 22.12",
+  "updated": "29.12.2026 klo 06.18",
+  "checked": "29.12.2026 klo 06.18",
   "week": "2026-W53",
-  "contentHash": "5704ca6a446e1482",
+  "contentHash": "f764639b5234f454",
   "restaurants": [
     {
       "id": "caffitella-ratina",
@@ -935,10 +935,25 @@
       "menus": {
         "0": [
           {
-            "title": "Päivän lista ei ole saatavilla – katso ravintolan omilta sivuilta",
+            "title": "Paprika smash burger & fries",
             "diets": [],
             "price": null,
-            "kind": "nolist"
+            "desc": "2 x 70 g smashpihvi, cheddar, rucola, marinoitu punasipuli, rapea valkosipuli, paprikahilloke, paprikamajoneesi"
+          },
+          {
+            "title": "Paprika veggie burger & fries",
+            "diets": [],
+            "price": null,
+            "desc": "Grillattu herneproteiinipihvi, cheddar, rucola, marinoitu punasipuli, rapea valkosipuli, paprikahilloke, paprikamajoneesi",
+            "derived": [
+              "K"
+            ]
+          },
+          {
+            "title": "Big smash burger & fries",
+            "diets": [],
+            "price": null,
+            "desc": "SeesamisÃ¤mpylÃ¤, Talon Big Mac-majoneesi, 2 x 70 g smashpihvi, cheddar, romaine, pikkelÃ¶ity punasipuli, myrttisen suolakurkku, kuivattu sipuli, ketsuppi ja sinappia"
           }
         ],
         "1": [
