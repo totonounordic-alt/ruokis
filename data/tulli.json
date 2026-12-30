@@ -1,9 +1,9 @@
 {
   "site": "tulli",
-  "updated": "29.12.2026 klo 14.38",
-  "checked": "29.12.2026 klo 19.26",
+  "updated": "30.12.2026 klo 06.18",
+  "checked": "30.12.2026 klo 06.18",
   "week": "2026-W53",
-  "contentHash": "369eba1508b32df7",
+  "contentHash": "057699921f25d2af",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1246,22 +1246,21 @@
         ],
         "2": [
           {
-            "title": "Suomen parasta grillikanaa avotuligrillistä",
+            "title": "Grillikanaa avotuligrillistä",
             "diets": [
               "G",
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Lohkoperunoita, keittiömme valmistamaa labneh-jogurttia, salaattia sekä kevyesti currylla maustettu lintuliemi."
+            "desc": "Lohkoperunoita & labneh-jogurttia, lintuliemi ja pikkelikasvikset"
           },
           {
-            "title": "Pippuri-kanatasku",
+            "title": "Kuorrutettu kanaburrito",
             "diets": [
-              "PG",
               "L"
             ],
             "price": "13,90 €",
-            "desc": "Pariloitu potturieska täytettynä sipuli-paprikapaistoksella ja kanalla, lisäksi kermaista viiden pippurin kastiketta."
+            "desc": "Valkosipulikastikkeella & mozzarellalla kuorrutettu rieskaburrito kana-paprika-sipuli täytteellä. lisäksi salsaa, jalapenoja & chiliä"
           }
         ],
         "3": [
