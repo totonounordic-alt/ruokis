@@ -1,9 +1,9 @@
 {
   "site": "tulli",
-  "updated": "30.12.2026 klo 06.18",
-  "checked": "30.12.2026 klo 09.51",
+  "updated": "30.12.2026 klo 11.23",
+  "checked": "30.12.2026 klo 11.23",
   "week": "2026-W53",
-  "contentHash": "057699921f25d2af",
+  "contentHash": "198d5a4901e24065",
   "restaurants": [
     {
       "id": "myllarit",
@@ -935,15 +935,13 @@
           {
             "title": "Vegaani lounas",
             "diets": [
-              "G",
               "M"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Soijapyöryköitä,Sitruuna-soijagurttikastiketta\nKeitettyä tummaa riisiä",
+                "title": "Soijapyöryköitä, Kimchi majoneesia ja riisiä",
                 "diets": [
-                  "G",
                   "M"
                 ],
                 "derived": [
@@ -955,15 +953,13 @@
           {
             "title": "Lounas",
             "diets": [
-              "G",
               "L"
             ],
             "price": "9,60 €",
             "parts": [
               {
-                "title": "Lohipyöryköitä 6kpl/annos, ruohosipuli-kermaviilikastiketta ja perunaa",
+                "title": "Lohipyöryköitä 6kpl/annos, kimchi majoneesia ja perunaa",
                 "diets": [
-                  "G",
                   "L"
                 ]
               }
