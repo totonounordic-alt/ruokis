@@ -1,9 +1,9 @@
 {
   "site": "tulli",
-  "updated": "30.12.2026 klo 11.23",
-  "checked": "30.12.2026 klo 13.55",
+  "updated": "30.12.2026 klo 16.42",
+  "checked": "30.12.2026 klo 16.42",
   "week": "2026-W53",
-  "contentHash": "198d5a4901e24065",
+  "contentHash": "42f2dc18dea32519",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1268,6 +1268,14 @@
             ],
             "price": "13,90 €",
             "desc": "."
+          },
+          {
+            "title": "Crispy chicken & bulgur",
+            "diets": [
+              "L"
+            ],
+            "price": "15,90 €",
+            "desc": "Rapeaksi paistettu, paneroitu kanan rintafilee kasvis-bulgurin, keittiömme labneh-jogurtin ja paahdetun lintuliemen kera."
           },
           {
             "title": "Los pollos grillikanaa avotuligrillistä",
