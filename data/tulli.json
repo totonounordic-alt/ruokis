@@ -1,9 +1,9 @@
 {
   "site": "tulli",
-  "updated": "30.12.2026 klo 16.42",
-  "checked": "31.12.2026 klo 06.18",
+  "updated": "31.12.2026 klo 08.43",
+  "checked": "31.12.2026 klo 08.43",
   "week": "2026-W53",
-  "contentHash": "42f2dc18dea32519",
+  "contentHash": "fb4d1a90d41f2b2f",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1497,7 +1497,7 @@
             "diets": [
               "L"
             ],
-            "price": null,
+            "price": "13,50 €",
             "parts": [
               {
                 "title": "Rapeaa kanaa - Crispy chicken",
@@ -1543,7 +1543,7 @@
             ]
           },
           {
-            "title": "Lounas",
+            "title": "So sweet jälkiruoka sisältyy lounaaseen",
             "diets": [
               "G",
               "L"
@@ -1575,7 +1575,7 @@
           {
             "title": "So good buffet",
             "diets": [],
-            "price": null,
+            "price": "13,50 €",
             "parts": [
               {
                 "title": "Jauhelihalasagnea",
@@ -1645,7 +1645,7 @@
             ]
           },
           {
-            "title": "Lounas",
+            "title": "So sweet jälkiruoka sisältyy lounaaseen",
             "diets": [
               "L"
             ],
@@ -1678,7 +1678,7 @@
               "G",
               "L"
             ],
-            "price": null,
+            "price": "13,50 €",
             "parts": [
               {
                 "title": "Ylikypsää karamelli-chili possua",
@@ -1742,7 +1742,7 @@
             ]
           },
           {
-            "title": "Lounas",
+            "title": "So sweet jälkiruoka sisältyy lounaaseen",
             "diets": [
               "L"
             ],
@@ -1779,7 +1779,7 @@
           {
             "title": "So good buffet",
             "diets": [],
-            "price": null,
+            "price": "13,50 €",
             "parts": [
               {
                 "title": "Å11 Pizzabuffet",
@@ -1788,7 +1788,7 @@
             ]
           },
           {
-            "title": "Lounas",
+            "title": "So sweet jälkiruoka sisältyy lounaaseen",
             "diets": [
               "G",
               "L"
