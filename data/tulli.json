@@ -1,9 +1,9 @@
 {
   "site": "tulli",
-  "updated": "31.12.2026 klo 09.51",
-  "checked": "31.12.2026 klo 14.23",
+  "updated": "31.12.2026 klo 16.53",
+  "checked": "31.12.2026 klo 16.53",
   "week": "2026-W53",
-  "contentHash": "e81b5c3c943b58cb",
+  "contentHash": "ecc50f206f092c85",
   "restaurants": [
     {
       "id": "myllarit",
@@ -1483,7 +1483,7 @@
               "G",
               "Veg"
             ],
-            "price": null,
+            "price": "12,20 €",
             "parts": [
               {
                 "title": "Kikherne-juureskeitto",
@@ -1499,7 +1499,7 @@
             "diets": [
               "L"
             ],
-            "price": "13,50 €",
+            "price": "13,80 €",
             "parts": [
               {
                 "title": "Rapeaa kanaa - Crispy chicken",
@@ -1566,7 +1566,7 @@
           {
             "title": "So warm kasviskeitto",
             "diets": [],
-            "price": null,
+            "price": "12,20 €",
             "parts": [
               {
                 "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
@@ -1577,7 +1577,7 @@
           {
             "title": "So good buffet",
             "diets": [],
-            "price": "13,50 €",
+            "price": "13,80 €",
             "parts": [
               {
                 "title": "Jauhelihalasagnea",
@@ -1666,7 +1666,7 @@
           {
             "title": "So warm kasviskeitto",
             "diets": [],
-            "price": null,
+            "price": "12,20 €",
             "parts": [
               {
                 "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
@@ -1680,7 +1680,7 @@
               "G",
               "L"
             ],
-            "price": "13,50 €",
+            "price": "13,80 €",
             "parts": [
               {
                 "title": "Ylikypsää karamelli-chili possua",
@@ -1770,7 +1770,7 @@
           {
             "title": "So warm kasviskeitto",
             "diets": [],
-            "price": null,
+            "price": "12,20 €",
             "parts": [
               {
                 "title": "Tiesitkö! Valitsemalla keittolounaan vähennät samalla hävikkiä!",
@@ -1781,7 +1781,7 @@
           {
             "title": "So good buffet",
             "diets": [],
-            "price": "13,50 €",
+            "price": "13,80 €",
             "parts": [
               {
                 "title": "Å11 Pizzabuffet",
